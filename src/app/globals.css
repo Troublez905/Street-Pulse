@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #08080f;
+  --bg-surface: #12121d;
+  --bg-card: #1a1a29;
+  --border-concrete: #2a2a3f;
+  --accent-magenta: #ff1e8e;
+  --accent-gold: #ffd400;
+  --accent-red: #ff3131;
+  --accent-cyan: #00e5ff;
+  --accent-purple: #a855f7;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: #f5f5fa;
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255, 30, 142, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(0, 229, 255, 0.07), transparent 34%),
+    radial-gradient(circle at 50% 90%, rgba(255, 212, 0, 0.05), transparent 40%);
+  min-height: 100vh;
+}
+
+.font-graffiti {
+  font-family: var(--font-bungee), var(--font-space-grotesk), sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.neon-card {
+  background: linear-gradient(180deg, rgba(26, 26, 41, 0.96) 0%, rgba(16, 16, 28, 0.98) 100%);
+  border: 1px solid var(--border-concrete);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.neon-pink-glow {
+  box-shadow: 0 0 24px rgba(255, 30, 142, 0.35), inset 0 0 12px rgba(255, 30, 142, 0.14);
+}

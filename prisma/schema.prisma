@@ -1,0 +1,274 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model City {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  name       String
+  region     String
+  country    String   @default("Canada")
+  centerLat  Float
+  centerLng  Float
+  defaultZoom Int     @default(13)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+
+  users          User[]
+  spots          Spot[]
+  posts          Post[]
+  sponsors       Sponsor[]
+  contestRewards ContestReward[]
+  releaseEvents  ReleaseNightEvent[]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  googleId     String?  @unique
+  handle       String   @unique
+  displayName  String
+  role         String   @default("REVIEWER") // ARTIST | PHOTOGRAPHER | REVIEWER | ADMIN
+  onboarded    Boolean  @default(false)
+  avatarUrl    String   @default("/seed/avatar-default.svg")
+  bannerUrl    String   @default("/brand/banner-nights.png")
+  bio          String   @default("")
+  crewName     String?
+  styleTagsJson String  @default("[]")
+  cameraGear   String?
+  instagramUrl String?
+  homeCityId   String?
+  isVerified   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  homeCity           City?                @relation(fields: [homeCityId], references: [id])
+  createdSpots       Spot[]               @relation("SpotCreator")
+  posts              Post[]               @relation("PostAuthor")
+  creditedPosts      Post[]               @relation("CreditedArtist")
+  reviews            Review[]
+  reviewLikes        ReviewLike[]
+  comments           Comment[]
+  followers          Follow[]             @relation("FollowingUser")
+  following          Follow[]             @relation("FollowerUser")
+  releaseNightSpots  ReleaseNightArtist[]
+  eventRsvps         EventRsvp[]
+  reports            Report[]
+}
+
+model Spot {
+  id                String   @id @default(cuid())
+  cityId            String
+  title             String
+  neighborhood      String
+  addressHint       String   @default("")
+  lat               Float
+  lng               Float
+  locationPrecision String   @default("EXACT") // EXACT | INTERSECTION
+  wallType          String   @default("STREET_SIGHTING") // LEGAL_WALL | COMMISSIONED | STREET_SIGHTING | SPONSOR_WALL
+  status            String   @default("ACTIVE") // ACTIVE | BUFFED | ARCHIVED
+  sponsorId         String?
+  createdById       String
+  createdAt         DateTime @default(now())
+
+  city          City                @relation(fields: [cityId], references: [id])
+  sponsor       Sponsor?            @relation(fields: [sponsorId], references: [id])
+  createdBy     User                @relation("SpotCreator", fields: [createdById], references: [id])
+  posts         Post[]
+  releaseEvents ReleaseNightEvent[]
+
+  @@index([cityId])
+}
+
+model Post {
+  id                 String   @id @default(cuid())
+  authorId           String
+  postType           String   // ARTIST_PIECE | ARTIST_GRAPHIC | PHOTOGRAPH
+  spotId             String?
+  cityId             String
+  creditedArtistId   String?
+  creditedArtistName String?
+  title              String
+  description        String   @default("")
+  styleTagsJson      String   @default("[]")
+  imageUrl           String
+  avgRating          Float    @default(0)
+  ratingCount        Int      @default(0)
+  commentCount       Int      @default(0)
+  createdAt          DateTime @default(now())
+
+  author         User      @relation("PostAuthor", fields: [authorId], references: [id])
+  creditedArtist User?     @relation("CreditedArtist", fields: [creditedArtistId], references: [id])
+  spot           Spot?     @relation(fields: [spotId], references: [id])
+  city           City      @relation(fields: [cityId], references: [id])
+  reviews        Review[]
+  comments       Comment[]
+
+  @@index([cityId, createdAt])
+  @@index([authorId])
+  @@index([spotId])
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  postId     String
+  reviewerId String
+  stars      Int
+  body       String   @default("")
+  likeCount  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  post     Post         @relation(fields: [postId], references: [id], onDelete: Cascade)
+  reviewer User         @relation(fields: [reviewerId], references: [id], onDelete: Cascade)
+  likes    ReviewLike[]
+
+  @@unique([postId, reviewerId])
+  @@index([reviewerId, createdAt])
+}
+
+model ReviewLike {
+  id        String   @id @default(cuid())
+  reviewId  String
+  userId    String
+  createdAt DateTime @default(now())
+
+  review Review @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([reviewId, userId])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  postId    String
+  authorId  String
+  parentId  String?
+  body      String
+  createdAt DateTime @default(now())
+
+  post    Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author  User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parent  Comment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies Comment[] @relation("CommentReplies")
+
+  @@index([postId, createdAt])
+}
+
+model Follow {
+  id          String   @id @default(cuid())
+  followerId  String
+  followingId String
+  createdAt   DateTime @default(now())
+
+  follower  User @relation("FollowerUser", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("FollowingUser", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@unique([followerId, followingId])
+}
+
+model Sponsor {
+  id           String   @id @default(cuid())
+  name         String
+  slug         String   @unique
+  category     String   // ART_SUPPLIES | CLOTHING | VENUE | LOCAL_BUSINESS
+  logoUrl      String   @default("/seed/sponsor-default.svg")
+  websiteUrl   String   @default("")
+  description  String   @default("")
+  cityId       String
+  address      String   @default("")
+  lat          Float?
+  lng          Float?
+  tier         String   @default("COMMUNITY") // COMMUNITY | FEATURED | PREMIER
+  status       String   @default("PENDING") // PENDING | ACTIVE | PAUSED
+  contactEmail String   @default("")
+  createdAt    DateTime @default(now())
+
+  city           City                @relation(fields: [cityId], references: [id])
+  spots          Spot[]
+  contestRewards ContestReward[]
+  releaseEvents  ReleaseNightEvent[]
+}
+
+model ContestReward {
+  id          String   @id @default(cuid())
+  sponsorId   String
+  title       String
+  description String
+  category    String   // ARTIST | PHOTOGRAPHER | REVIEWER
+  period      String   // WEEKLY | MONTHLY | YEARLY
+  rankRange   String   @default("Top 10")
+  cityId      String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  sponsor Sponsor @relation(fields: [sponsorId], references: [id], onDelete: Cascade)
+  city    City?   @relation(fields: [cityId], references: [id])
+}
+
+model ReleaseNightEvent {
+  id             String   @id @default(cuid())
+  cityId         String
+  title          String
+  slug           String   @unique
+  monthKey       String
+  sponsorId      String
+  spotId         String?
+  eventDate      DateTime
+  venueName      String
+  venueAddress   String
+  description    String
+  bannerUrl      String   @default("/brand/hero-neon-alley.png")
+  doorPrizesJson String   @default("[]")
+  giveawaysJson  String   @default("[]")
+  status         String   @default("UPCOMING") // UPCOMING | LIVE | RECAP
+  createdAt      DateTime @default(now())
+
+  city    City                 @relation(fields: [cityId], references: [id])
+  sponsor Sponsor              @relation(fields: [sponsorId], references: [id])
+  spot    Spot?                @relation(fields: [spotId], references: [id])
+  artists ReleaseNightArtist[]
+  rsvps   EventRsvp[]
+}
+
+model ReleaseNightArtist {
+  id      String @id @default(cuid())
+  eventId String
+  userId  String
+  rank    Int
+
+  event ReleaseNightEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+}
+
+model EventRsvp {
+  id         String   @id @default(cuid())
+  eventId    String
+  userId     String
+  ticketCode String   @unique
+  createdAt  DateTime @default(now())
+
+  event ReleaseNightEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+}
+
+model Report {
+  id         String   @id @default(cuid())
+  reporterId String
+  targetType String   // POST | REVIEW | COMMENT | SPOT | USER
+  targetId   String
+  reason     String
+  status     String   @default("OPEN") // OPEN | RESOLVED | DISMISSED
+  createdAt  DateTime @default(now())
+
+  reporter User @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+}

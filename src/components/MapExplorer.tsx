@@ -1,0 +1,259 @@
+"use client";
+
+import { Camera, ExternalLink, MapPin, Store } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
+import { StarRatingDisplay } from "@/components/StarRating";
+import { StreetMap, type MapSponsorItem, type MapSpotItem } from "@/components/StreetMap";
+import { WALL_TYPE_META, type WallType } from "@/lib/constants";
+
+interface CityInfo {
+  id: string;
+  slug: string;
+  name: string;
+  centerLat: number;
+  centerLng: number;
+  defaultZoom: number;
+}
+
+export function MapExplorer({
+  cities,
+  spots,
+  sponsors,
+  initialCitySlug,
+  initialSpotId,
+}: {
+  cities: CityInfo[];
+  spots: MapSpotItem[];
+  sponsors: MapSponsorItem[];
+  initialCitySlug: string;
+  initialSpotId: string | null;
+}) {
+  const router = useRouter();
+  const [citySlug, setCitySlug] = useState(initialCitySlug || "all");
+  const [wallType, setWallType] = useState("ALL");
+  const [showSponsors, setShowSponsors] = useState(true);
+  const [selectedSpotId, setSelectedSpotId] = useState<string | null>(
+    initialSpotId || spots[0]?.id || null
+  );
+
+  const filteredSpots = useMemo(() => {
+    return spots.filter((s) => {
+      if (citySlug !== "all" && s.city.slug !== citySlug) return false;
+      if (wallType !== "ALL" && s.wallType !== wallType) return false;
+      return true;
+    });
+  }, [spots, citySlug, wallType]);
+
+  const filteredSponsors = useMemo(() => {
+    if (!showSponsors) return [];
+    return sponsors.filter((sp) => citySlug === "all" || sp.city.slug === citySlug);
+  }, [sponsors, citySlug, showSponsors]);
+
+  const activeCity = cities.find((c) => c.slug === citySlug);
+  const centerLat = activeCity?.centerLat ?? 43.35;
+  const centerLng = activeCity?.centerLng ?? -79.45;
+  const zoom = activeCity?.defaultZoom ?? 9;
+
+  const selectedSpot =
+    filteredSpots.find((s) => s.id === selectedSpotId) || filteredSpots[0] || null;
+
+  function handleCitySelect(nextSlug: string) {
+    setCitySlug(nextSlug);
+    const nextSpot = spots.find((s) => nextSlug === "all" || s.city.slug === nextSlug);
+    setSelectedSpotId(nextSpot?.id ?? null);
+    router.replace(nextSlug === "all" ? "/map" : `/map?city=${nextSlug}`);
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <h1 className="font-graffiti text-2xl text-white sm:text-3xl">
+            Street Art &amp; Wall Map
+          </h1>
+          <p className="mt-1 text-sm text-zinc-400">
+            Find mapped graffiti pieces, legal walls, sponsor shops, and snap your own street photos.
+          </p>
+        </div>
+
+        <Link
+          href="/submit"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#FFD400] px-4 py-2 text-xs font-extrabold uppercase text-[#08080F] hover:bg-[#ffe44d]"
+        >
+          <MapPin className="h-4 w-4" />
+          Pin a New Spot
+        </Link>
+      </div>
+
+      {/* Filters */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#2A2A3F] bg-[#11111B] p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => handleCitySelect("all")}
+            className={`rounded-full px-3 py-1 text-xs font-bold ${
+              citySlug === "all"
+                ? "bg-[#FFD400] text-[#08080F]"
+                : "bg-[#1A1A2B] text-zinc-300 hover:text-white"
+            }`}
+          >
+            All Cities ({spots.length})
+          </button>
+          {cities.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => handleCitySelect(c.slug)}
+              className={`rounded-full px-3 py-1 text-xs font-bold ${
+                citySlug === c.slug
+                  ? "bg-[#FFD400] text-[#08080F]"
+                  : "bg-[#1A1A2B] text-zinc-300 hover:text-white"
+              }`}
+            >
+              {c.name}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={wallType}
+            onChange={(e) => setWallType(e.target.value)}
+            className="rounded-lg border border-[#2A2A3F] bg-[#171726] px-3 py-1.5 text-xs font-semibold text-white outline-none"
+          >
+            <option value="ALL">All Wall Types</option>
+            {Object.entries(WALL_TYPE_META).map(([key, meta]) => (
+              <option key={key} value={key}>
+                {meta.label}
+              </option>
+            ))}
+          </select>
+
+          <button
+            type="button"
+            onClick={() => setShowSponsors((p) => !p)}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold ${
+              showSponsors
+                ? "border-[#FFD400]/60 bg-[#FFD400]/15 text-[#FFD400]"
+                : "border-[#2A2A3F] bg-[#171726] text-zinc-400"
+            }`}
+          >
+            <Store className="h-3.5 w-3.5" />
+            Sponsor Shops
+          </button>
+        </div>
+      </div>
+
+      {/* Map + Selected Spot Drawer */}
+      <div className="grid gap-6 lg:grid-cols-12">
+        <div className="lg:col-span-8">
+          <StreetMap
+            centerLat={centerLat}
+            centerLng={centerLng}
+            zoom={zoom}
+            spots={filteredSpots}
+            sponsors={filteredSponsors}
+            selectedSpotId={selectedSpot?.id ?? null}
+            onSelectSpot={setSelectedSpotId}
+            heightClass="h-[520px]"
+          />
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          {selectedSpot ? (
+            <div className="neon-card rounded-2xl p-5">
+              <div className="flex items-center justify-between">
+                <span className="rounded-full bg-[#1C1C2E] px-2.5 py-0.5 text-[11px] font-bold text-[#00E5FF]">
+                  {WALL_TYPE_META[(selectedSpot.wallType as WallType) || "STREET_SIGHTING"]?.label}
+                </span>
+                <span className="text-xs text-zinc-400">{selectedSpot.city.name}</span>
+              </div>
+
+              <h2 className="mt-2 text-lg font-extrabold text-white">{selectedSpot.title}</h2>
+              <p className="text-xs text-zinc-400">
+                {selectedSpot.neighborhood}
+                {selectedSpot.addressHint ? ` • ${selectedSpot.addressHint}` : ""}
+              </p>
+
+              <div className="mt-4 space-y-2.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                  Pieces &amp; Photos Here ({selectedSpot.posts.length})
+                </p>
+                {selectedSpot.posts.map((post) => (
+                  <Link
+                    key={post.id}
+                    href={`/post/${post.id}`}
+                    className="flex items-center gap-3 rounded-xl border border-[#2A2A3F] bg-[#12121D] p-2 hover:border-[#FF1E8E]"
+                  >
+                    <img
+                      src={post.imageUrl}
+                      alt={post.title}
+                      className="h-14 w-20 rounded-lg object-cover"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-xs font-bold text-white">{post.title}</p>
+                      <div className="mt-1">
+                        <StarRatingDisplay rating={post.avgRating} />
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+
+              <div className="mt-4 flex flex-col gap-2">
+                <a
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${selectedSpot.lat},${selectedSpot.lng}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#00E5FF] px-4 py-2 text-xs font-extrabold uppercase text-[#08080F]"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  Directions in Google Maps
+                </a>
+                <Link
+                  href={`/submit?spotId=${selectedSpot.id}`}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#FF1E8E] bg-[#FF1E8E]/15 px-4 py-2 text-xs font-bold text-[#FF6BB5]"
+                >
+                  <Camera className="h-3.5 w-3.5" />
+                  Upload Your Shot of This Wall
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <div className="neon-card rounded-2xl p-6 text-center text-sm text-zinc-400">
+              Select a pin on the map to inspect the wall, pieces, and directions.
+            </div>
+          )}
+
+          {/* Quick Spot Directory */}
+          <div className="neon-card max-h-60 overflow-y-auto rounded-2xl p-4">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-zinc-400">
+              All Mapped Spots ({filteredSpots.length})
+            </p>
+            <div className="space-y-1.5">
+              {filteredSpots.map((sp) => (
+                <button
+                  key={sp.id}
+                  type="button"
+                  onClick={() => setSelectedSpotId(sp.id)}
+                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs transition ${
+                    sp.id === selectedSpot?.id
+                      ? "bg-[#FF1E8E]/20 font-bold text-white"
+                      : "bg-[#131320] text-zinc-300 hover:bg-[#1C1C2E]"
+                  }`}
+                >
+                  <span className="truncate">{sp.title}</span>
+                  <span className="ml-2 shrink-0 text-[11px] text-zinc-400">
+                    {sp.city.name}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
