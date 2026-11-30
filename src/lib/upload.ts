@@ -17,6 +17,17 @@ export async function processAndSaveImage(file: File): Promise<string> {
   const arrayBuffer = await file.arrayBuffer();
   const inputBuffer = Buffer.from(arrayBuffer);
 
+  // On Vercel serverless (read-only filesystem), encode WebP as a compressed data URI
+  if (process.env.VERCEL) {
+    const webpBuffer = await sharp(inputBuffer)
+      .rotate()
+      .resize({ width: 1200, height: 1200, fit: "inside", withoutEnlargement: true })
+      .webp({ quality: 80 })
+      .toBuffer();
+
+    return `data:image/webp;base64,${webpBuffer.toString("base64")}`;
+  }
+
   const outputDir = path.join(process.cwd(), "public", "uploads");
   await fs.mkdir(outputDir, { recursive: true });
 

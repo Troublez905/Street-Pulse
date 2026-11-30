@@ -18,6 +18,7 @@ tsconfig.tsbuildinfo
 # Environment files
 .env
 .env*.local
+.vercel
 
 # Debug
 npm-debug.log*
@@ -32,3 +33,6 @@ Thumbs.db
 /Street Pulse_ Neon Alley Graffiti.png
 /Street Pulse_ Neon Graffiti Nights.png
 /Street Pulse_ Urban Graffiti Vibes.png
+
+.vercel
+.env*

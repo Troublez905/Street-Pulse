@@ -6,8 +6,11 @@ const prisma = new PrismaClient();
 
 function writeSeedSvg(filename: string, svg: string): string {
   const dir = path.join(process.cwd(), "public", "seed");
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, filename), svg, "utf8");
+  const targetPath = path.join(dir, filename);
+  if (!fs.existsSync(targetPath)) {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(targetPath, svg, "utf8");
+  }
   return `/seed/${filename}`;
 }
 
@@ -111,6 +114,14 @@ function daysFromNow(days: number): Date {
 }
 
 async function main() {
+  if (process.argv.includes("--if-empty")) {
+    const cityCount = await prisma.city.count();
+    if (cityCount > 0) {
+      console.log("Database already seeded, skipping.");
+      return;
+    }
+  }
+
   console.log("Seeding Street Pulse database...");
 
   // Clear existing data in dependency order
