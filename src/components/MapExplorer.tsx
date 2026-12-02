@@ -70,33 +70,37 @@ export function MapExplorer({
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <h1 className="font-graffiti text-2xl text-white sm:text-3xl">
-            Street Art &amp; Wall Map
+          <span className="inline-block rounded-full border border-[#FFE600]/40 bg-[#FFE600]/10 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#FFE600]">
+            Every Wall Has a Story.
+          </span>
+          <h1 className="mt-1.5 font-graffiti text-2xl text-white sm:text-3xl">
+            STREET ART &amp; WALL MAP
           </h1>
           <p className="mt-1 text-sm text-zinc-400">
-            Find mapped graffiti pieces, legal walls, sponsor shops, and snap your own street photos.
+            Discover mapped graffiti pieces, legal walls, sponsor shops, and upload your own street
+            shots.
           </p>
         </div>
 
         <Link
           href="/submit"
-          className="inline-flex items-center gap-2 rounded-xl bg-[#FFD400] px-4 py-2 text-xs font-extrabold uppercase text-[#08080F] hover:bg-[#ffe44d]"
+          className="pulse-btn-pink inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold uppercase"
         >
           <MapPin className="h-4 w-4" />
           Pin a New Spot
         </Link>
       </div>
 
-      {/* Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#2A2A3F] bg-[#11111B] p-4">
+      {/* Filter Bar */}
+      <div className="pulse-card-pink flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => handleCitySelect("all")}
             className={`rounded-full px-3 py-1 text-xs font-bold ${
               citySlug === "all"
-                ? "bg-[#FFD400] text-[#08080F]"
-                : "bg-[#1A1A2B] text-zinc-300 hover:text-white"
+                ? "bg-[#FFE600] text-[#0D0D10]"
+                : "bg-[#1A1A26] text-zinc-300 hover:text-white"
             }`}
           >
             All Cities ({spots.length})
@@ -108,8 +112,8 @@ export function MapExplorer({
               onClick={() => handleCitySelect(c.slug)}
               className={`rounded-full px-3 py-1 text-xs font-bold ${
                 citySlug === c.slug
-                  ? "bg-[#FFD400] text-[#08080F]"
-                  : "bg-[#1A1A2B] text-zinc-300 hover:text-white"
+                  ? "bg-[#FFE600] text-[#0D0D10]"
+                  : "bg-[#1A1A26] text-zinc-300 hover:text-white"
               }`}
             >
               {c.name}
@@ -121,7 +125,7 @@ export function MapExplorer({
           <select
             value={wallType}
             onChange={(e) => setWallType(e.target.value)}
-            className="rounded-lg border border-[#2A2A3F] bg-[#171726] px-3 py-1.5 text-xs font-semibold text-white outline-none"
+            className="rounded-lg border border-[#2B2B38] bg-[#171722] px-3 py-1.5 text-xs font-semibold text-white outline-none"
           >
             <option value="ALL">All Wall Types</option>
             {Object.entries(WALL_TYPE_META).map(([key, meta]) => (
@@ -136,8 +140,8 @@ export function MapExplorer({
             onClick={() => setShowSponsors((p) => !p)}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold ${
               showSponsors
-                ? "border-[#FFD400]/60 bg-[#FFD400]/15 text-[#FFD400]"
-                : "border-[#2A2A3F] bg-[#171726] text-zinc-400"
+                ? "border-[#FFE600]/60 bg-[#FFE600]/15 text-[#FFE600]"
+                : "border-[#2B2B38] bg-[#171722] text-zinc-400"
             }`}
           >
             <Store className="h-3.5 w-3.5" />
@@ -148,7 +152,7 @@ export function MapExplorer({
 
       {/* Map + Selected Spot Drawer */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-8">
+        <div className="space-y-3 lg:col-span-8">
           <StreetMap
             centerLat={centerLat}
             centerLng={centerLng}
@@ -159,13 +163,31 @@ export function MapExplorer({
             onSelectSpot={setSelectedSpotId}
             heightClass="h-[520px]"
           />
+
+          {/* Map Legend Bar */}
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#2B2B38] bg-[#121219] px-4 py-2.5 text-xs">
+            <span className="font-graffiti text-[11px] text-[#FFE600]">MAP LEGEND:</span>
+            {Object.entries(WALL_TYPE_META).map(([key, meta]) => (
+              <span key={key} className="inline-flex items-center gap-1.5 text-zinc-300">
+                <span
+                  className="h-2.5 w-2.5 rounded-full"
+                  style={{ backgroundColor: meta.color }}
+                />
+                {meta.label}
+              </span>
+            ))}
+            <span className="inline-flex items-center gap-1.5 text-[#FFE600]">
+              <Store className="h-3.5 w-3.5" />
+              Sponsor Shop
+            </span>
+          </div>
         </div>
 
         <div className="space-y-4 lg:col-span-4">
           {selectedSpot ? (
-            <div className="neon-card rounded-2xl p-5">
+            <div className="pulse-card-gold rounded-2xl p-5">
               <div className="flex items-center justify-between">
-                <span className="rounded-full bg-[#1C1C2E] px-2.5 py-0.5 text-[11px] font-bold text-[#00E5FF]">
+                <span className="rounded-full bg-[#1C1C2A] px-2.5 py-0.5 text-[11px] font-bold text-[#00E5FF]">
                   {WALL_TYPE_META[(selectedSpot.wallType as WallType) || "STREET_SIGHTING"]?.label}
                 </span>
                 <span className="text-xs text-zinc-400">{selectedSpot.city.name}</span>
@@ -185,7 +207,7 @@ export function MapExplorer({
                   <Link
                     key={post.id}
                     href={`/post/${post.id}`}
-                    className="flex items-center gap-3 rounded-xl border border-[#2A2A3F] bg-[#12121D] p-2 hover:border-[#FF1E8E]"
+                    className="flex items-center gap-3 rounded-xl border border-[#2B2B38] bg-[#121219] p-2 hover:border-[#FF008C]"
                   >
                     <img
                       src={post.imageUrl}
@@ -207,14 +229,14 @@ export function MapExplorer({
                   href={`https://www.google.com/maps/dir/?api=1&destination=${selectedSpot.lat},${selectedSpot.lng}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#00E5FF] px-4 py-2 text-xs font-extrabold uppercase text-[#08080F]"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#00E5FF] px-4 py-2 text-xs font-extrabold uppercase text-[#0D0D10]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   Directions in Google Maps
                 </a>
                 <Link
                   href={`/submit?spotId=${selectedSpot.id}`}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#FF1E8E] bg-[#FF1E8E]/15 px-4 py-2 text-xs font-bold text-[#FF6BB5]"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#FF008C] bg-[#FF008C]/15 px-4 py-2 text-xs font-bold text-[#FF6BB5]"
                 >
                   <Camera className="h-3.5 w-3.5" />
                   Upload Your Shot of This Wall
@@ -227,7 +249,6 @@ export function MapExplorer({
             </div>
           )}
 
-          {/* Quick Spot Directory */}
           <div className="neon-card max-h-60 overflow-y-auto rounded-2xl p-4">
             <p className="mb-2 text-xs font-bold uppercase tracking-wider text-zinc-400">
               All Mapped Spots ({filteredSpots.length})
@@ -240,8 +261,8 @@ export function MapExplorer({
                   onClick={() => setSelectedSpotId(sp.id)}
                   className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs transition ${
                     sp.id === selectedSpot?.id
-                      ? "bg-[#FF1E8E]/20 font-bold text-white"
-                      : "bg-[#131320] text-zinc-300 hover:bg-[#1C1C2E]"
+                      ? "bg-[#FF008C]/20 font-bold text-white"
+                      : "bg-[#13131C] text-zinc-300 hover:bg-[#1C1C2A]"
                   }`}
                 >
                   <span className="truncate">{sp.title}</span>

@@ -3,6 +3,7 @@
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AvatarPicker } from "@/components/AvatarPicker";
 import { ONBOARDING_ROLES, type OnboardingRole } from "@/lib/constants";
 
 interface CityOption {
@@ -16,7 +17,7 @@ export default function SettingsPage() {
   const [cities, setCities] = useState<CityOption[]>([]);
   const [displayName, setDisplayName] = useState("");
   const [bio, setBio] = useState("");
-  const [avatarUrl, setAvatarUrl] = useState("");
+  const [avatarUrl, setAvatarUrl] = useState("/brand/avatars/avatar-01.webp");
   const [role, setRole] = useState<OnboardingRole>("REVIEWER");
   const [homeCityId, setHomeCityId] = useState("");
   const [crewName, setCrewName] = useState("");
@@ -34,7 +35,7 @@ export default function SettingsPage() {
         if (d?.user) {
           setDisplayName(d.user.displayName || "");
           setBio(d.user.bio || "");
-          setAvatarUrl(d.user.avatarUrl || "");
+          setAvatarUrl(d.user.avatarUrl || "/brand/avatars/avatar-01.webp");
           setHomeCityId(d.user.homeCityId || "");
           setCrewName(d.user.crewName || "");
           setCameraGear(d.user.cameraGear || "");
@@ -81,8 +82,13 @@ export default function SettingsPage() {
   }
 
   return (
-    <form onSubmit={save} className="neon-card mx-auto max-w-2xl space-y-5 rounded-2xl p-6 sm:p-8">
+    <form
+      onSubmit={save}
+      className="pulse-card-pink mx-auto max-w-2xl space-y-5 rounded-2xl p-6 sm:p-8"
+    >
       <h1 className="font-graffiti text-2xl text-white">Profile &amp; Account Settings</h1>
+
+      <AvatarPicker value={avatarUrl} onChange={setAvatarUrl} />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
@@ -92,7 +98,7 @@ export default function SettingsPage() {
             required
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-[#2A2A3F] bg-[#0D0D17] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3.5 py-2.5 text-sm text-white"
           />
         </div>
         <div>
@@ -100,7 +106,7 @@ export default function SettingsPage() {
           <select
             value={homeCityId}
             onChange={(e) => setHomeCityId(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-[#2A2A3F] bg-[#0D0D17] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3.5 py-2.5 text-sm text-white"
           >
             <option value="">-- Select City --</option>
             {cities.map((c) => (
@@ -118,7 +124,7 @@ export default function SettingsPage() {
           <select
             value={role}
             onChange={(e) => setRole(e.target.value as OnboardingRole)}
-            className="mt-1.5 w-full rounded-xl border border-[#2A2A3F] bg-[#0D0D17] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3.5 py-2.5 text-sm text-white"
           >
             <option value="ARTIST">Graffiti Artist</option>
             <option value="PHOTOGRAPHER">Street Photographer</option>
@@ -128,12 +134,12 @@ export default function SettingsPage() {
       )}
 
       <div>
-        <label className="text-xs font-bold uppercase text-zinc-400">Avatar Image URL</label>
+        <label className="text-xs font-bold uppercase text-zinc-400">Custom Avatar URL</label>
         <input
           type="text"
           value={avatarUrl}
           onChange={(e) => setAvatarUrl(e.target.value)}
-          className="mt-1.5 w-full rounded-xl border border-[#2A2A3F] bg-[#0D0D17] px-3.5 py-2.5 text-sm text-white"
+          className="mt-1.5 w-full rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3.5 py-2.5 text-sm text-white"
         />
       </div>
 
@@ -144,7 +150,7 @@ export default function SettingsPage() {
             type="text"
             value={crewName}
             onChange={(e) => setCrewName(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-[#2A2A3F] bg-[#0D0D17] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3.5 py-2.5 text-sm text-white"
           />
         </div>
         <div>
@@ -153,7 +159,7 @@ export default function SettingsPage() {
             type="text"
             value={cameraGear}
             onChange={(e) => setCameraGear(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-[#2A2A3F] bg-[#0D0D17] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3.5 py-2.5 text-sm text-white"
           />
         </div>
       </div>
@@ -164,14 +170,14 @@ export default function SettingsPage() {
           rows={3}
           value={bio}
           onChange={(e) => setBio(e.target.value)}
-          className="mt-1.5 w-full rounded-xl border border-[#2A2A3F] bg-[#0D0D17] px-3.5 py-2.5 text-sm text-white"
+          className="mt-1.5 w-full rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3.5 py-2.5 text-sm text-white"
         />
       </div>
 
       <div className="flex items-center justify-between">
         <button
           type="submit"
-          className="rounded-xl bg-[#FF1E8E] px-6 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white"
+          className="pulse-btn-pink rounded-xl px-6 py-2.5 text-xs font-extrabold uppercase tracking-wider"
         >
           Save Changes
         </button>

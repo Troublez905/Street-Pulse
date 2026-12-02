@@ -4,6 +4,7 @@ import { Camera, Crown, MessageSquareHeart } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AvatarPicker } from "@/components/AvatarPicker";
 import { GRAFFITI_STYLES, type OnboardingRole } from "@/lib/constants";
 
 interface CityOption {
@@ -19,6 +20,7 @@ export default function OnboardingPage() {
   const [role, setRole] = useState<OnboardingRole>("ARTIST");
   const [handle, setHandle] = useState("");
   const [displayName, setDisplayName] = useState("");
+  const [avatarUrl, setAvatarUrl] = useState("/brand/avatars/avatar-01.webp");
   const [homeCityId, setHomeCityId] = useState("");
   const [bio, setBio] = useState("");
   const [crewName, setCrewName] = useState("");
@@ -41,6 +43,9 @@ export default function OnboardingPage() {
           setHandle(d.user.handle || "");
           setDisplayName(d.user.displayName || "");
           setBio(d.user.bio || "");
+          if (d.user.avatarUrl && d.user.avatarUrl !== "/seed/avatar-default.svg") {
+            setAvatarUrl(d.user.avatarUrl);
+          }
           if (d.user.homeCityId) setHomeCityId(d.user.homeCityId);
           if (
             d.user.role === "ARTIST" ||
@@ -64,6 +69,7 @@ export default function OnboardingPage() {
         body: JSON.stringify({
           handle,
           displayName,
+          avatarUrl,
           role,
           homeCityId,
           bio,
@@ -95,12 +101,15 @@ export default function OnboardingPage() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="neon-card mx-auto max-w-3xl space-y-6 rounded-2xl p-6 sm:p-8">
+    <form
+      onSubmit={handleSubmit}
+      className="pulse-card-pink mx-auto max-w-3xl space-y-6 rounded-2xl p-6 sm:p-8"
+    >
       <div>
         <h1 className="font-graffiti text-2xl text-white">Choose Your Street Pulse Role</h1>
         <p className="mt-1 text-sm text-zinc-400">
-          Pick your account type so your profile, artwork gallery, and Wall Rank leaderboard match
-          how you contribute.
+          Pick your account type, avatar, and city so your profile and WallRanks board match how
+          you contribute.
         </p>
       </div>
 
@@ -111,22 +120,22 @@ export default function OnboardingPage() {
             key: "ARTIST" as const,
             title: "Graffiti Artist",
             icon: Crown,
-            color: "border-[#FF1E8E] bg-[#FF1E8E]/15",
-            desc: "Special Artist profile with artwork & graphics portfolio, mapped pieces, and Monthly Top 3 Release Night eligibility.",
+            color: "border-[#FF008C] bg-[#FF008C]/15",
+            desc: "Artwork & graphics portfolio, mapped pieces, and Monthly Top 3 Release Night eligibility.",
           },
           {
             key: "PHOTOGRAPHER" as const,
             title: "Photographer",
             icon: Camera,
             color: "border-[#00E5FF] bg-[#00E5FF]/15",
-            desc: "Special Photographer profile showcasing street captures, gear, spotted wall maps, and artist credits.",
+            desc: "Street captures gallery, gear, spotted wall maps, and artist credits.",
           },
           {
             key: "REVIEWER" as const,
             title: "Reviewer",
             icon: MessageSquareHeart,
-            color: "border-[#A855F7] bg-[#A855F7]/15",
-            desc: "Rate pieces 1–5★, write critiques, earn bonus points from Likes, and climb the Reviewer leaderboard.",
+            color: "border-[#942BFF] bg-[#942BFF]/15",
+            desc: "Rate pieces 1–5★, write critiques, earn bonus points from Likes, and climb WallRanks.",
           },
         ].map((item) => {
           const Icon = item.icon;
@@ -139,7 +148,7 @@ export default function OnboardingPage() {
               className={`rounded-xl border p-4 text-left transition ${
                 active
                   ? item.color
-                  : "border-[#2A2A3F] bg-[#12121D] hover:border-zinc-500"
+                  : "border-[#2B2B38] bg-[#121219] hover:border-zinc-500"
               }`}
             >
               <Icon className="h-6 w-6 text-white" />
@@ -150,6 +159,8 @@ export default function OnboardingPage() {
         })}
       </div>
 
+      <AvatarPicker value={avatarUrl} onChange={setAvatarUrl} />
+
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="text-xs font-bold uppercase text-zinc-400">Handle (@tag)</label>
@@ -158,7 +169,7 @@ export default function OnboardingPage() {
             required
             value={handle}
             onChange={(e) => setHandle(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-[#2A2A3F] bg-[#0D0D17] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3.5 py-2.5 text-sm text-white"
           />
         </div>
         <div>
@@ -168,7 +179,7 @@ export default function OnboardingPage() {
             required
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-[#2A2A3F] bg-[#0D0D17] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3.5 py-2.5 text-sm text-white"
           />
         </div>
         <div>
@@ -176,7 +187,7 @@ export default function OnboardingPage() {
           <select
             value={homeCityId}
             onChange={(e) => setHomeCityId(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-[#2A2A3F] bg-[#0D0D17] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3.5 py-2.5 text-sm text-white"
           >
             {cities.map((c) => (
               <option key={c.id} value={c.id}>
@@ -194,7 +205,7 @@ export default function OnboardingPage() {
               value={crewName}
               onChange={(e) => setCrewName(e.target.value)}
               placeholder="e.g. Steel Crown Crew"
-              className="mt-1.5 w-full rounded-xl border border-[#2A2A3F] bg-[#0D0D17] px-3.5 py-2.5 text-sm text-white"
+              className="mt-1.5 w-full rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3.5 py-2.5 text-sm text-white"
             />
           </div>
         )}
@@ -207,7 +218,7 @@ export default function OnboardingPage() {
               value={cameraGear}
               onChange={(e) => setCameraGear(e.target.value)}
               placeholder="e.g. Sony A7IV + 24mm"
-              className="mt-1.5 w-full rounded-xl border border-[#2A2A3F] bg-[#0D0D17] px-3.5 py-2.5 text-sm text-white"
+              className="mt-1.5 w-full rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3.5 py-2.5 text-sm text-white"
             />
           </div>
         )}
@@ -220,7 +231,7 @@ export default function OnboardingPage() {
           value={bio}
           onChange={(e) => setBio(e.target.value)}
           placeholder="Tell the scene about your style, city, or favorite spots..."
-          className="mt-1.5 w-full rounded-xl border border-[#2A2A3F] bg-[#0D0D17] px-3.5 py-2.5 text-sm text-white"
+          className="mt-1.5 w-full rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3.5 py-2.5 text-sm text-white"
         />
       </div>
 
@@ -239,7 +250,7 @@ export default function OnboardingPage() {
                   )
                 }
                 className={`rounded-full px-3 py-1 text-xs font-bold ${
-                  active ? "bg-[#FF1E8E] text-white" : "bg-[#171726] text-zinc-300"
+                  active ? "bg-[#FF008C] text-white" : "bg-[#171722] text-zinc-300"
                 }`}
               >
                 #{tag}
@@ -254,7 +265,7 @@ export default function OnboardingPage() {
       <button
         type="submit"
         disabled={saving}
-        className="w-full rounded-xl bg-[#FFD400] py-3 text-sm font-extrabold uppercase tracking-wider text-[#08080F] hover:bg-[#ffe44d] disabled:opacity-50"
+        className="w-full rounded-xl bg-[#FFE600] py-3 text-sm font-extrabold uppercase tracking-wider text-[#0D0D10] hover:bg-[#fff05a] disabled:opacity-50"
       >
         {saving ? "Saving Profile..." : "Save & Open My Profile"}
       </button>
