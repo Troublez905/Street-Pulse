@@ -1,19 +1,21 @@
 "use client";
 
 import {
-  CalendarDays,
   Camera,
   Crown,
   Flame,
+  Info,
   LogIn,
   LogOut,
   MapPin,
   Menu,
+  Newspaper,
   PlusCircle,
   Shield,
   Store,
   Trophy,
   User as UserIcon,
+  Users,
   X,
 } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
@@ -28,6 +30,17 @@ interface CityOption {
   name: string;
 }
 
+const CITY_AWARE_ROUTES = new Set([
+  "/",
+  "/map",
+  "/leaderboard",
+  "/artists",
+  "/captures",
+  "/news",
+  "/events",
+  "/sponsors",
+]);
+
 function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -41,8 +54,10 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
     { href: "/", label: "Home", icon: Flame },
     { href: "/map", label: "Street Map", icon: MapPin },
     { href: "/leaderboard", label: "WallRanks", icon: Trophy },
-    { href: "/events", label: "Release Nights", icon: CalendarDays },
-    { href: "/sponsors", label: "Sponsors", icon: Store },
+    { href: "/artists", label: "Artists", icon: Users },
+    { href: "/captures", label: "Captures", icon: Camera },
+    { href: "/news", label: "News", icon: Newspaper },
+    { href: "/about", label: "About", icon: Info },
   ];
 
   function handleCityChange(citySlug: string) {
@@ -53,15 +68,13 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
       params.set("city", citySlug);
     }
     const qs = params.toString();
-    const targetPath =
-      pathname === "/" ||
-      pathname === "/map" ||
-      pathname === "/leaderboard" ||
-      pathname === "/events" ||
-      pathname === "/sponsors"
-        ? pathname
-        : "/";
+    const targetPath = CITY_AWARE_ROUTES.has(pathname) ? pathname : "/";
     router.push(qs ? `${targetPath}?${qs}` : targetPath);
+  }
+
+  function buildHref(baseHref: string) {
+    if (activeCity === "all" || !CITY_AWARE_ROUTES.has(baseHref)) return baseHref;
+    return `${baseHref}?city=${activeCity}`;
   }
 
   const userRole = (session?.user?.role as UserRole | undefined) ?? "REVIEWER";
@@ -69,25 +82,71 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
 
   return (
     <>
-      <header className="relative z-40 border-b border-[#2B2B38] bg-[#0D0D10]">
-        {/* Official Street Pulse Skyline Header Banner */}
+      {/* Non-sticky top brand banner */}
+      <header className="relative bg-[#0D0D10]">
         <div className="relative mx-auto w-full max-w-7xl overflow-hidden">
-          <Link href="/" className="group relative block">
+          <Link href="/" className="block">
             <img
               src="/brand/ui/header-skyline-banner.webp"
               alt="Street Pulse — Where the Streets Come Alive"
               className="h-24 w-full object-cover object-center sm:h-28 md:h-32"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0D0D10]/70" />
           </Link>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#0D0D10] via-[#0D0D10]/30 to-transparent" />
+        </div>
+      </header>
 
-          {/* Official Tagline + City Switcher Pill */}
-          <div className="absolute right-3 top-2.5 flex items-center gap-2">
-            <span className="hidden rounded-full border border-[#FFE600]/40 bg-[#0D0D10]/90 px-3 py-1 text-[11px] font-bold tracking-wide text-[#FFE600] backdrop-blur-md lg:inline-block">
-              Where the Streets Come Alive.
-            </span>
-            <div className="flex items-center gap-1.5 rounded-full border border-[#FF008C]/70 bg-[#0D0D10]/90 px-3 py-1 backdrop-blur-md">
-              <MapPin className="h-3.5 w-3.5 text-[#FFE600]" />
+      {/* Docked Sticky Navigation Bar */}
+      <nav
+        aria-label="Primary navigation"
+        className="sticky top-0 z-50 border-t border-[#FF008C] border-b border-[#2B2B38] bg-[#0D0D10]/95 shadow-[0_-1px_16px_rgba(255,0,140,0.45)] backdrop-blur-md"
+      >
+        <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-2 px-3 xl:px-5">
+          {/* Desktop 7-Route Nav */}
+          <div className="hidden items-center gap-0.5 lg:flex xl:gap-1.5">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const active =
+                item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={buildHref(item.href)}
+                  className={`relative flex h-12 items-center gap-1.5 whitespace-nowrap px-2 text-[13px] font-semibold transition xl:px-3 ${
+                    active
+                      ? "bg-[#FF008C]/15 text-[#F5F5F5]"
+                      : "text-zinc-400 hover:bg-[#14141A] hover:text-[#FFE600]"
+                  }`}
+                >
+                  <Icon className={`h-[15px] w-[15px] ${active ? "text-[#FF008C]" : ""}`} />
+                  <span>{item.label}</span>
+                  {active && (
+                    <span className="absolute inset-x-1 bottom-0 h-[2px] bg-[#FF008C] shadow-[0_0_10px_#FF008C]" />
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Mobile / Tablet Left Toggle */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="rounded-lg border border-[#2B2B38] bg-[#14141A] p-1.5 text-white"
+              aria-label="Toggle Menu"
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+            <Link href="/" className="font-graffiti text-sm text-[#FFE600]">
+              STREET PULSE
+            </Link>
+          </div>
+
+          {/* Right Action Cluster */}
+          <div className="flex shrink-0 items-center gap-1.5 xl:gap-2">
+            <div className="hidden h-8 items-center gap-1 rounded-lg border border-[#2B2B38] bg-[#14141A] px-2 sm:flex">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#FFE600]" />
               <label htmlFor="city-switcher" className="sr-only">
                 Filter by City
               </label>
@@ -95,7 +154,7 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
                 id="city-switcher"
                 value={activeCity}
                 onChange={(e) => handleCityChange(e.target.value)}
-                className="bg-transparent text-xs font-semibold text-white outline-none sm:text-sm"
+                className="max-w-[116px] truncate bg-transparent text-xs font-semibold text-white outline-none"
               >
                 <option value="all" className="bg-[#14141A] text-white">
                   All Cities
@@ -107,160 +166,148 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
                 ))}
               </select>
             </div>
-          </div>
 
-          {/* Primary Navigation Bar */}
-          <div className="border-t-2 border-[#FF008C] bg-[#101016]/95 px-3 py-2.5 shadow-[0_0_28px_rgba(255,0,140,0.3)] sm:px-5">
-            <div className="flex items-center justify-between gap-3">
-              {/* Desktop Nav Pills */}
-              <nav className="hidden items-center gap-1.5 md:flex">
-                {navItems.map((item) => {
-                  const Icon = item.icon;
-                  const active =
-                    item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-                  const hrefWithCity =
-                    activeCity !== "all" ? `${item.href}?city=${activeCity}` : item.href;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={hrefWithCity}
-                      className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-sm font-bold transition ${
-                        active
-                          ? "bg-[#FF008C] text-white shadow-[0_0_18px_rgba(255,0,140,0.55)]"
-                          : "text-zinc-200 hover:bg-[#1E1E2B] hover:text-[#FFE600]"
-                      }`}
-                    >
-                      <Icon className="h-4 w-4" />
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </nav>
+            <Link
+              href="/submit"
+              className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#FFE600] px-3 text-xs font-extrabold uppercase tracking-wide text-[#0D0D10] transition hover:bg-[#fff05a]"
+            >
+              <PlusCircle className="h-3.5 w-3.5" />
+              <span>Drop Piece</span>
+            </Link>
 
-              {/* Mobile Menu Button */}
-              <div className="flex items-center gap-2 md:hidden">
-                <button
-                  type="button"
-                  onClick={() => setMobileOpen((prev) => !prev)}
-                  className="rounded-lg border border-[#2B2B38] bg-[#161622] p-2 text-white"
-                  aria-label="Toggle Menu"
-                >
-                  {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-                </button>
-                <span className="font-graffiti text-sm text-[#FFE600]">STREET PULSE</span>
-              </div>
-
-              {/* Right Actions */}
-              <div className="flex items-center gap-2">
-                <Link
-                  href="/submit"
-                  className="flex items-center gap-1.5 rounded-xl bg-[#FFE600] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wide text-[#0D0D10] transition hover:bg-[#fff05a] sm:text-sm"
-                >
-                  <PlusCircle className="h-4 w-4" />
-                  <span>Drop Piece</span>
-                </Link>
-
-                {session?.user ? (
-                  <div className="flex items-center gap-2">
-                    {session.user.role === "ADMIN" && (
-                      <Link
-                        href="/admin"
-                        className="hidden items-center gap-1 rounded-xl border border-[#FFE600]/50 bg-[#FFE600]/10 px-2.5 py-1.5 text-xs font-bold text-[#FFE600] sm:flex"
-                      >
-                        <Shield className="h-3.5 w-3.5" />
-                        Admin
-                      </Link>
-                    )}
-                    <Link
-                      href={
-                        session.user.onboarded && session.user.handle
-                          ? `/u/${session.user.handle}`
-                          : "/onboarding"
-                      }
-                      className="flex items-center gap-2 rounded-xl border border-[#2B2B38] bg-[#171722] px-2.5 py-1 text-xs font-semibold text-white hover:border-[#FF008C]"
-                    >
-                      <img
-                        src={session.user.image || "/brand/avatars/avatar-01.webp"}
-                        alt={session.user.name || "Profile"}
-                        className="h-6 w-6 rounded-full object-cover"
-                      />
-                      <span className="hidden max-w-[110px] truncate sm:inline">
-                        @{session.user.handle || "setup"}
-                      </span>
-                      <span
-                        className={`hidden rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase lg:inline ${roleBadge.badgeClass}`}
-                      >
-                        {roleBadge.shortLabel}
-                      </span>
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => signOut({ callbackUrl: "/" })}
-                      title="Sign Out"
-                      className="rounded-xl border border-[#2B2B38] bg-[#171722] p-1.5 text-zinc-300 hover:border-[#FF303F] hover:text-[#FF303F]"
-                    >
-                      <LogOut className="h-4 w-4" />
-                    </button>
-                  </div>
-                ) : (
-                  <Link
-                    href="/auth/signin"
-                    className="flex items-center gap-1.5 rounded-xl border border-[#00E5FF]/60 bg-[#00E5FF]/15 px-3 py-1.5 text-xs font-bold text-[#4DF0FF] transition hover:bg-[#00E5FF]/25 sm:text-sm"
-                  >
-                    <LogIn className="h-4 w-4" />
-                    <span>Sign In</span>
-                  </Link>
-                )}
-              </div>
-            </div>
-
-            {/* Mobile Drawer */}
-            {mobileOpen && (
-              <nav className="mt-3 flex flex-col gap-1 border-t border-[#2B2B38] pt-3 md:hidden">
-                {navItems.map((item) => {
-                  const Icon = item.icon;
-                  const hrefWithCity =
-                    activeCity !== "all" ? `${item.href}?city=${activeCity}` : item.href;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={hrefWithCity}
-                      onClick={() => setMobileOpen(false)}
-                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-zinc-100 hover:bg-[#1E1E2B]"
-                    >
-                      <Icon className="h-4 w-4 text-[#FF008C]" />
-                      {item.label}
-                    </Link>
-                  );
-                })}
-                {session?.user?.role === "ADMIN" && (
+            {session?.user ? (
+              <div className="flex items-center gap-1.5">
+                {session.user.role === "ADMIN" && (
                   <Link
                     href="/admin"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-[#FFE600] hover:bg-[#1E1E2B]"
+                    className="hidden h-8 items-center gap-1 rounded-lg border border-[#FFE600]/50 bg-[#FFE600]/10 px-2 text-xs font-bold text-[#FFE600] xl:inline-flex"
                   >
-                    <Shield className="h-4 w-4" />
-                    Admin Dashboard
+                    <Shield className="h-3.5 w-3.5" />
+                    Admin
                   </Link>
                 )}
-                {session?.user && (
-                  <Link
-                    href="/settings"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-zinc-300 hover:bg-[#1E1E2B]"
+                <Link
+                  href={
+                    session.user.onboarded && session.user.handle
+                      ? `/u/${session.user.handle}`
+                      : "/onboarding"
+                  }
+                  className="flex h-8 items-center gap-1.5 rounded-lg border border-[#2B2B38] bg-[#14141A] px-2 text-xs font-semibold text-white hover:border-[#FF008C]"
+                  title={`@${session.user.handle || "setup"}`}
+                >
+                  <img
+                    src={session.user.image || "/brand/avatars/avatar-01.webp"}
+                    alt={session.user.name || "Profile"}
+                    className="h-6 w-6 rounded-full object-cover"
+                  />
+                  <span className="hidden max-w-[100px] truncate xl:inline">
+                    @{session.user.handle || "setup"}
+                  </span>
+                  <span
+                    className={`hidden rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase 2xl:inline ${roleBadge.badgeClass}`}
                   >
-                    <UserIcon className="h-4 w-4" />
-                    Account Settings
-                  </Link>
-                )}
-              </nav>
+                    {roleBadge.shortLabel}
+                  </span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => signOut({ callbackUrl: "/" })}
+                  title="Sign Out"
+                  className="hidden h-8 w-8 items-center justify-center rounded-lg border border-[#2B2B38] bg-[#14141A] text-zinc-300 hover:border-[#FF303F] hover:text-[#FF303F] sm:inline-flex"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ) : (
+              <Link
+                href="/auth/signin"
+                className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#00E5FF]/60 bg-[#00E5FF]/10 px-3 text-xs font-bold text-[#4DF0FF] transition hover:bg-[#00E5FF]/20"
+              >
+                <LogIn className="h-3.5 w-3.5" />
+                <span>Sign In</span>
+              </Link>
             )}
           </div>
         </div>
 
+        {/* Mobile / Tablet Expandable Drawer */}
+        {mobileOpen && (
+          <div className="border-t border-[#2B2B38] bg-[#0D0D10] px-4 py-3 lg:hidden">
+            <div className="mb-3 flex items-center gap-2 rounded-lg border border-[#2B2B38] bg-[#14141A] px-3 py-2 sm:hidden">
+              <MapPin className="h-4 w-4 text-[#FFE600]" />
+              <select
+                value={activeCity}
+                onChange={(e) => {
+                  handleCityChange(e.target.value);
+                  setMobileOpen(false);
+                }}
+                className="w-full bg-transparent text-xs font-semibold text-white outline-none"
+              >
+                <option value="all" className="bg-[#14141A] text-white">
+                  All Cities
+                </option>
+                {cities.map((c) => (
+                  <option key={c.id} value={c.slug} className="bg-[#14141A] text-white">
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="grid gap-1 sm:grid-cols-2">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const active =
+                  item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={buildHref(item.href)}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold ${
+                      active ? "bg-[#FF008C]/20 text-white" : "text-zinc-200 hover:bg-[#14141A]"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 text-[#FF008C]" />
+                    {item.label}
+                  </Link>
+                );
+              })}
+              <Link
+                href="/sponsors"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-zinc-200 hover:bg-[#14141A]"
+              >
+                <Store className="h-4 w-4 text-[#FFE600]" />
+                Sponsors &amp; Prizes
+              </Link>
+              {session?.user?.role === "ADMIN" && (
+                <Link
+                  href="/admin"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-[#FFE600] hover:bg-[#14141A]"
+                >
+                  <Shield className="h-4 w-4" />
+                  Admin Dashboard
+                </Link>
+              )}
+              {session?.user && (
+                <Link
+                  href="/settings"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-zinc-300 hover:bg-[#14141A]"
+                >
+                  <UserIcon className="h-4 w-4" />
+                  Account Settings
+                </Link>
+              )}
+            </div>
+          </div>
+        )}
+
         {/* Onboarding Nudge Banner */}
         {session?.user && !session.user.onboarded && pathname !== "/onboarding" && (
-          <div className="border-t border-[#FFE600]/40 bg-[#FFE600]/10 px-4 py-2 text-center text-xs font-medium text-[#FFE600]">
+          <div className="border-t border-[#FFE600]/40 bg-[#FFE600]/10 px-4 py-1.5 text-center text-xs font-medium text-[#FFE600]">
             Finish your Street Pulse profile: choose{" "}
             <span className="font-bold">Graffiti Artist</span>,{" "}
             <span className="font-bold">Photographer</span>, or{" "}
@@ -270,16 +317,16 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
             </Link>
           </div>
         )}
-      </header>
+      </nav>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-around border-t-2 border-[#FF008C]/60 bg-[#0D0D10]/95 px-2 py-2 backdrop-blur-md md:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-around border-t-2 border-[#FF008C]/60 bg-[#0D0D10]/95 px-2 py-2 backdrop-blur-md lg:hidden">
         {[
           { href: "/", label: "Home", icon: Flame },
           { href: "/map", label: "Map", icon: MapPin },
           { href: "/submit", label: "Drop", icon: PlusCircle },
           { href: "/leaderboard", label: "WallRanks", icon: Trophy },
-          { href: "/events", label: "Events", icon: CalendarDays },
+          { href: "/news", label: "News", icon: Newspaper },
         ].map((item) => {
           const Icon = item.icon;
           const active =
@@ -304,7 +351,7 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
 
 export function SiteHeader({ cities }: { cities: CityOption[] }) {
   return (
-    <Suspense fallback={<div className="h-32 bg-[#0D0D10]" />}>
+    <Suspense fallback={<div className="h-36 bg-[#0D0D10]" />}>
       <SiteHeaderInner cities={cities} />
     </Suspense>
   );
