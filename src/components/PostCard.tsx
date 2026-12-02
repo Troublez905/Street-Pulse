@@ -2,6 +2,7 @@ import { MapPin, MessageSquare } from "lucide-react";
 import Link from "next/link";
 import { RolePill } from "@/components/SiteHeader";
 import { StarRatingDisplay } from "@/components/StarRating";
+import { StreetAvatar } from "@/components/StreetAvatar";
 import { POST_TYPE_META, parseJsonArray, type PostType } from "@/lib/constants";
 
 export interface PostCardData {
@@ -113,10 +114,11 @@ export function PostCard({ post }: { post: PostCardData }) {
               href={`/u/${post.author.handle}`}
               className="flex min-w-0 items-center gap-2 hover:opacity-90"
             >
-              <img
+              <StreetAvatar
                 src={post.author.avatarUrl}
                 alt={post.author.displayName}
-                className="h-7 w-7 rounded-full border border-[#2A2A3F] object-cover"
+                role={post.author.role}
+                size="xs"
               />
               <div className="min-w-0">
                 <p className="truncate text-xs font-semibold text-white">

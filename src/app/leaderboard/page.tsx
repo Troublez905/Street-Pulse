@@ -1,6 +1,8 @@
-import { Award, Camera, Crown, Gift, MessageSquareHeart, ThumbsUp, Trophy } from "lucide-react";
+import { Award, Camera, Crown, Gift, MessageSquareHeart, ThumbsUp } from "lucide-react";
 import Link from "next/link";
+import { PageHeroBanner } from "@/components/SectionHeader";
 import { RolePill } from "@/components/SiteHeader";
+import { StreetAvatar } from "@/components/StreetAvatar";
 import {
   LEADERBOARD_CATEGORIES,
   LEADERBOARD_PERIODS,
@@ -88,38 +90,23 @@ export default async function LeaderboardPage({
 
   return (
     <div className="space-y-8">
-      {/* WallRanks Illustrated Banner Header */}
-      <section className="pulse-card-gold relative overflow-hidden rounded-2xl p-6">
-        <img
-          src="/brand/ui/card-trending-wall.webp"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-0 h-full w-1/2 object-cover opacity-20"
-        />
-        <div className="relative flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFE600]/50 bg-[#FFE600]/15 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#FFE600]">
-              <Trophy className="h-3.5 w-3.5" />
-              Earn Your Rank. Own Your Legacy.
-            </span>
-            <h1 className="mt-2 font-graffiti text-3xl text-white sm:text-4xl">
-              WALLRANKS <span className={catCopy.accent}>// {catCopy.title}</span>
-            </h1>
-            <p className="mt-1 text-sm text-zinc-300">
-              <strong className="text-[#FFE600]">{catCopy.slogan}</strong> Switch Weekly, Monthly,
-              and Yearly across Artists, Photographers, and Reviewers. Top 10 win Sponsor Rewards;
-              Monthly Top 3 Artists headline Release Nights.
-            </p>
-          </div>
-
+      <PageHeroBanner
+        kicker="Earn Your Rank. Own Your Legacy."
+        title={`WALLRANKS // ${catCopy.title.toUpperCase()}`}
+        description={`${catCopy.slogan} Switch Weekly, Monthly, and Yearly across Artists, Photographers, and Reviewers. Top 10 win Sponsor Rewards; Monthly Top 3 Artists headline Release Nights.`}
+        imageSrc="/brand/ui/card-trending-wall.webp"
+        imageAlt="Street Pulse WallRanks"
+        tone="gold"
+        imageClassName="scale-[1.03] object-cover object-right opacity-30"
+        rightSlot={
           <Link
             href="/events"
-            className="pulse-btn-pink shrink-0 rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider"
+            className="pulse-btn-pink inline-block rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider"
           >
             View Release Nights →
           </Link>
-        </div>
-      </section>
+        }
+      />
 
       {/* Category, Period & City Switchers */}
       <div className="neon-card flex flex-col gap-4 rounded-2xl p-4 lg:flex-row lg:items-center lg:justify-between">
@@ -248,10 +235,13 @@ export default async function LeaderboardPage({
               >
                 RANK #{entry.rank} {entry.rank === 1 ? `• ${catCopy.badge}` : ""}
               </span>
-              <img
+              <StreetAvatar
                 src={entry.avatarUrl}
                 alt={entry.displayName}
-                className="h-20 w-20 rounded-full border-2 border-[#FF008C] object-cover"
+                role={entry.role}
+                size="xl"
+                rank={entry.rank}
+                showCrown={entry.rank === 1}
               />
               <h3 className="mt-3 text-lg font-extrabold text-white">{entry.displayName}</h3>
               <p className="text-xs text-zinc-400">

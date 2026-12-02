@@ -5,6 +5,7 @@ import { FollowButton } from "@/components/FollowButton";
 import { PostCard } from "@/components/PostCard";
 import { RolePill } from "@/components/SiteHeader";
 import { StarRatingDisplay } from "@/components/StarRating";
+import { StreetAvatar } from "@/components/StreetAvatar";
 import { StreetMap, type MapSpotItem } from "@/components/StreetMap";
 import { getAuthSession } from "@/lib/auth";
 import { parseJsonArray } from "@/lib/constants";
@@ -158,10 +159,12 @@ export default async function UserProfilePage({
         <div className="relative px-5 pb-6 sm:px-8">
           <div className="-mt-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="flex items-end gap-4">
-              <img
+              <StreetAvatar
                 src={user.avatarUrl}
                 alt={user.displayName}
-                className="h-24 w-24 rounded-2xl border-4 border-[#12121D] bg-[#0B0B14] object-cover shadow-xl"
+                role={user.role}
+                size="xl"
+                showCrown={user.isVerified && user.role === "ARTIST"}
               />
               <div className="pb-1">
                 <div className="flex flex-wrap items-center gap-2">

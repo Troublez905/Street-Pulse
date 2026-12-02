@@ -1,6 +1,8 @@
-import { Camera, Crown, MapPin, Search, Star, Users } from "lucide-react";
+import { Camera, Crown, MapPin, Search, Star } from "lucide-react";
 import Link from "next/link";
+import { PageHeroBanner } from "@/components/SectionHeader";
 import { RolePill } from "@/components/SiteHeader";
+import { StreetAvatar } from "@/components/StreetAvatar";
 import { parseJsonArray } from "@/lib/constants";
 import { prisma } from "@/lib/prisma";
 
@@ -64,28 +66,15 @@ export default async function ArtistsDirectoryPage({
 
   return (
     <div className="space-y-6">
-      {/* Shared Hero Banner */}
-      <section className="relative h-44 overflow-hidden rounded-2xl border border-[#2B2B38] bg-[#14141A] sm:h-52">
-        <img
-          src="/brand/ui/card-mural-queen.webp"
-          alt="Street Pulse Creators"
-          className="absolute inset-0 h-full w-full object-cover object-right opacity-55"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D10]/95 via-[#0D0D10]/80 to-transparent" />
-        <div className="relative flex h-full flex-col justify-center p-6 sm:p-8">
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#FF008C]/50 bg-[#FF008C]/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#FF6BB5]">
-            <Users className="h-3.5 w-3.5" />
-            Creator Directory
-          </span>
-          <h1 className="mt-2 font-graffiti text-2xl text-white sm:text-4xl">
-            ARTIST &amp; CREATOR PROFILES
-          </h1>
-          <p className="mt-1 max-w-xl text-xs text-zinc-300 sm:text-sm">
-            Browse graffiti artists, street photographers, and top reviewers across Hamilton,
-            Toronto, and Niagara Falls.
-          </p>
-        </div>
-      </section>
+      <PageHeroBanner
+        kicker="Creator Directory"
+        title="ARTIST & CREATOR PROFILES"
+        description="Browse graffiti artists, street photographers, and top reviewers across Hamilton, Toronto, and Niagara Falls."
+        imageSrc="/brand/ui/card-mural-queen.webp"
+        imageAlt="Street Pulse Creators"
+        tone="pink"
+        imageClassName="object-cover object-right opacity-55"
+      />
 
       {/* Filter & Search Bar */}
       <section className="flex flex-col gap-3 rounded-2xl border border-[#2B2B38] bg-[#14141A] p-4 lg:flex-row lg:items-center lg:justify-between">
@@ -187,10 +176,12 @@ export default async function ArtistsDirectoryPage({
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <Link href={`/u/${u.handle}`} className="flex items-center gap-3">
-                      <img
+                      <StreetAvatar
                         src={u.avatarUrl}
                         alt={u.displayName}
-                        className="h-14 w-14 rounded-full border-2 border-[#2B2B38] object-cover"
+                        role={u.role}
+                        size="md"
+                        showCrown={u.isVerified && u.role === "ARTIST"}
                       />
                       <div className="min-w-0">
                         <h2 className="truncate text-base font-extrabold text-white hover:text-[#FFE600]">

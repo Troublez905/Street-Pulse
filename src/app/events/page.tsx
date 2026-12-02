@@ -1,5 +1,6 @@
-import { CalendarDays, Crown, Gift, MapPin, Ticket, Users } from "lucide-react";
+import { Crown, Gift, MapPin, Ticket, Users } from "lucide-react";
 import Link from "next/link";
+import { PageHeroBanner } from "@/components/SectionHeader";
 import { parseJsonArray } from "@/lib/constants";
 import { prisma } from "@/lib/prisma";
 
@@ -35,28 +36,23 @@ export default async function EventsPage({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF1E8E]/50 bg-[#FF1E8E]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#FF6BB5]">
-            <CalendarDays className="h-3.5 w-3.5" />
-            Monthly Top 3 Artist Showcase
-          </span>
-          <h1 className="mt-2 font-graffiti text-2xl text-white sm:text-4xl">
-            Artist Release Nights
-          </h1>
-          <p className="mt-1 max-w-2xl text-sm text-zinc-400">
-            Every month, the Top 3 Wall Rank graffiti artists paint a sanctioned sponsor wall and
-            host a community reveal party featuring door prizes and free giveaways.
-          </p>
-        </div>
-
-        <Link
-          href="/leaderboard?category=ARTIST&period=MONTHLY"
-          className="rounded-xl border border-[#FFD400]/50 bg-[#FFD400]/10 px-4 py-2 text-xs font-extrabold uppercase text-[#FFD400]"
-        >
-          See Monthly Qualifiers →
-        </Link>
-      </div>
+      <PageHeroBanner
+        kicker="Monthly Top 3 Artist Showcase"
+        title="ARTIST RELEASE NIGHTS"
+        description="Every month, the Top 3 WallRanks graffiti artists paint a sanctioned sponsor wall and host a community reveal party featuring door prizes and free giveaways."
+        imageSrc="/brand/ui/card-event-jam.webp"
+        imageAlt="Street Pulse Release Nights"
+        tone="pink"
+        imageClassName="object-cover object-right opacity-45"
+        rightSlot={
+          <Link
+            href="/leaderboard?category=ARTIST&period=MONTHLY"
+            className="font-street rounded-xl border border-[#FFE600]/50 bg-[#FFE600]/10 px-4 py-2.5 text-xs font-extrabold uppercase text-[#FFE600]"
+          >
+            See Monthly Qualifiers →
+          </Link>
+        }
+      />
 
       <div className="grid gap-6 lg:grid-cols-2">
         {events.map((event) => {

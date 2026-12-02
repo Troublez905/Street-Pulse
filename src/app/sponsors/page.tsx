@@ -1,4 +1,6 @@
-import { Gift, MapPin, Store } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import Link from "next/link";
+import { PageHeroBanner, SectionBanner } from "@/components/SectionHeader";
 import { SponsorApplyForm } from "@/components/SponsorApplyForm";
 import { SPONSOR_CATEGORY_LABELS, type SponsorCategory } from "@/lib/constants";
 import { prisma } from "@/lib/prisma";
@@ -38,26 +40,48 @@ export default async function SponsorsPage({
 
   return (
     <div className="space-y-8">
-      <div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD400]/50 bg-[#FFD400]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#FFD400]">
-          <Store className="h-3.5 w-3.5" />
-          Local Art Supplies, Streetwear &amp; Venues
-        </span>
-        <h1 className="mt-2 font-graffiti text-2xl text-white sm:text-4xl">
-          Sponsors &amp; Top 10 Contest Rewards
-        </h1>
-        <p className="mt-1 max-w-2xl text-sm text-zinc-400">
-          Supporting local stores fuel Street Pulse by sponsoring spray paint packs, apparel drops,
-          and door prizes for Weekly, Monthly, and Yearly Wall Rank Top 10 winners.
-        </p>
-      </div>
+      <PageHeroBanner
+        kicker="Support the Art. Fuel the Culture."
+        title="SPONSORS & TOP 10 REWARDS"
+        description="Local art supply stores, streetwear shops, and venues fuel Street Pulse by sponsoring spray paint packs, apparel drops, and door prizes for Weekly, Monthly, and Yearly WallRanks Top 10 winners."
+        imageSrc="/brand/ui/cta-spray-rep.webp"
+        imageAlt="Street Pulse Sponsors"
+        tone="gold"
+        imageClassName="object-cover object-right opacity-35"
+        rightSlot={
+          <div className="flex flex-col gap-2 text-xs">
+            <a
+              href="mailto:troublegolden905@gmail.com"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#FF008C]/50 bg-[#0D0D10]/90 px-3.5 py-2 font-bold text-white"
+            >
+              <Mail className="h-3.5 w-3.5 text-[#FF008C]" />
+              troublegolden905@gmail.com
+            </a>
+            <a
+              href="tel:3653246266"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#00E5FF]/50 bg-[#0D0D10]/90 px-3.5 py-2 font-bold text-[#4DF0FF]"
+            >
+              <Phone className="h-3.5 w-3.5" />
+              365-324-6266
+            </a>
+            <Link
+              href="/about#invest"
+              className="font-street rounded-xl bg-[#FFE600] px-3.5 py-2 text-center font-extrabold uppercase text-[#0D0D10]"
+            >
+              View 4 Packages →
+            </Link>
+          </div>
+        }
+      />
 
       {/* Active Top 10 Contest Rewards */}
       <section className="space-y-4">
-        <h2 className="flex items-center gap-2 text-lg font-extrabold text-white">
-          <Gift className="h-5 w-5 text-[#FF1E8E]" />
-          Active Leaderboard Prizes
-        </h2>
+        <SectionBanner
+          title="ACTIVE LEADERBOARD PRIZES"
+          tone="pink"
+          actionHref="/about#invest"
+          actionLabel="Compare Packages →"
+        />
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {rewards.map((reward) => (
             <div key={reward.id} className="neon-card rounded-2xl p-5">
@@ -84,9 +108,10 @@ export default async function SponsorsPage({
 
       {/* Active Sponsor Stores */}
       <section className="space-y-4">
-        <h2 className="text-lg font-extrabold text-white">
-          Supporting Shops &amp; Partners ({sponsors.length})
-        </h2>
+        <SectionBanner
+          title={`SUPPORTING SHOPS & PARTNERS (${sponsors.length})`}
+          tone="gold"
+        />
         <div className="grid gap-4 md:grid-cols-2">
           {sponsors.map((sponsor) => (
             <div key={sponsor.id} className="neon-card flex gap-4 rounded-2xl p-5">

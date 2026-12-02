@@ -1,6 +1,7 @@
-import { Camera, Flame, MessageSquare, PlusCircle, Sparkles } from "lucide-react";
+import { Flame, MessageSquare, PlusCircle, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { PostCard } from "@/components/PostCard";
+import { PageHeroBanner } from "@/components/SectionHeader";
 import { POST_TYPE_META } from "@/lib/constants";
 import { prisma } from "@/lib/prisma";
 
@@ -61,38 +62,24 @@ export default async function CapturesGalleryPage({
 
   return (
     <div className="space-y-6">
-      {/* Shared Hero Banner */}
-      <section className="relative h-44 overflow-hidden rounded-2xl border border-[#2B2B38] bg-[#14141A] sm:h-52">
-        <img
-          src="/brand/ui/card-trending-wall.webp"
-          alt="Community Captures"
-          className="absolute inset-0 h-full w-full scale-[1.03] object-cover opacity-45"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D10]/95 via-[#0D0D10]/80 to-transparent" />
-        <div className="relative flex h-full flex-col justify-center p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00E5FF]/50 bg-[#00E5FF]/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#4DF0FF]">
-              <Camera className="h-3.5 w-3.5" />
-              Capture the Culture.
-            </span>
-            <h1 className="mt-2 font-graffiti text-2xl text-white sm:text-4xl">
-              COMMUNITY CAPTURES
-            </h1>
-            <p className="mt-1 max-w-xl text-xs text-zinc-300 sm:text-sm">
-              Wall pieces, street photography, and digital graphics uploaded across Hamilton,
-              Toronto, and Niagara Falls. Rate 1–5 stars and drop critiques.
-            </p>
-          </div>
-
+      <PageHeroBanner
+        kicker="Capture the Culture."
+        title="COMMUNITY CAPTURES"
+        description="Wall pieces, street photography, and digital graphics uploaded across Hamilton, Toronto, and Niagara Falls. Rate 1–5 stars and drop critiques."
+        imageSrc="/brand/ui/card-trending-wall.webp"
+        imageAlt="Community Captures"
+        tone="cyan"
+        imageClassName="scale-[1.03] object-cover opacity-45"
+        rightSlot={
           <Link
             href="/submit"
-            className="pulse-btn-pink mt-3 inline-flex w-fit shrink-0 items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase sm:mt-0"
+            className="pulse-btn-pink inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase"
           >
             <PlusCircle className="h-4 w-4" />
             Upload Capture
           </Link>
-        </div>
-      </section>
+        }
+      />
 
       {/* Filters */}
       <section className="flex flex-col gap-3 rounded-2xl border border-[#2B2B38] bg-[#14141A] p-4 lg:flex-row lg:items-center lg:justify-between">

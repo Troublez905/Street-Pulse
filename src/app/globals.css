@@ -19,13 +19,13 @@ body {
   color: var(--chalk-white);
   font-family: var(--font-space-grotesk), system-ui, sans-serif;
   background-image:
-    radial-gradient(circle at 10% 10%, rgba(255, 0, 140, 0.12), transparent 36%),
-    radial-gradient(circle at 92% 14%, rgba(148, 43, 255, 0.1), transparent 34%),
-    radial-gradient(circle at 50% 92%, rgba(255, 230, 0, 0.06), transparent 42%),
+    radial-gradient(circle at 8% 8%, rgba(255, 0, 140, 0.14), transparent 36%),
+    radial-gradient(circle at 92% 14%, rgba(148, 43, 255, 0.12), transparent 34%),
+    radial-gradient(circle at 50% 92%, rgba(255, 230, 0, 0.07), transparent 42%),
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.015) 0px,
-      rgba(255, 255, 255, 0.015) 1px,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
       transparent 1px,
       transparent 3px
     );
@@ -33,28 +33,47 @@ body {
 }
 
 .font-graffiti {
-  font-family: var(--font-bungee), var(--font-space-grotesk), sans-serif;
-  letter-spacing: 0.025em;
+  font-family: var(--font-graffiti), var(--font-street), sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.font-street {
+  font-family: var(--font-street), var(--font-space-grotesk), sans-serif;
+  letter-spacing: 0.04em;
 }
 
 .neon-card {
-  background: linear-gradient(180deg, rgba(26, 26, 34, 0.96) 0%, rgba(16, 16, 22, 0.98) 100%);
+  background: linear-gradient(165deg, rgba(26, 26, 36, 0.96) 0%, rgba(15, 15, 22, 0.99) 100%);
   border: 1px solid var(--border-concrete);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .pulse-card-pink {
-  background: linear-gradient(180deg, rgba(26, 26, 34, 0.96) 0%, rgba(16, 16, 22, 0.98) 100%);
-  border: 1px solid rgba(255, 0, 140, 0.48);
+  background: linear-gradient(165deg, rgba(28, 22, 36, 0.97) 0%, rgba(15, 15, 22, 0.99) 100%);
+  border: 1px solid rgba(255, 0, 140, 0.5);
   border-top: 3px solid #ff008c;
-  box-shadow: 0 0 28px rgba(255, 0, 140, 0.18), 0 12px 32px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 30px rgba(255, 0, 140, 0.18), 0 14px 34px rgba(0, 0, 0, 0.6);
 }
 
 .pulse-card-gold {
-  background: linear-gradient(180deg, rgba(26, 26, 34, 0.96) 0%, rgba(16, 16, 22, 0.98) 100%);
-  border: 1px solid rgba(255, 230, 0, 0.45);
+  background: linear-gradient(165deg, rgba(28, 26, 22, 0.97) 0%, rgba(15, 15, 22, 0.99) 100%);
+  border: 1px solid rgba(255, 230, 0, 0.48);
   border-top: 3px solid #ffe600;
-  box-shadow: 0 0 26px rgba(255, 230, 0, 0.14), 0 12px 32px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 28px rgba(255, 230, 0, 0.15), 0 14px 34px rgba(0, 0, 0, 0.6);
+}
+
+.pulse-card-cyan {
+  background: linear-gradient(165deg, rgba(18, 28, 36, 0.97) 0%, rgba(15, 15, 22, 0.99) 100%);
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  border-top: 3px solid #00e5ff;
+  box-shadow: 0 0 26px rgba(0, 229, 255, 0.14), 0 14px 34px rgba(0, 0, 0, 0.6);
+}
+
+.spray-header-box {
+  position: relative;
+  background: linear-gradient(90deg, rgba(255, 0, 140, 0.14) 0%, rgba(20, 20, 26, 0.95) 58%, rgba(255, 230, 0, 0.09) 100%);
+  border: 1px solid rgba(255, 0, 140, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .pulse-btn-pink {
@@ -66,7 +85,7 @@ body {
 
 .pulse-btn-pink:hover {
   background: #ff2aa0;
-  box-shadow: 0 0 28px rgba(255, 0, 140, 0.65);
+  box-shadow: 0 0 28px rgba(255, 0, 140, 0.68);
 }
 
 .neon-pink-glow {

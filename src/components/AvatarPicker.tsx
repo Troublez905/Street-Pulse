@@ -2,6 +2,7 @@
 
 import { Check, UploadCloud } from "lucide-react";
 import { useState } from "react";
+import { StreetAvatar } from "@/components/StreetAvatar";
 
 const OFFICIAL_AVATARS = Array.from({ length: 8 }, (_, idx) => ({
   id: idx + 1,
@@ -58,10 +59,11 @@ export function AvatarPicker({
       {/* Current Avatar Preview + Custom Upload */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3.5">
-          <img
+          <StreetAvatar
             src={value || "/brand/avatars/avatar-01.webp"}
             alt="Current Avatar Preview"
-            className="h-16 w-16 rounded-full border-2 border-[#FF008C] bg-[#0D0D10] object-cover shadow-[0_0_16px_rgba(255,0,140,0.4)]"
+            role="ARTIST"
+            size="lg"
           />
           <div>
             <p className="text-xs font-extrabold uppercase tracking-wider text-white">

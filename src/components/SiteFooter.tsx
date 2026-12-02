@@ -11,12 +11,19 @@ export function SiteFooter() {
       />
       <div className="relative mx-auto grid max-w-7xl gap-8 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div className="space-y-2">
-          <p className="font-graffiti text-base text-[#FFE600]">STREET PULSE</p>
+          <div className="flex items-center gap-2">
+            <p className="font-graffiti text-base text-[#FFE600]">STREET PULSE</p>
+            <span className="font-street rounded-full border border-[#FF008C]/50 bg-[#FF008C]/15 px-2 py-0.5 text-[10px] font-bold text-[#FF6BB5]">
+              v3.10
+            </span>
+          </div>
           <p className="font-semibold text-white">Where the Streets Come Alive.</p>
           <p className="text-zinc-400">
             Create. Capture. Connect. Compete.
             <br />
             Hamilton • Toronto • Niagara Falls
+            <br />
+            Built by <Link href="/about#branded-creations" className="text-[#FFE600] hover:underline">Branded Creations</Link>
           </p>
         </div>
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bungee, Space_Grotesk } from "next/font/google";
+import { Chakra_Petch, Permanent_Marker, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/components/AuthProvider";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -11,16 +11,22 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
 });
 
-const bungee = Bungee({
+const permanentMarker = Permanent_Marker({
   weight: "400",
   subsets: ["latin"],
-  variable: "--font-bungee",
+  variable: "--font-graffiti",
+});
+
+const chakraPetch = Chakra_Petch({
+  weight: ["500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-street",
 });
 
 export const metadata: Metadata = {
-  title: "Street Pulse — The Urban Street Art Social Site",
+  title: "Street Pulse — Where the Streets Come Alive",
   description:
-    "Discover, map, rate, and celebrate street art, graffiti murals, street photography, Wall Rank leaderboards, and Artist Release Nights across Hamilton, Toronto, and Niagara Falls.",
+    "Discover, map, rate, and celebrate street art, graffiti murals, street photography, WallRanks leaderboards, and Artist Release Nights across Hamilton, Toronto, and Niagara Falls.",
 };
 
 export default async function RootLayout({
@@ -37,8 +43,11 @@ export default async function RootLayout({
     .catch(() => []);
 
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${bungee.variable}`}>
-      <body className="antialiased selection:bg-[#FF1E8E] selection:text-white">
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${permanentMarker.variable} ${chakraPetch.variable}`}
+    >
+      <body className="antialiased selection:bg-[#FF008C] selection:text-white">
         <AuthProvider>
           <div className="flex min-h-screen flex-col">
             <SiteHeader cities={cities} />

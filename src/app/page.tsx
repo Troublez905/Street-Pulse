@@ -14,6 +14,7 @@ import {
 import Link from "next/link";
 import { PostCard } from "@/components/PostCard";
 import { RolePill } from "@/components/SiteHeader";
+import { StreetAvatar } from "@/components/StreetAvatar";
 import { getAuthSession } from "@/lib/auth";
 import { POST_TYPE_META, SPONSOR_CATEGORY_LABELS, type SponsorCategory } from "@/lib/constants";
 import { getLeaderboard } from "@/lib/leaderboard";
@@ -149,10 +150,11 @@ export default async function HomePage({
           {currentUser ? (
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <img
+                <StreetAvatar
                   src={currentUser.avatarUrl}
                   alt={currentUser.displayName}
-                  className="h-14 w-14 rounded-full border-2 border-[#FF008C] object-cover"
+                  role={currentUser.role}
+                  size="lg"
                 />
                 <div className="min-w-0">
                   <p className="truncate font-extrabold text-white">{currentUser.displayName}</p>
@@ -454,10 +456,13 @@ export default async function HomePage({
                   className="mt-3 h-24 w-full rounded-xl object-cover"
                 />
                 <div className="mt-2.5 flex items-center gap-2.5">
-                  <img
+                  <StreetAvatar
                     src={spotlightUser.avatarUrl}
                     alt={spotlightUser.displayName}
-                    className="h-9 w-9 rounded-full border border-[#FF008C] object-cover"
+                    role={spotlightUser.role}
+                    size="sm"
+                    rank={spotlightLeader.rank}
+                    showCrown={spotlightLeader.rank === 1}
                   />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-extrabold text-white">
@@ -547,11 +552,12 @@ export default async function HomePage({
                 className="flex items-center justify-between rounded-xl bg-[#111118] px-3 py-2 hover:bg-[#1B1B28]"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="font-graffiti text-sm text-[#FFE600]">#{entry.rank}</span>
-                  <img
+                  <StreetAvatar
                     src={entry.avatarUrl}
                     alt={entry.displayName}
-                    className="h-7 w-7 rounded-full object-cover"
+                    role={entry.role}
+                    size="xs"
+                    rank={entry.rank}
                   />
                   <div>
                     <p className="text-xs font-bold text-white">{entry.displayName}</p>

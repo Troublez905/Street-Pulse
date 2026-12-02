@@ -1,5 +1,7 @@
-import { CalendarDays, Crown, Gift, MapPin, Newspaper, Store, Trophy } from "lucide-react";
+import { Crown, MapPin, Store } from "lucide-react";
 import Link from "next/link";
+import { PageHeroBanner, SectionBanner } from "@/components/SectionHeader";
+import { StreetAvatar } from "@/components/StreetAvatar";
 import { getLeaderboard } from "@/lib/leaderboard";
 import { prisma } from "@/lib/prisma";
 
@@ -43,40 +45,24 @@ export default async function NewsPage({
 
   return (
     <div className="space-y-8">
-      {/* Shared Hero Banner */}
-      <section className="relative h-44 overflow-hidden rounded-2xl border border-[#2B2B38] bg-[#14141A] sm:h-52">
-        <img
-          src="/brand/ui/card-event-jam.webp"
-          alt="Street Pulse News and Events"
-          className="absolute inset-0 h-full w-full object-cover object-right opacity-50"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D10]/95 via-[#0D0D10]/80 to-transparent" />
-        <div className="relative flex h-full flex-col justify-center p-6 sm:p-8">
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#FFE600]/50 bg-[#FFE600]/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#FFE600]">
-            <Newspaper className="h-3.5 w-3.5" />
-            The Streets Are Calling.
-          </span>
-          <h1 className="mt-2 font-graffiti text-2xl text-white sm:text-4xl">
-            STREET PULSE NEWS &amp; DROPS
-          </h1>
-          <p className="mt-1 max-w-xl text-xs text-zinc-300 sm:text-sm">
-            Upcoming Artist Release Nights, sponsor Top 10 contest prize drops, and Monthly
-            WallRanks podium updates.
-          </p>
-        </div>
-      </section>
+      <PageHeroBanner
+        kicker="The Streets Are Calling."
+        title="STREET PULSE NEWS & DROPS"
+        description="Upcoming Artist Release Nights, sponsor Top 10 contest prize drops, and Monthly WallRanks podium updates."
+        imageSrc="/brand/ui/card-event-jam.webp"
+        imageAlt="Street Pulse News and Events"
+        tone="gold"
+        imageClassName="object-cover object-right opacity-50"
+      />
 
       {/* Release Nights Announcements */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="flex items-center gap-2 font-graffiti text-lg text-white">
-            <CalendarDays className="h-5 w-5 text-[#FF008C]" />
-            ARTIST RELEASE NIGHTS
-          </h2>
-          <Link href="/events" className="text-xs font-bold text-[#00E5FF] hover:underline">
-            All Events →
-          </Link>
-        </div>
+        <SectionBanner
+          title="ARTIST RELEASE NIGHTS"
+          tone="pink"
+          actionHref="/events"
+          actionLabel="All Events →"
+        />
 
         <div className="grid gap-5 md:grid-cols-2">
           {events.map((ev) => (
@@ -131,15 +117,12 @@ export default async function NewsPage({
 
       {/* Sponsor Prize Drops */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="flex items-center gap-2 font-graffiti text-lg text-white">
-            <Gift className="h-5 w-5 text-[#FFE600]" />
-            SPONSORED PRIZE DROPS
-          </h2>
-          <Link href="/sponsors" className="text-xs font-bold text-[#00E5FF] hover:underline">
-            Sponsor Hub →
-          </Link>
-        </div>
+        <SectionBanner
+          title="SPONSORED PRIZE DROPS"
+          tone="gold"
+          actionHref="/sponsors"
+          actionLabel="Sponsor Hub →"
+        />
 
         <div className="grid gap-4 md:grid-cols-3">
           {rewards.map((reward) => (
@@ -167,32 +150,27 @@ export default async function NewsPage({
       </section>
 
       {/* Monthly Top 3 WallRanks Headline */}
-      <section className="rounded-2xl border border-[#2B2B38] border-t-2 border-t-[#00E5FF] bg-[#14141A] p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 font-graffiti text-base text-white">
-            <Trophy className="h-5 w-5 text-[#00E5FF]" />
-            THIS MONTH&apos;S TOP 3 RELEASE NIGHT QUALIFIERS
-          </h2>
-          <Link
-            href="/leaderboard?category=ARTIST&period=MONTHLY"
-            className="text-xs font-bold text-[#FFE600] hover:underline"
-          >
-            Full WallRanks →
-          </Link>
-        </div>
+      <section className="space-y-4">
+        <SectionBanner
+          title="THIS MONTH'S TOP 3 RELEASE NIGHT QUALIFIERS"
+          tone="cyan"
+          actionHref="/leaderboard?category=ARTIST&period=MONTHLY"
+          actionLabel="Full WallRanks →"
+        />
 
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-3">
           {monthlyArtists.entries.slice(0, 3).map((entry) => (
             <Link
               key={entry.userId}
               href={`/u/${entry.handle}`}
-              className="flex items-center gap-3 rounded-xl border border-[#2B2B38] bg-[#0D0D10] p-3 hover:border-[#00E5FF]"
+              className="neon-card flex items-center gap-3 rounded-xl p-3.5 hover:border-[#00E5FF]"
             >
-              <span className="font-graffiti text-lg text-[#FFE600]">#{entry.rank}</span>
-              <img
+              <StreetAvatar
                 src={entry.avatarUrl}
                 alt={entry.displayName}
-                className="h-10 w-10 rounded-full object-cover"
+                role={entry.role}
+                size="sm"
+                rank={entry.rank}
               />
               <div className="min-w-0">
                 <p className="truncate text-sm font-bold text-white">{entry.displayName}</p>
