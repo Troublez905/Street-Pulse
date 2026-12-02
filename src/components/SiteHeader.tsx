@@ -99,8 +99,9 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
       {/* Docked Sticky Navigation Bar */}
       <nav
         aria-label="Primary navigation"
-        className="sticky top-0 z-50 border-t border-[#FF008C] border-b border-[#2B2B38] bg-[#0D0D10]/95 shadow-[0_-1px_16px_rgba(255,0,140,0.45)] backdrop-blur-md"
+        className="sticky top-0 z-50 border-b border-[#2B2B38] bg-[#0D0D10]/95 shadow-[0_6px_22px_rgba(255,0,140,0.22)] backdrop-blur-md"
       >
+        <div className="h-[3px] w-full bg-gradient-to-r from-[#FF008C] via-[#FFE600] to-[#FF008C]" />
         <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-2 px-3 xl:px-5">
           {/* Desktop 7-Route Nav */}
           <div className="hidden items-center gap-0.5 lg:flex xl:gap-1.5">
@@ -112,7 +113,7 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
                 <Link
                   key={item.href}
                   href={buildHref(item.href)}
-                  className={`relative flex h-12 items-center gap-1.5 whitespace-nowrap px-2 text-[13px] font-semibold transition xl:px-3 ${
+                  className={`font-street relative flex h-12 items-center gap-1.5 whitespace-nowrap px-2 text-xs font-bold uppercase tracking-wider transition xl:px-3 ${
                     active
                       ? "bg-[#FF008C]/15 text-[#F5F5F5]"
                       : "text-zinc-400 hover:bg-[#14141A] hover:text-[#FFE600]"

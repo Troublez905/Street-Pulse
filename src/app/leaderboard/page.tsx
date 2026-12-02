@@ -1,4 +1,13 @@
-import { Award, Camera, Crown, Gift, MessageSquareHeart, ThumbsUp } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  Camera,
+  Crown,
+  Gift,
+  MessageSquareHeart,
+  ThumbsUp,
+  Trophy,
+} from "lucide-react";
 import Link from "next/link";
 import { PageHeroBanner } from "@/components/SectionHeader";
 import { RolePill } from "@/components/SiteHeader";
@@ -66,6 +75,7 @@ export default async function LeaderboardPage({
   ]);
 
   const catCopy = CATEGORY_COPY[category];
+  const topScore = Math.max(...board.entries.map((entry) => entry.score), 1);
 
   function buildUrl(next: { category?: string; period?: string; city?: string }) {
     const q = new URLSearchParams();
@@ -176,111 +186,183 @@ export default async function LeaderboardPage({
         </div>
       </div>
 
-      {/* Sponsored Top 10 Contest Rewards Strip */}
-      {board.rewards.length > 0 && (
-        <section className="rounded-2xl border border-[#FFE600]/40 bg-[#FFE600]/10 p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 font-graffiti text-xs uppercase tracking-wider text-[#FFE600]">
+      {/* Compact Sponsor Prize Slot */}
+      <section className="rounded-2xl border border-[#FFE600]/40 bg-gradient-to-r from-[#FFE600]/10 via-[#12121A] to-[#FF008C]/10 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#FFE600]/45 bg-[#FFE600]/15 text-[#FFE600]">
               <Gift className="h-4 w-4" />
-              Sponsored {period} Top 10 Rewards
-            </h2>
-            <Link href="/sponsors" className="text-xs font-semibold text-white underline">
-              Sponsor a Prize →
+            </span>
+            <div>
+              <p className="font-street text-xs font-bold uppercase tracking-wider text-[#FFE600]">
+                Sponsor Prize Slot • {period} {catCopy.title}
+              </p>
+              <p className="text-[11px] text-zinc-400">
+                Top 10 win partner gear &amp; cash pots. Monthly Top 3 Artists headline Release Nights.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/sponsors"
+              className="rounded-lg border border-[#2B2B38] bg-[#14141C] px-3 py-1.5 text-[11px] font-bold text-zinc-300 transition hover:border-[#00E5FF]/50 hover:text-white"
+            >
+              Active Partners
+            </Link>
+            <Link
+              href="/about#invest"
+              className="inline-flex items-center gap-1 rounded-lg bg-[#FFE600] px-3 py-1.5 font-street text-[11px] font-extrabold uppercase tracking-wider text-[#0D0D10] transition hover:bg-[#fff04d]"
+            >
+              Sponsor Prize Slot
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
+        </div>
+
+        {board.rewards.length > 0 ? (
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {board.rewards.map((reward) => (
               <div
                 key={reward.id}
-                className="flex items-center gap-3 rounded-xl border border-[#FFE600]/25 bg-[#0E0E16]/90 p-3"
+                className="flex items-center gap-3 rounded-xl border border-[#FFE600]/25 bg-[#0E0E16]/95 p-3"
               >
                 <img
                   src={reward.sponsorLogoUrl}
                   alt={reward.sponsorName}
-                  className="h-11 w-11 rounded-lg object-cover"
+                  className="h-11 w-11 rounded-lg border border-[#2B2B38] object-cover"
                 />
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#FFE600]">
+                  <p className="font-street text-[11px] font-bold uppercase tracking-wider text-[#FFE600]">
                     {reward.rankRange} • {reward.sponsorName}
                     {reward.cityName ? ` (${reward.cityName})` : ""}
                   </p>
-                  <p className="text-sm font-bold text-white">{reward.title}</p>
-                  <p className="text-xs text-zinc-400">{reward.description}</p>
+                  <p className="truncate text-sm font-bold text-white">{reward.title}</p>
+                  <p className="line-clamp-1 text-xs text-zinc-400">{reward.description}</p>
                 </div>
               </div>
             ))}
           </div>
-        </section>
-      )}
-
-      {/* Top 3 Podium */}
-      {board.entries.length > 0 && (
-        <section className="grid gap-4 md:grid-cols-3">
-          {board.entries.slice(0, 3).map((entry) => (
-            <Link
-              key={entry.userId}
-              href={`/u/${entry.handle}`}
-              className={`relative flex flex-col items-center rounded-2xl p-6 text-center transition hover:-translate-y-1 ${
-                entry.rank === 1 ? "pulse-card-gold" : "pulse-card-pink"
-              }`}
-            >
-              <span
-                className={`mb-3 rounded-full px-3 py-1 font-graffiti text-xs ${
-                  entry.rank === 1
-                    ? "bg-[#FFE600] text-[#0D0D10]"
-                    : entry.rank === 2
-                    ? "bg-zinc-200 text-[#0D0D10]"
-                    : "bg-[#FF008C] text-white"
-                }`}
-              >
-                RANK #{entry.rank} {entry.rank === 1 ? `• ${catCopy.badge}` : ""}
-              </span>
-              <StreetAvatar
-                src={entry.avatarUrl}
-                alt={entry.displayName}
-                role={entry.role}
-                size="xl"
-                rank={entry.rank}
-                showCrown={entry.rank === 1}
-              />
-              <h3 className="mt-3 text-lg font-extrabold text-white">{entry.displayName}</h3>
-              <p className="text-xs text-zinc-400">
-                @{entry.handle} {entry.cityName ? `• ${entry.cityName}` : ""}
-              </p>
-              <div className="mt-2">
-                <RolePill role={entry.role} />
-              </div>
-
-              <p className="mt-4 font-graffiti text-2xl text-[#FFE600]">{entry.score} pts</p>
-
-              {category === "REVIEWER" ? (
-                <p className="mt-1 text-xs text-zinc-300">
-                  {entry.metrics.ratingsGiven} reviews • {entry.metrics.reviewLikesReceived} likes (+
-                  {entry.metrics.likeBonusPoints} bonus)
-                </p>
-              ) : (
-                <p className="mt-1 text-xs text-zinc-300">
-                  {entry.metrics.avgStars?.toFixed(2)}★ avg ({entry.metrics.ratingsReceived} votes)
-                </p>
-              )}
-
-              {entry.isReleaseNightQualifier && (
-                <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-[#FF008C]/20 px-3 py-1 text-[11px] font-bold text-[#FF6BB5]">
-                  <Award className="h-3.5 w-3.5" />
-                  Release Night Wall Qualifier
-                </span>
-              )}
+        ) : (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-[#FFE600]/35 bg-[#0D0D13]/80 px-4 py-2.5 text-xs">
+            <span className="text-zinc-300">
+              Open {period.toLowerCase()} prize slot for paint packs, apparel drops, or camera gear rewards.
+            </span>
+            <Link href="/about#invest" className="font-bold text-[#FFE600] hover:underline">
+              Feature Your Brand Here →
             </Link>
-          ))}
+          </div>
+        )}
+      </section>
+
+      {/* Championship Top 3 Podium Stage */}
+      {board.entries.length > 0 && (
+        <section className="rounded-2xl border border-[#2B2B38] bg-gradient-to-b from-[#171724] via-[#101017] to-[#0C0C11] p-5 md:pt-8">
+          <div className="mb-5 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Trophy className="h-4 w-4 text-[#FFE600]" />
+              <h2 className="font-graffiti text-sm uppercase tracking-wider text-white">
+                CHAMPIONSHIP PODIUM // {period}
+              </h2>
+            </div>
+            <span className="font-street text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+              Top 3 WallRanks Leaders
+            </span>
+          </div>
+
+          <div className="grid items-end gap-4 md:grid-cols-3">
+            {board.entries.slice(0, 3).map((entry) => {
+              const podiumOrder =
+                entry.rank === 1
+                  ? "md:order-2 md:-translate-y-3"
+                  : entry.rank === 2
+                  ? "md:order-1"
+                  : "md:order-3";
+
+              const cardTone =
+                entry.rank === 1
+                  ? "pulse-card-gold border-[#FFE600]/60 shadow-[0_0_32px_rgba(255,230,0,0.18)]"
+                  : entry.rank === 2
+                  ? "pulse-card-cyan border-[#00E5FF]/40"
+                  : "pulse-card-pink border-[#FF008C]/45";
+
+              return (
+                <Link
+                  key={entry.userId}
+                  href={`/u/${entry.handle}`}
+                  className={`relative flex flex-col items-center rounded-2xl p-6 text-center transition hover:-translate-y-1.5 ${podiumOrder} ${cardTone}`}
+                >
+                  {entry.rank === 1 && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-3 inset-x-10 h-6 rounded-full bg-[#FFE600]/30 blur-xl"
+                    />
+                  )}
+                  <span
+                    className={`mb-3 rounded-full px-3.5 py-1 font-street text-xs font-extrabold uppercase tracking-wider ${
+                      entry.rank === 1
+                        ? "bg-[#FFE600] text-[#0D0D10] shadow-[0_0_16px_rgba(255,230,0,0.45)]"
+                        : entry.rank === 2
+                        ? "bg-[#00E5FF] text-[#0D0D10]"
+                        : "bg-[#FF008C] text-white"
+                    }`}
+                  >
+                    RANK #{entry.rank} {entry.rank === 1 ? `• ${catCopy.badge}` : ""}
+                  </span>
+
+                  <StreetAvatar
+                    src={entry.avatarUrl}
+                    alt={entry.displayName}
+                    role={entry.role}
+                    size="xl"
+                    rank={entry.rank}
+                    showCrown={entry.rank === 1}
+                  />
+
+                  <h3 className="mt-3.5 text-lg font-extrabold text-white">{entry.displayName}</h3>
+                  <p className="text-xs text-zinc-400">
+                    @{entry.handle} {entry.cityName ? `• ${entry.cityName}` : ""}
+                  </p>
+                  <div className="mt-2">
+                    <RolePill role={entry.role} />
+                  </div>
+
+                  <p className="mt-4 font-graffiti text-2xl text-[#FFE600]">
+                    {entry.score} <span className="font-street text-xs uppercase text-zinc-400">pts</span>
+                  </p>
+
+                  {category === "REVIEWER" ? (
+                    <p className="mt-1 text-xs text-zinc-300">
+                      {entry.metrics.ratingsGiven} reviews • {entry.metrics.reviewLikesReceived} likes (+
+                      {entry.metrics.likeBonusPoints} bonus)
+                    </p>
+                  ) : (
+                    <p className="mt-1 text-xs text-zinc-300">
+                      {entry.metrics.avgStars?.toFixed(2)}★ avg ({entry.metrics.ratingsReceived} votes)
+                    </p>
+                  )}
+
+                  {entry.isReleaseNightQualifier && (
+                    <span className="mt-3 inline-flex items-center gap-1 rounded-full border border-[#FF008C]/40 bg-[#FF008C]/20 px-3 py-1 text-[11px] font-bold text-[#FF6BB5]">
+                      <Award className="h-3.5 w-3.5" />
+                      Release Night Wall Qualifier
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+          </div>
         </section>
       )}
 
-      {/* Full Ranked Table */}
+      {/* Styled Top 10 & Standings */}
       <section className="neon-card overflow-hidden rounded-2xl">
-        <div className="border-b border-[#2B2B38] px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2B2B38] bg-[#12121B] px-5 py-3.5">
           <h2 className="font-graffiti text-sm uppercase tracking-wider text-white">
             TOP 10 &amp; STANDINGS — {period} ({board.entries.length})
           </h2>
+          <span className="font-street text-[11px] font-bold uppercase tracking-wider text-[#00E5FF]">
+            {catCopy.title} • {citySlug === "all" ? "All Cities" : citySlug}
+          </span>
         </div>
 
         {board.entries.length === 0 ? (
@@ -288,88 +370,107 @@ export default async function LeaderboardPage({
             No ranked entries for this city and timeframe yet.
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-[#121219] text-xs uppercase text-zinc-400">
-                <tr>
-                  <th className="px-4 py-3">Rank</th>
-                  <th className="px-4 py-3">Member</th>
-                  <th className="px-4 py-3">City</th>
-                  {category === "REVIEWER" ? (
-                    <>
-                      <th className="px-4 py-3">Ratings</th>
-                      <th className="px-4 py-3">Critiques</th>
-                      <th className="px-4 py-3">Review Likes Bonus</th>
-                    </>
-                  ) : (
-                    <>
-                      <th className="px-4 py-3">Posts</th>
-                      <th className="px-4 py-3">Avg Rating</th>
-                      <th className="px-4 py-3">Votes</th>
-                    </>
-                  )}
-                  <th className="px-4 py-3 text-right">WallRanks Score</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#232332]">
-                {board.entries.map((entry) => (
-                  <tr key={entry.userId} className="hover:bg-[#191926]">
-                    <td className="px-4 py-3 font-graffiti text-base text-[#FFE600]">
-                      #{entry.rank}
-                      {entry.rank <= 10 && (
-                        <span className="ml-2 rounded bg-[#FFE600]/15 px-1.5 py-0.5 font-sans text-[10px] font-bold text-[#FFE600]">
-                          TOP 10
-                        </span>
-                      )}
-                    </td>
-                    <td className="px-4 py-3">
-                      <Link href={`/u/${entry.handle}`} className="flex items-center gap-3">
-                        <img
-                          src={entry.avatarUrl}
-                          alt={entry.displayName}
-                          className="h-9 w-9 rounded-full object-cover"
-                        />
-                        <div>
-                          <p className="font-bold text-white hover:text-[#FFE600]">
-                            {entry.displayName}
-                          </p>
-                          <p className="text-xs text-zinc-400">@{entry.handle}</p>
-                        </div>
-                      </Link>
-                    </td>
-                    <td className="px-4 py-3 text-xs text-zinc-300">
-                      {entry.cityName || "Multi-City"}
-                    </td>
-                    {category === "REVIEWER" ? (
-                      <>
-                        <td className="px-4 py-3 text-zinc-200">{entry.metrics.ratingsGiven}</td>
-                        <td className="px-4 py-3 text-zinc-200">{entry.metrics.detailedCritiques}</td>
-                        <td className="px-4 py-3">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#942BFF]/20 px-2.5 py-0.5 text-xs font-bold text-[#E9D5FF]">
-                            <ThumbsUp className="h-3 w-3" />
-                            {entry.metrics.reviewLikesReceived} likes (+
-                            {entry.metrics.likeBonusPoints} pts)
+          <div className="divide-y divide-[#222230]">
+            {board.entries.map((entry) => {
+              const rankText = String(entry.rank).padStart(2, "0");
+              const pct = Math.max(8, Math.min(100, Math.round((entry.score / topScore) * 100)));
+              const rankChipClass =
+                entry.rank === 1
+                  ? "border-[#FFE600] bg-[#FFE600] text-[#0D0D10] shadow-[0_0_12px_rgba(255,230,0,0.4)]"
+                  : entry.rank === 2
+                  ? "border-[#00E5FF]/60 bg-[#00E5FF]/15 text-[#4DF0FF]"
+                  : entry.rank === 3
+                  ? "border-[#FF008C]/60 bg-[#FF008C]/20 text-[#FF6BB5]"
+                  : "border-[#2B2B38] bg-[#161622] text-zinc-300";
+
+              return (
+                <Link
+                  key={entry.userId}
+                  href={`/u/${entry.handle}`}
+                  className="group flex flex-col gap-3 px-4 py-3.5 transition hover:bg-[#171724] sm:flex-row sm:items-center sm:justify-between sm:px-5"
+                >
+                  <div className="flex min-w-0 items-center gap-3.5">
+                    <span
+                      className={`font-street inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border text-xs font-extrabold tracking-wider ${rankChipClass}`}
+                    >
+                      {rankText}
+                    </span>
+
+                    <StreetAvatar
+                      src={entry.avatarUrl}
+                      alt={entry.displayName}
+                      role={entry.role}
+                      size="md"
+                      rank={entry.rank}
+                      showCrown={entry.rank === 1}
+                    />
+
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <p className="truncate font-bold text-white transition group-hover:text-[#FFE600]">
+                          {entry.displayName}
+                        </p>
+                        <RolePill role={entry.role} />
+                        {entry.rank <= 10 && (
+                          <span className="rounded bg-[#FFE600]/15 px-1.5 py-0.5 font-street text-[10px] font-bold uppercase tracking-wider text-[#FFE600]">
+                            TOP 10
                           </span>
-                        </td>
-                      </>
-                    ) : (
-                      <>
-                        <td className="px-4 py-3 text-zinc-200">{entry.metrics.postsCount}</td>
-                        <td className="px-4 py-3 font-bold text-[#FFE600]">
-                          {entry.metrics.avgStars?.toFixed(2)} ★
-                        </td>
-                        <td className="px-4 py-3 text-zinc-300">
-                          {entry.metrics.ratingsReceived}
-                        </td>
-                      </>
-                    )}
-                    <td className="px-4 py-3 text-right font-extrabold text-[#00E5FF]">
-                      {entry.score}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                        )}
+                        {entry.isReleaseNightQualifier && (
+                          <span className="rounded bg-[#FF008C]/20 px-1.5 py-0.5 font-street text-[10px] font-bold uppercase tracking-wider text-[#FF6BB5]">
+                            Release Night
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-zinc-400">
+                        <span>@{entry.handle}</span>
+                        <span>•</span>
+                        <span>{entry.cityName || "Multi-City"}</span>
+                        {category === "REVIEWER" ? (
+                          <>
+                            <span>•</span>
+                            <span className="text-zinc-300">
+                              {entry.metrics.ratingsGiven} ratings, {entry.metrics.detailedCritiques} critiques
+                            </span>
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[#942BFF]/20 px-2 py-0.5 text-[11px] font-bold text-[#E9D5FF]">
+                              <ThumbsUp className="h-3 w-3" />
+                              {entry.metrics.reviewLikesReceived} likes (+{entry.metrics.likeBonusPoints} pts)
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <span>•</span>
+                            <span className="text-zinc-300">{entry.metrics.postsCount} drops</span>
+                            <span>•</span>
+                            <span className="font-bold text-[#FFE600]">
+                              {entry.metrics.avgStars?.toFixed(2)}★
+                            </span>
+                            <span>({entry.metrics.ratingsReceived} votes)</span>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex shrink-0 items-center justify-between gap-4 pl-12 sm:w-56 sm:justify-end sm:pl-0">
+                    <div className="w-28 sm:w-32">
+                      <div className="h-2 overflow-hidden rounded-full bg-[#1B1B28]">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#FF008C] via-[#FFE600] to-[#00E5FF]"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-street text-base font-extrabold text-[#00E5FF]">
+                        {entry.score}
+                      </p>
+                      <p className="text-[10px] uppercase tracking-wider text-zinc-500">pts</p>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         )}
       </section>
