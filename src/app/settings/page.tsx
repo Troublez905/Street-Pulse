@@ -88,7 +88,14 @@ export default function SettingsPage() {
     >
       <h1 className="font-graffiti text-2xl text-white">Profile &amp; Account Settings</h1>
 
-      <AvatarPicker value={avatarUrl} onChange={setAvatarUrl} />
+      <AvatarPicker
+        value={avatarUrl}
+        onChange={setAvatarUrl}
+        onUploaded={() => {
+          void update();
+          router.refresh();
+        }}
+      />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>

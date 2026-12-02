@@ -159,7 +159,14 @@ export default function OnboardingPage() {
         })}
       </div>
 
-      <AvatarPicker value={avatarUrl} onChange={setAvatarUrl} />
+      <AvatarPicker
+        value={avatarUrl}
+        onChange={setAvatarUrl}
+        onUploaded={() => {
+          void update();
+          router.refresh();
+        }}
+      />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>

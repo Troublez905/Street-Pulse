@@ -15,7 +15,11 @@ export async function GET() {
       where: { id: session.user.id },
       include: { homeCity: true },
     });
-    return NextResponse.json({ user });
+    const safeUser =
+      user && user.avatarUrl.startsWith("data:")
+        ? { ...user, avatarUrl: `/api/avatar/${user.id}` }
+        : user;
+    return NextResponse.json({ user: safeUser });
   } catch (err) {
     console.error("GET /api/profile error:", err);
     return NextResponse.json({ error: "Failed to load profile" }, { status: 500 });
@@ -37,7 +41,7 @@ const profilePatchSchema = z.object({
   cameraGear: z.string().trim().max(80).optional().nullable(),
   instagramUrl: z.string().trim().max(150).optional().nullable(),
   homeCityId: z.string().optional().nullable(),
-  avatarUrl: z.string().trim().max(300).optional(),
+  avatarUrl: z.string().trim().max(500).optional(),
   styleTags: z.array(z.string()).max(8).optional(),
   onboarded: z.boolean().optional(),
 });
@@ -92,7 +96,9 @@ export async function PATCH(req: NextRequest) {
         ...(data.cameraGear !== undefined ? { cameraGear: data.cameraGear } : {}),
         ...(data.instagramUrl !== undefined ? { instagramUrl: data.instagramUrl } : {}),
         ...(data.homeCityId !== undefined ? { homeCityId: data.homeCityId } : {}),
-        ...(data.avatarUrl ? { avatarUrl: data.avatarUrl } : {}),
+        ...(data.avatarUrl && !data.avatarUrl.startsWith("/api/avatar/")
+          ? { avatarUrl: data.avatarUrl }
+          : {}),
         ...(data.styleTags ? { styleTagsJson: serializeJsonArray(data.styleTags) } : {}),
         ...(data.onboarded !== undefined ? { onboarded: data.onboarded } : {}),
       },

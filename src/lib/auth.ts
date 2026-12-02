@@ -131,7 +131,9 @@ export const authOptions: NextAuthOptions = {
           token.name = dbUser.displayName;
           token.role = dbUser.role;
           token.onboarded = dbUser.onboarded;
-          token.picture = dbUser.avatarUrl;
+          token.picture = dbUser.avatarUrl.startsWith("data:")
+            ? `/api/avatar/${dbUser.id}`
+            : dbUser.avatarUrl;
           token.homeCityId = dbUser.homeCityId;
         }
       }
