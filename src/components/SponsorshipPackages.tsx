@@ -93,11 +93,11 @@ export function SponsorshipPackages() {
       <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#2B2B38] bg-[#101018] p-4 sm:flex-row sm:items-center">
         <div>
           <p className="font-street text-xs font-bold uppercase tracking-wider text-[#FFE600]">
-            Choose Billing Cadence
+            Choose Billing Cadence • Founding Hamilton Offer (First 10 Shops)
           </p>
           <p className="text-xs text-zinc-300">
-            Lock in Monthly or Yearly founding rates (Yearly includes 2 months free). In-kind
-            product &amp; clothing prize partnerships are also welcome.
+            First 10 Hamilton partners get <strong>30 days free or 50% off Month 1</strong>, OR trade
+            a $50–$100 Top 10 gift card / product prize pack. Yearly billing saves 2 months.
           </p>
         </div>
 

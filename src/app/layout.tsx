@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Chakra_Petch, Permanent_Marker, Space_Grotesk } from "next/font/google";
 import "./globals.css";
@@ -24,9 +25,33 @@ const chakraPetch = Chakra_Petch({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://streetpulse-sooty.vercel.app"),
   title: "Street Pulse — Where the Streets Come Alive",
   description:
     "Discover, map, rate, and celebrate street art, graffiti murals, street photography, WallRanks leaderboards, and Artist Release Nights across Hamilton, Toronto, and Niagara Falls.",
+  openGraph: {
+    title: "Street Pulse — Where the Streets Come Alive",
+    description:
+      "Interactive dark-mode city wall maps, 1 to 5 star critiques, Weekly/Monthly/Yearly WallRanks, and local Artist Release Nights across Hamilton, Toronto, and Niagara Falls.",
+    url: "/",
+    siteName: "Street Pulse",
+    type: "website",
+    images: [
+      {
+        url: "/brand/ui/og-street-pulse.png",
+        width: 1200,
+        height: 630,
+        alt: "Street Pulse — Where the Streets Come Alive",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Street Pulse — Where the Streets Come Alive",
+    description:
+      "Discover, map, rate, and celebrate urban art across Hamilton, Toronto, and Niagara Falls.",
+    images: ["/brand/ui/og-street-pulse.png"],
+  },
 };
 
 export default async function RootLayout({
@@ -57,6 +82,7 @@ export default async function RootLayout({
             <SiteFooter />
           </div>
         </AuthProvider>
+        <Analytics />
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { SPONSOR_CATEGORIES, SPONSOR_TIERS } from "@/lib/constants";
+import { notifyNewSponsorInquiry } from "@/lib/notifications";
 import { prisma } from "@/lib/prisma";
 
 function slugify(name: string): string {
@@ -89,7 +90,9 @@ export async function POST(req: NextRequest) {
       include: { city: true },
     });
 
-    return NextResponse.json({ sponsor }, { status: 201 });
+    const notify = await notifyNewSponsorInquiry(sponsor);
+
+    return NextResponse.json({ sponsor, emailNotified: notify.sent }, { status: 201 });
   } catch (err) {
     console.error("POST /api/sponsors error:", err);
     return NextResponse.json({ error: "Failed to submit sponsor request" }, { status: 500 });

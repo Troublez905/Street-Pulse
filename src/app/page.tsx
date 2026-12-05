@@ -18,6 +18,7 @@ import Link from "next/link";
 import { PostCard } from "@/components/PostCard";
 import { SectionBanner } from "@/components/SectionHeader";
 import { RolePill } from "@/components/SiteHeader";
+import { SponsorViewTracker } from "@/components/SponsorViewTracker";
 import { StreetAvatar } from "@/components/StreetAvatar";
 import { getAuthSession } from "@/lib/auth";
 import {
@@ -780,6 +781,23 @@ export default async function HomePage({
       </section>
 
       {/* 4. COMMUNITY FEED & SIDEBAR */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#FFE600]/35 bg-[#FFE600]/10 px-4 py-2.5 text-xs">
+        <span className="font-semibold text-zinc-200">
+          <strong className="font-street uppercase tracking-wider text-[#FFE600]">
+            Founding Beta • Launch Preview:
+          </strong>{" "}
+          Actively onboarding founding Hamilton, Toronto &amp; Niagara creators and first 10 local shop partners.
+        </span>
+        <div className="flex items-center gap-3 font-bold">
+          <Link href="/submit" className="text-[#FF6BB5] hover:underline">
+            Drop Real Work →
+          </Link>
+          <Link href="/media-kit" className="text-[#4DF0FF] hover:underline">
+            Partner Media Kit →
+          </Link>
+        </div>
+      </div>
+
       <section id="community-feed" className="grid gap-6 lg:grid-cols-12">
         {/* Main Feed */}
         <div className="space-y-4 lg:col-span-8">
@@ -1009,6 +1027,7 @@ export default async function HomePage({
           {/* Sponsored Partner */}
           {activeSponsor && (
             <div className="neon-card rounded-2xl border-[#FFE600]/35 p-4">
+              <SponsorViewTracker sponsorIds={[activeSponsor.id]} />
               <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-[#FFE600]">
                 <span className="inline-flex items-center gap-1">
                   <Store className="h-3.5 w-3.5" />
@@ -1035,12 +1054,21 @@ export default async function HomePage({
                   Top 10 Prize: {activeSponsor.contestRewards[0].title}
                 </p>
               )}
-              <Link
-                href="/sponsors"
-                className="mt-2.5 inline-block text-xs font-semibold text-[#00E5FF] hover:underline"
-              >
-                Sponsors &amp; Top 10 Prizes →
-              </Link>
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+                <Link href="/sponsors" className="text-[#00E5FF] hover:underline">
+                  Sponsors &amp; Top 10 Prizes →
+                </Link>
+                {activeSponsor.websiteUrl && (
+                  <a
+                    href={`/api/sponsors/${activeSponsor.id}/go`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[#FFE600] hover:underline"
+                  >
+                    Visit Shop →
+                  </a>
+                )}
+              </div>
             </div>
           )}
 

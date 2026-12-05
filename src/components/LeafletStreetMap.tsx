@@ -253,6 +253,22 @@ export function LeafletStreetMap({
         </div>
         `
       );
+      marker.on("click", () => {
+        const payload = JSON.stringify({ sponsorId: s.id, event: "CLICK" });
+        if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+          navigator.sendBeacon(
+            "/api/sponsors/track",
+            new Blob([payload], { type: "application/json" })
+          );
+        } else {
+          void fetch("/api/sponsors/track", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: payload,
+            keepalive: true,
+          }).catch(() => undefined);
+        }
+      });
       marker.addTo(layer);
     }
   }, [sponsors]);

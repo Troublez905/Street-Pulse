@@ -305,18 +305,97 @@ export default async function MediaKitPage() {
         </div>
       </section>
 
+      {/* Visual Placement Mockups */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="font-graffiti text-lg text-white">WHERE YOUR BRAND APPEARS</h2>
+            <p className="text-xs text-zinc-400">
+              Live UI preview mockups across the Street Map, WallRanks Top 5, and Home Feed (plus tracked view/click ROI reporting).
+            </p>
+          </div>
+          <span className="font-street text-[11px] font-bold uppercase text-[#00E5FF]">
+            Tracked Impressions &amp; Store Clicks
+          </span>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {/* Mockup 1: Street Map Pin */}
+          <div className="neon-card print-card rounded-2xl p-4 space-y-3">
+            <p className="font-street text-[10px] font-bold uppercase tracking-wider text-[#00E5FF]">
+              1. Dark Street Map Store Pin
+            </p>
+            <div className="relative flex h-28 items-center justify-center rounded-xl border border-[#2B2B38] bg-[#0A0B14] p-3">
+              <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#FFE600] bg-[#14141E] px-3 py-1 text-xs font-extrabold text-[#FFE600] shadow-lg">
+                <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#FFE600] text-[10px] font-black text-[#0D0D10]">
+                  S
+                </span>
+                Your Storefront Pin
+              </div>
+              <span className="absolute bottom-2 right-2 rounded bg-[#00E5FF] px-2 py-0.5 text-[9px] font-extrabold text-[#0D0D10]">
+                Directions →
+              </span>
+            </div>
+            <p className="text-[11px] text-zinc-300">
+              Gold storefront marker pinned right beside local Hamilton murals with popup offer and one-tap directions.
+            </p>
+          </div>
+
+          {/* Mockup 2: WallRanks Prize Slot */}
+          <div className="neon-card print-card rounded-2xl p-4 space-y-3">
+            <p className="font-street text-[10px] font-bold uppercase tracking-wider text-[#FFE600]">
+              2. Top 5 WallRanks Prize Slot
+            </p>
+            <div className="flex h-28 flex-col justify-between rounded-xl border border-[#2B2B38] bg-[#101017] p-3">
+              <div className="flex items-center justify-between text-[11px] font-bold text-white">
+                <span>#1 - #10 Leaderboard Leaders</span>
+                <span className="text-[#00E5FF]">4.9★</span>
+              </div>
+              <div className="flex items-center justify-between rounded-lg border border-[#FFE600]/45 bg-[#FFE600]/15 px-2.5 py-2 text-[11px]">
+                <span className="font-bold text-[#FFE600]">Prize Slot: $100 Store Pack</span>
+                <span className="font-bold text-white">Claim →</span>
+              </div>
+            </div>
+            <p className="text-[11px] text-zinc-300">
+              Attached directly inside Homepage Top 5 boards and the full Weekly/Monthly/Yearly WallRanks page.
+            </p>
+          </div>
+
+          {/* Mockup 3: Home Feed & Release Night */}
+          <div className="neon-card print-card rounded-2xl p-4 space-y-3">
+            <p className="font-street text-[10px] font-bold uppercase tracking-wider text-[#FF6BB5]">
+              3. Release Night &amp; Feed Card
+            </p>
+            <div className="flex h-28 flex-col justify-between rounded-xl border border-[#FF008C]/45 bg-[#151220] p-3">
+              <span className="font-street text-[10px] font-bold uppercase text-[#FF6BB5]">
+                Sponsored Release Night Host
+              </span>
+              <p className="text-xs font-extrabold text-white">
+                Top 3 Monthly Artists Live Paint at Your Wall + Door-Prize Raffle
+              </p>
+              <span className="text-[10px] font-semibold text-[#FFE600]">
+                Tracked Click Link &amp; Photo Recap Included
+              </span>
+            </div>
+            <p className="text-[11px] text-zinc-300">
+              Drives real foot traffic to your shop or venue with photographer recap coverage and social sharing.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Founding Partner Option & Brand Safety */}
       <section className="grid gap-5 md:grid-cols-2">
         <div className="pulse-card-gold print-card rounded-2xl p-5">
           <div className="flex items-center gap-2 text-[#FFE600]">
             <Gift className="h-5 w-5" />
-            <h2 className="font-graffiti text-base">FOUNDING HAMILTON PARTNER OPTION</h2>
+            <h2 className="font-graffiti text-base">FOUNDING HAMILTON PARTNER (FIRST 10)</h2>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-zinc-200">
-            Early Hamilton launch stores can also enter via in-kind prize partnerships: donate a
-            $50 to $150 gift card, spray-paint bundle, skate deck, print package, or streetwear piece
-            for Monthly Top 10 WallRanks winners and receive a featured Founding Sponsor map pin and
-            prize-slot credit for your launch month.
+            Our first 5 to 10 Founding Hamilton Partners receive <strong>30 days free or 50% off Month 1</strong>{" "}
+            on any package — OR can join via an <strong>In-Kind Prize Trade</strong>: donate a $50 to $100 gift
+            card, spray-paint bundle, skate deck, print package, or streetwear piece for Monthly Top 10
+            WallRanks winners and receive a featured map pin, prize-slot credit, and click/view ROI tracking.
           </p>
         </div>
 

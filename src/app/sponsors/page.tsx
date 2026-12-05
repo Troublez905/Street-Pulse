@@ -1,7 +1,8 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ExternalLink, Gift, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { PageHeroBanner, SectionBanner } from "@/components/SectionHeader";
 import { SponsorApplyForm } from "@/components/SponsorApplyForm";
+import { SponsorViewTracker } from "@/components/SponsorViewTracker";
 import { SPONSOR_CATEGORY_LABELS, type SponsorCategory } from "@/lib/constants";
 import { prisma } from "@/lib/prisma";
 
@@ -40,6 +41,7 @@ export default async function SponsorsPage({
 
   return (
     <div className="space-y-8">
+      <SponsorViewTracker sponsorIds={sponsors.map((s) => s.id)} />
       <PageHeroBanner
         kicker="Support the Art. Fuel the Culture."
         title="SPONSORS & TOP 10 REWARDS"
@@ -81,6 +83,27 @@ export default async function SponsorsPage({
           </div>
         }
       />
+
+      {/* Founding Hamilton Partner Launch Discount */}
+      <section className="pulse-card-gold flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
+        <div className="space-y-1">
+          <p className="inline-flex items-center gap-2 font-graffiti text-sm text-[#FFE600]">
+            <Gift className="h-4 w-4" />
+            FOUNDING HAMILTON PARTNER OFFER (FIRST 10 LOCAL SHOPS)
+          </p>
+          <p className="text-xs leading-relaxed text-zinc-200">
+            Lock in your **First 30 Days Free** or **50% Off Month 1** on any paid sponsor tier — OR
+            join via **In-Kind Prize Trade** by donating a $50 to $100 gift card, spray-paint pack,
+            skate deck, or apparel drop for Top 10 WallRanks winners.
+          </p>
+        </div>
+        <Link
+          href="/media-kit"
+          className="font-street shrink-0 rounded-xl bg-[#FFE600] px-4 py-2.5 text-center text-xs font-extrabold uppercase tracking-wider text-[#0D0D10] hover:bg-[#fff04d]"
+        >
+          View Media Kit →
+        </Link>
+      </section>
 
       {/* Active Top 10 Contest Rewards */}
       <section className="space-y-4">
@@ -146,6 +169,19 @@ export default async function SponsorsPage({
                     <MapPin className="h-3.5 w-3.5 text-[#FFD400]" />
                     {sponsor.address}
                   </p>
+                )}
+                {sponsor.websiteUrl && (
+                  <div className="mt-2.5">
+                    <a
+                      href={`/api/sponsors/${sponsor.id}/go`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#00E5FF]/40 bg-[#00E5FF]/10 px-2.5 py-1 text-[11px] font-bold text-[#4DF0FF] hover:bg-[#00E5FF]/20"
+                    >
+                      Visit Store Website
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
                 )}
               </div>
             </div>

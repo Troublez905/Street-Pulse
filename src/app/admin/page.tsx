@@ -11,6 +11,8 @@ interface SponsorRow {
   status: string;
   tier: string;
   contactEmail: string;
+  viewCount?: number;
+  clickCount?: number;
   city: { name: string };
 }
 
@@ -143,6 +145,9 @@ export default function AdminPage() {
                     <p className="text-zinc-400">
                       {sp.city.name} • {sp.category} •{" "}
                       <span className="font-bold text-[#FFD400]">{sp.status}</span>
+                    </p>
+                    <p className="mt-0.5 text-[11px] font-semibold text-[#4DF0FF]">
+                      ROI Telemetry: {sp.viewCount ?? 0} views • {sp.clickCount ?? 0} clicks
                     </p>
                   </div>
                   <div className="flex gap-1.5">
