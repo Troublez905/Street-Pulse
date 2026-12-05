@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { put } from "@vercel/blob";
 import sharp from "sharp";
 
 const ALLOWED_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -18,29 +19,36 @@ export async function processAndSaveImage(file: File): Promise<string> {
   const arrayBuffer = await file.arrayBuffer();
   const inputBuffer = Buffer.from(arrayBuffer);
 
-  // On Vercel serverless (read-only filesystem), encode WebP as a compressed data URI
-  if (process.env.VERCEL) {
-    const webpBuffer = await sharp(inputBuffer)
-      .rotate()
-      .resize({ width: 1200, height: 1200, fit: "inside", withoutEnlargement: true })
-      .webp({ quality: 80 })
-      .toBuffer();
+  // Auto-orient, strip EXIF/GPS metadata for privacy, resize, and convert to WebP
+  const maxWidth = process.env.BLOB_READ_WRITE_TOKEN ? 1600 : process.env.VERCEL ? 1200 : 1600;
+  const quality = process.env.BLOB_READ_WRITE_TOKEN ? 86 : process.env.VERCEL ? 80 : 86;
 
+  const webpBuffer = await sharp(inputBuffer)
+    .rotate()
+    .resize({ width: maxWidth, height: maxWidth, fit: "inside", withoutEnlargement: true })
+    .webp({ quality })
+    .toBuffer();
+
+  const filename = `${crypto.randomUUID()}.webp`;
+
+  // Use Vercel Blob cloud object storage whenever BLOB_READ_WRITE_TOKEN is configured
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    const blob = await put(`street-pulse/posts/${filename}`, webpBuffer, {
+      access: "public",
+      contentType: "image/webp",
+    });
+    return blob.url;
+  }
+
+  // Fallback on Vercel serverless (read-only filesystem) without Blob token
+  if (process.env.VERCEL) {
     return `data:image/webp;base64,${webpBuffer.toString("base64")}`;
   }
 
   const outputDir = path.join(process.cwd(), "public", "uploads");
   await fs.mkdir(outputDir, { recursive: true });
-
-  const filename = `${crypto.randomUUID()}.webp`;
   const outputPath = path.join(outputDir, filename);
-
-  // Auto-orient, strip EXIF/GPS metadata for privacy, resize max 1600px, convert to WebP
-  await sharp(inputBuffer)
-    .rotate()
-    .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
-    .webp({ quality: 86 })
-    .toFile(outputPath);
+  await fs.writeFile(outputPath, webpBuffer);
 
   return `/uploads/${filename}`;
 }
@@ -62,14 +70,22 @@ export async function processAndSaveAvatar(file: File): Promise<string> {
     .webp({ quality: 82 })
     .toBuffer();
 
+  const filename = `avatar-${crypto.randomUUID()}.webp`;
+
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    const blob = await put(`street-pulse/avatars/${filename}`, webpBuffer, {
+      access: "public",
+      contentType: "image/webp",
+    });
+    return blob.url;
+  }
+
   if (process.env.VERCEL) {
     return `data:image/webp;base64,${webpBuffer.toString("base64")}`;
   }
 
   const outputDir = path.join(process.cwd(), "public", "uploads");
   await fs.mkdir(outputDir, { recursive: true });
-
-  const filename = `avatar-${crypto.randomUUID()}.webp`;
   const outputPath = path.join(outputDir, filename);
   await fs.writeFile(outputPath, webpBuffer);
 

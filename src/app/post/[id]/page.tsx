@@ -61,6 +61,11 @@ export default async function PostDetailPage({
               displayName: true,
               avatarUrl: true,
               role: true,
+              badges: {
+                orderBy: { awardedAt: "desc" },
+                take: 2,
+                select: { badgeKey: true, label: true, tone: true },
+              },
             },
           },
           likes: viewerId
@@ -79,6 +84,11 @@ export default async function PostDetailPage({
               displayName: true,
               avatarUrl: true,
               role: true,
+              badges: {
+                orderBy: { awardedAt: "desc" },
+                take: 2,
+                select: { badgeKey: true, label: true, tone: true },
+              },
             },
           },
           replies: {
@@ -313,6 +323,13 @@ export default async function PostDetailPage({
                 <ExternalLink className="h-3.5 w-3.5" />
                 Get Google Maps Directions
               </a>
+
+              <Link
+                href={`/spot/${post.spot.id}`}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#FFE600]/60 bg-[#FFE600]/10 px-4 py-2 text-xs font-bold text-[#FFE600] hover:bg-[#FFE600]/20"
+              >
+                Wall History Timeline →
+              </Link>
 
               <Link
                 href={`/submit?spotId=${post.spot.id}&cityId=${post.city.id}`}

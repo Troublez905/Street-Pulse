@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { BadgeStrip, type BadgeItem } from "@/components/BadgeStrip";
 import { RolePill } from "@/components/SiteHeader";
 import { StarRatingDisplay, StarRatingInput } from "@/components/StarRating";
 
@@ -21,6 +22,7 @@ interface ReviewItem {
     displayName: string;
     avatarUrl: string;
     role: string;
+    badges?: BadgeItem[];
   };
 }
 
@@ -34,6 +36,7 @@ interface CommentItem {
     displayName: string;
     avatarUrl: string;
     role: string;
+    badges?: BadgeItem[];
   };
   replies: Array<{
     id: string;
@@ -295,11 +298,12 @@ export function PostDetailInteractions({
                         className="h-8 w-8 rounded-full object-cover"
                       />
                       <div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <span className="text-sm font-bold text-white">
                             {rev.reviewer.displayName}
                           </span>
                           <RolePill role={rev.reviewer.role} />
+                          <BadgeStrip badges={rev.reviewer.badges ?? []} compact />
                         </div>
                         <p className="text-xs text-zinc-400">@{rev.reviewer.handle}</p>
                       </div>
@@ -379,7 +383,7 @@ export function PostDetailInteractions({
               <div className="flex items-center justify-between">
                 <Link
                   href={`/u/${comment.author.handle}`}
-                  className="flex items-center gap-2 text-xs font-bold text-white hover:text-[#FFD400]"
+                  className="flex flex-wrap items-center gap-2 text-xs font-bold text-white hover:text-[#FFD400]"
                 >
                   <img
                     src={comment.author.avatarUrl}
@@ -388,6 +392,7 @@ export function PostDetailInteractions({
                   />
                   <span>@{comment.author.handle}</span>
                   <RolePill role={comment.author.role} />
+                  <BadgeStrip badges={comment.author.badges ?? []} compact />
                 </Link>
                 <button
                   type="button"

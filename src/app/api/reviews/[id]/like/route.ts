@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAuthSession } from "@/lib/auth";
+import { createNotification, syncUserBadges } from "@/lib/badges";
 import { prisma } from "@/lib/prisma";
 
 export async function POST(
@@ -56,6 +57,19 @@ export async function POST(
 
       return { liked, likeCount };
     });
+
+    if (result.liked) {
+      await Promise.all([
+        createNotification({
+          userId: review.reviewerId,
+          type: "REVIEW_LIKE",
+          title: "Helpful review liked (+4 pts!)",
+          body: `@${session.user.handle || "A member"} liked your critique on Street Pulse.`,
+          href: `/post/${review.postId}`,
+        }),
+        syncUserBadges(review.reviewerId),
+      ]);
+    }
 
     return NextResponse.json(result);
   } catch (err) {

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getAuthSession } from "@/lib/auth";
+import { createNotification, syncUserBadges } from "@/lib/badges";
 import {
   LOCATION_PRECISIONS,
   POST_TYPES,
@@ -215,6 +216,17 @@ export async function POST(req: NextRequest) {
         },
       },
     });
+
+    await syncUserBadges(session.user.id);
+    if (data.creditedArtistId && data.creditedArtistId !== session.user.id) {
+      await createNotification({
+        userId: data.creditedArtistId,
+        type: "ARTIST_CREDIT",
+        title: "You were credited on a street drop!",
+        body: `@${session.user.handle || "a creator"} credited you on "${post.title}".`,
+        href: `/post/${post.id}`,
+      });
+    }
 
     return NextResponse.json({ post }, { status: 201 });
   } catch (err) {

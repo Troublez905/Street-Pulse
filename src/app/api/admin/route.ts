@@ -17,7 +17,7 @@ export async function GET() {
     return NextResponse.json({ error: "Admin access required" }, { status: 403 });
   }
 
-  const [sponsors, reports, cities] = await Promise.all([
+  const [sponsors, reports, cities, invoiceRequests] = await Promise.all([
     prisma.sponsor.findMany({
       include: { city: true },
       orderBy: [{ status: "asc" }, { createdAt: "desc" }],
@@ -27,9 +27,10 @@ export async function GET() {
       orderBy: { createdAt: "desc" },
     }),
     prisma.city.findMany({ orderBy: { name: "asc" } }),
+    prisma.invoiceRequest.findMany({ orderBy: { createdAt: "desc" }, take: 30 }),
   ]);
 
-  return NextResponse.json({ sponsors, reports, cities });
+  return NextResponse.json({ sponsors, reports, cities, invoiceRequests });
 }
 
 const adminActionSchema = z.discriminatedUnion("action", [
@@ -42,6 +43,11 @@ const adminActionSchema = z.discriminatedUnion("action", [
     action: z.literal("RESOLVE_REPORT"),
     reportId: z.string().min(1),
     status: z.enum(["OPEN", "RESOLVED", "DISMISSED"]),
+  }),
+  z.object({
+    action: z.literal("UPDATE_INVOICE"),
+    invoiceId: z.string().min(1),
+    status: z.enum(["PENDING", "INVOICED", "PAID"]),
   }),
   z.object({
     action: z.literal("ADD_CITY"),
@@ -85,6 +91,14 @@ export async function PATCH(req: NextRequest) {
         data: { status: data.status },
       });
       return NextResponse.json({ report });
+    }
+
+    if (data.action === "UPDATE_INVOICE") {
+      const invoice = await prisma.invoiceRequest.update({
+        where: { id: data.invoiceId },
+        data: { status: data.status },
+      });
+      return NextResponse.json({ invoice });
     }
 
     const city = await prisma.city.create({

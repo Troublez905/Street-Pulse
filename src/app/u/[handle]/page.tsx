@@ -1,6 +1,7 @@
 import { Camera, Crown, MapPin, Settings, Star, ThumbsUp } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BadgeStrip } from "@/components/BadgeStrip";
 import { FollowButton } from "@/components/FollowButton";
 import { PostCard } from "@/components/PostCard";
 import { RolePill } from "@/components/SiteHeader";
@@ -8,6 +9,7 @@ import { StarRatingDisplay } from "@/components/StarRating";
 import { StreetAvatar } from "@/components/StreetAvatar";
 import { StreetMap, type MapSpotItem } from "@/components/StreetMap";
 import { getAuthSession } from "@/lib/auth";
+import { syncUserBadges } from "@/lib/badges";
 import { parseJsonArray } from "@/lib/constants";
 import { prisma } from "@/lib/prisma";
 
@@ -97,6 +99,7 @@ export default async function UserProfilePage({
         )
       : false;
 
+  const badges = await syncUserBadges(user.id);
   const styles = parseJsonArray(user.styleTagsJson);
   const totalLikesReceived = user.reviews.reduce((sum, r) => sum + r.likeCount, 0);
   const totalRatingsReceived = user.posts.reduce((sum, p) => sum + p.ratingCount, 0);
@@ -202,6 +205,12 @@ export default async function UserProfilePage({
           </div>
 
           {user.bio && <p className="mt-4 max-w-3xl text-sm text-zinc-300">{user.bio}</p>}
+
+          {badges.length > 0 && (
+            <div className="mt-3">
+              <BadgeStrip badges={badges} />
+            </div>
+          )}
 
           {styles.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">

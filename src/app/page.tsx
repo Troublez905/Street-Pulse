@@ -637,6 +637,12 @@ export default async function HomePage({
               >
                 Full WallRanks
               </Link>
+              <Link
+                href="/battles"
+                className="rounded-xl border border-[#00E5FF]/45 bg-[#00E5FF]/10 px-4 py-2.5 text-xs font-bold text-[#4DF0FF] transition hover:bg-[#00E5FF]/20"
+              >
+                City Clash Battles
+              </Link>
             </div>
           </div>
           <div className="relative h-52 sm:h-64 lg:col-span-5 lg:h-full">

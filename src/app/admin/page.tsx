@@ -32,11 +32,25 @@ interface CityRow {
   region: string;
 }
 
+interface InvoiceRow {
+  id: string;
+  referenceCode: string;
+  businessName: string;
+  contactName: string;
+  contactEmail: string;
+  packageName: string;
+  billingCycle: string;
+  amountLabel: string;
+  paymentMethod: string;
+  status: string;
+}
+
 export default function AdminPage() {
   const { data: session } = useSession();
   const [sponsors, setSponsors] = useState<SponsorRow[]>([]);
   const [reports, setReports] = useState<ReportRow[]>([]);
   const [cities, setCities] = useState<CityRow[]>([]);
+  const [invoices, setInvoices] = useState<InvoiceRow[]>([]);
   const [loading, setLoading] = useState(true);
 
   const [cityName, setCityName] = useState("");
@@ -53,6 +67,7 @@ export default function AdminPage() {
       setSponsors(data.sponsors || []);
       setReports(data.reports || []);
       setCities(data.cities || []);
+      setInvoices(data.invoiceRequests || []);
     }
     setLoading(false);
   }
@@ -75,6 +90,15 @@ export default function AdminPage() {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "RESOLVE_REPORT", reportId, status }),
+    });
+    loadData();
+  }
+
+  async function updateInvoice(invoiceId: string, status: "PENDING" | "INVOICED" | "PAID") {
+    await fetch("/api/admin", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "UPDATE_INVOICE", invoiceId, status }),
     });
     loadData();
   }
@@ -276,6 +300,52 @@ export default function AdminPage() {
                         className="rounded-lg bg-zinc-700/40 px-2.5 py-1 font-bold text-zinc-300"
                       >
                         Dismiss
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+
+          {/* Sponsor Invoice & Checkout Requests */}
+          <section className="neon-card rounded-2xl p-5 lg:col-span-2">
+            <h2 className="text-base font-extrabold text-white">
+              Sponsor Invoice &amp; Checkout Requests ({invoices.length})
+            </h2>
+            {invoices.length === 0 ? (
+              <p className="mt-2 text-xs text-zinc-400">No sponsor checkout or invoice requests yet.</p>
+            ) : (
+              <div className="mt-3 space-y-2">
+                {invoices.map((inv) => (
+                  <div
+                    key={inv.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#12121D] p-3 text-xs"
+                  >
+                    <div>
+                      <p className="font-bold text-white">
+                        {inv.referenceCode} • {inv.businessName} —{" "}
+                        <span className="text-[#FFD400]">{inv.status}</span>
+                      </p>
+                      <p className="text-zinc-300">
+                        {inv.packageName} ({inv.billingCycle} • {inv.amountLabel}) • {inv.paymentMethod} •{" "}
+                        {inv.contactName} ({inv.contactEmail})
+                      </p>
+                    </div>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() => updateInvoice(inv.id, "INVOICED")}
+                        className="rounded-lg bg-[#00E5FF]/20 px-2.5 py-1 font-bold text-[#4DF0FF]"
+                      >
+                        Mark Invoiced
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => updateInvoice(inv.id, "PAID")}
+                        className="rounded-lg bg-[#22C55E]/20 px-2.5 py-1 font-bold text-[#86EFAC]"
+                      >
+                        Mark Paid
                       </button>
                     </div>
                   </div>

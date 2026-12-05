@@ -25,6 +25,7 @@ model City {
   sponsors       Sponsor[]
   contestRewards ContestReward[]
   releaseEvents  ReleaseNightEvent[]
+  battleEntries  WallBattleEntry[]
 }
 
 model User {
@@ -59,6 +60,10 @@ model User {
   releaseNightSpots  ReleaseNightArtist[]
   eventRsvps         EventRsvp[]
   reports            Report[]
+  badges             UserBadge[]
+  notifications      Notification[]
+  battleEntries      WallBattleEntry[]
+  battleVotes        WallBattleVote[]
 }
 
 model Spot {
@@ -108,6 +113,7 @@ model Post {
   city           City      @relation(fields: [cityId], references: [id])
   reviews        Review[]
   comments       Comment[]
+  battleEntries  WallBattleEntry[]
 
   @@index([cityId, createdAt])
   @@index([authorId])
@@ -273,4 +279,97 @@ model Report {
   createdAt  DateTime @default(now())
 
   reporter User @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+}
+
+model UserBadge {
+  id        String   @id @default(cuid())
+  userId    String
+  badgeKey  String
+  label     String
+  tone      String   @default("gold") // gold | pink | cyan | purple
+  awardedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, badgeKey])
+  @@index([userId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String   // RATING | REVIEW_LIKE | ARTIST_CREDIT | COMMENT | BADGE | BATTLE_VOTE
+  title     String
+  body      String
+  href      String   @default("/")
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt])
+}
+
+model WallBattle {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  theme       String
+  description String
+  prizePool   String
+  sponsorName String   @default("")
+  startsAt    DateTime @default(now())
+  endsAt      DateTime
+  status      String   @default("ACTIVE") // ACTIVE | CLOSED
+  createdAt   DateTime @default(now())
+
+  entries WallBattleEntry[]
+}
+
+model WallBattleEntry {
+  id        String   @id @default(cuid())
+  battleId  String
+  postId    String
+  userId    String
+  cityId    String
+  voteCount Int      @default(0)
+  createdAt DateTime @default(now())
+
+  battle WallBattle       @relation(fields: [battleId], references: [id], onDelete: Cascade)
+  post   Post             @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user   User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  city   City             @relation(fields: [cityId], references: [id])
+  votes  WallBattleVote[]
+
+  @@unique([battleId, postId])
+  @@index([battleId, cityId])
+}
+
+model WallBattleVote {
+  id        String   @id @default(cuid())
+  entryId   String
+  userId    String
+  createdAt DateTime @default(now())
+
+  entry WallBattleEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  user  User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([entryId, userId])
+}
+
+model InvoiceRequest {
+  id            String   @id @default(cuid())
+  referenceCode String   @unique
+  businessName  String
+  contactName   String
+  contactEmail  String
+  phone         String   @default("")
+  cityName      String   @default("Hamilton")
+  packageName   String
+  billingCycle  String   @default("MONTHLY") // MONTHLY | YEARLY
+  amountLabel   String
+  paymentMethod String   @default("INVOICE") // INVOICE | STRIPE_LINK | IN_KIND_TRADE
+  notes         String   @default("")
+  status        String   @default("PENDING") // PENDING | INVOICED | PAID
+  createdAt     DateTime @default(now())
 }

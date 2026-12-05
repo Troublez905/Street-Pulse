@@ -22,6 +22,7 @@ import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
+import { NotificationBell } from "@/components/NotificationBell";
 import { ROLE_META, type UserRole } from "@/lib/constants";
 
 interface CityOption {
@@ -178,6 +179,7 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
 
             {session?.user ? (
               <div className="flex items-center gap-1.5">
+                <NotificationBell />
                 {session.user.role === "ADMIN" && (
                   <Link
                     href="/admin"
@@ -274,6 +276,14 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
                   </Link>
                 );
               })}
+              <Link
+                href="/battles"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-zinc-200 hover:bg-[#14141A]"
+              >
+                <Flame className="h-4 w-4 text-[#FF008C]" />
+                Wall Battles
+              </Link>
               <Link
                 href="/sponsors"
                 onClick={() => setMobileOpen(false)}

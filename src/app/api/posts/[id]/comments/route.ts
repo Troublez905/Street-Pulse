@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getAuthSession } from "@/lib/auth";
+import { createNotification } from "@/lib/badges";
 import { prisma } from "@/lib/prisma";
 
 const commentSchema = z.object({
@@ -62,6 +63,16 @@ export async function POST(
 
       return created;
     });
+
+    if (post.authorId !== session.user.id) {
+      await createNotification({
+        userId: post.authorId,
+        type: "COMMENT",
+        title: `New comment on "${post.title}"`,
+        body: `@${session.user.handle || "Someone"}: ${parsed.data.body.slice(0, 110)}`,
+        href: `/post/${postId}`,
+      });
+    }
 
     return NextResponse.json({ comment }, { status: 201 });
   } catch (err) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, Mail, Phone, Sparkles } from "lucide-react";
+import { CheckCircle2, CreditCard, Mail, Phone, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -86,6 +86,63 @@ const PACKAGES: PackageItem[] = [
 
 export function SponsorshipPackages() {
   const [billing, setBilling] = useState<"MONTHLY" | "YEARLY">("MONTHLY");
+  const [selectedPkg, setSelectedPkg] = useState<PackageItem | null>(null);
+  const [businessName, setBusinessName] = useState("");
+  const [contactName, setContactName] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [cityName, setCityName] = useState("Hamilton");
+  const [paymentMethod, setPaymentMethod] = useState<"INVOICE" | "STRIPE_LINK" | "IN_KIND_TRADE">("INVOICE");
+  const [notes, setNotes] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [invoiceResult, setInvoiceResult] = useState<{
+    referenceCode: string;
+    stripeCheckoutUrl: string | null;
+  } | null>(null);
+  const [invoiceError, setInvoiceError] = useState<string | null>(null);
+
+  async function handleInvoiceSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!selectedPkg) return;
+    setSubmitting(true);
+    setInvoiceError(null);
+
+    try {
+      const amountLabel = billing === "MONTHLY" ? selectedPkg.monthlyPrice : selectedPkg.yearlyPrice;
+      const res = await fetch("/api/sponsors/invoice", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          businessName,
+          contactName,
+          contactEmail,
+          phone,
+          cityName,
+          packageName: selectedPkg.name,
+          billingCycle: billing,
+          amountLabel,
+          paymentMethod,
+          notes,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setInvoiceError(data.error || "Could not submit invoice request.");
+        return;
+      }
+      setInvoiceResult({
+        referenceCode: data.referenceCode,
+        stripeCheckoutUrl: data.stripeCheckoutUrl ?? null,
+      });
+      if (data.stripeCheckoutUrl) {
+        window.open(data.stripeCheckoutUrl, "_blank", "noopener,noreferrer");
+      }
+    } catch {
+      setInvoiceError("Network error submitting request.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -176,10 +233,13 @@ export function SponsorshipPackages() {
             </div>
 
             <div className="mt-5 border-t border-[#262634] pt-4">
-              <a
-                href={`mailto:troublegolden905@gmail.com?subject=${encodeURIComponent(
-                  `Street Pulse Sponsorship Inquiry: ${pkg.name} (${billing})`
-                )}`}
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedPkg(pkg);
+                  setInvoiceResult(null);
+                  setInvoiceError(null);
+                }}
                 className={`font-street block w-full rounded-xl py-2.5 text-center text-xs font-extrabold uppercase tracking-wider transition ${
                   pkg.highlight
                     ? "pulse-btn-pink"
@@ -187,7 +247,7 @@ export function SponsorshipPackages() {
                 }`}
               >
                 Claim {pkg.name} →
-              </a>
+              </button>
             </div>
           </div>
         ))}
@@ -239,6 +299,151 @@ export function SponsorshipPackages() {
           </div>
         </div>
       </div>
+
+      {/* Checkout & Invoice Request Modal */}
+      {selectedPkg && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+          <div className="neon-card w-full max-w-lg rounded-2xl p-6">
+            <div className="flex items-start justify-between gap-3 border-b border-[#2B2B38] pb-3">
+              <div>
+                <p className="font-street text-[11px] font-bold uppercase tracking-wider text-[#FFE600]">
+                  Sponsor Checkout &amp; Invoice Request
+                </p>
+                <h3 className="font-graffiti text-lg text-white">
+                  {selectedPkg.name} ({billing === "MONTHLY" ? selectedPkg.monthlyPrice : selectedPkg.yearlyPrice})
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedPkg(null)}
+                className="rounded-lg border border-[#2B2B38] p-1.5 text-zinc-400 hover:text-white"
+                aria-label="Close modal"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {invoiceResult ? (
+              <div className="mt-5 space-y-4">
+                <div className="rounded-xl border border-[#22C55E]/50 bg-[#22C55E]/10 p-4 text-xs text-zinc-200">
+                  <p className="font-street text-sm font-extrabold uppercase text-[#86EFAC]">
+                    Request Confirmed • {invoiceResult.referenceCode}
+                  </p>
+                  <p className="mt-1.5 leading-relaxed">
+                    Your {selectedPkg.name} request is logged with Street Pulse HQ. Reference code{" "}
+                    <strong className="text-[#FFE600]">{invoiceResult.referenceCode}</strong> has
+                    been recorded for billing &amp; map-pin setup.
+                  </p>
+                </div>
+                {invoiceResult.stripeCheckoutUrl && (
+                  <a
+                    href={invoiceResult.stripeCheckoutUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="pulse-btn-pink flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-extrabold uppercase"
+                  >
+                    <CreditCard className="h-4 w-4" />
+                    Proceed to Stripe Checkout →
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setSelectedPkg(null)}
+                  className="w-full rounded-xl border border-[#2B2B38] bg-[#101018] py-2 text-xs font-bold text-zinc-300 hover:text-white"
+                >
+                  Close
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleInvoiceSubmit} className="mt-4 space-y-3 text-xs">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <input
+                    required
+                    value={businessName}
+                    onChange={(e) => setBusinessName(e.target.value)}
+                    placeholder="Business / Store Name"
+                    className="rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3 py-2 text-white outline-none focus:border-[#FF008C]"
+                  />
+                  <input
+                    required
+                    value={contactName}
+                    onChange={(e) => setContactName(e.target.value)}
+                    placeholder="Your Name"
+                    className="rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3 py-2 text-white outline-none focus:border-[#FF008C]"
+                  />
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <input
+                    type="email"
+                    required
+                    value={contactEmail}
+                    onChange={(e) => setContactEmail(e.target.value)}
+                    placeholder="Business Email"
+                    className="rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3 py-2 text-white outline-none focus:border-[#FF008C]"
+                  />
+                  <input
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="Phone Number (optional)"
+                    className="rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3 py-2 text-white outline-none focus:border-[#FF008C]"
+                  />
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <select
+                    value={cityName}
+                    onChange={(e) => setCityName(e.target.value)}
+                    className="rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3 py-2 text-white outline-none"
+                  >
+                    <option value="Hamilton">Hamilton</option>
+                    <option value="Toronto">Toronto</option>
+                    <option value="Niagara Falls">Niagara Falls</option>
+                    <option value="Multi-City">All Launch Cities</option>
+                  </select>
+                  <select
+                    value={paymentMethod}
+                    onChange={(e) =>
+                      setPaymentMethod(e.target.value as "INVOICE" | "STRIPE_LINK" | "IN_KIND_TRADE")
+                    }
+                    className="rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3 py-2 text-white outline-none"
+                  >
+                    <option value="INVOICE">Send Formal Invoice (E-Transfer / Card)</option>
+                    <option value="STRIPE_LINK">Direct Card / Stripe Checkout Link</option>
+                    <option value="IN_KIND_TRADE">Founding Partner In-Kind Prize Trade</option>
+                  </select>
+                </div>
+                <textarea
+                  rows={3}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Optional storefront address, gift-card/prize idea, or Founding Hamilton 50% off request..."
+                  className="w-full rounded-xl border border-[#2B2B38] bg-[#0D0D14] p-3 text-white outline-none focus:border-[#FF008C]"
+                />
+                {invoiceError && (
+                  <p className="rounded-lg bg-[#FF303F]/15 px-3 py-2 text-[#FCA5A5]">
+                    {invoiceError}
+                  </p>
+                )}
+                <div className="flex justify-end gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPkg(null)}
+                    className="rounded-xl border border-[#2B2B38] px-4 py-2 font-bold text-zinc-300"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="pulse-btn-pink rounded-xl px-5 py-2 font-extrabold uppercase tracking-wider disabled:opacity-50"
+                  >
+                    {submitting ? "Generating..." : "Submit Request →"}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

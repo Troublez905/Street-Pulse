@@ -235,6 +235,12 @@ export function MapExplorer({
                   Directions in Google Maps
                 </a>
                 <Link
+                  href={`/spot/${selectedSpot.id}`}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#FFE600]/60 bg-[#FFE600]/10 px-4 py-2 text-xs font-bold text-[#FFE600] hover:bg-[#FFE600]/20"
+                >
+                  Wall History &amp; Buffed Archive →
+                </Link>
+                <Link
                   href={`/submit?spotId=${selectedSpot.id}`}
                   className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#FF008C] bg-[#FF008C]/15 px-4 py-2 text-xs font-bold text-[#FF6BB5]"
                 >

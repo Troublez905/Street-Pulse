@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getAuthSession } from "@/lib/auth";
+import { createNotification, syncUserBadges } from "@/lib/badges";
 import { prisma } from "@/lib/prisma";
 
 const reviewSchema = z.object({
@@ -87,6 +88,20 @@ export async function POST(
 
       return { review, updatedPost };
     });
+
+    await Promise.all([
+      createNotification({
+        userId: post.authorId,
+        type: "RATING",
+        title: `New ${parsed.data.stars}★ rating on "${post.title}"`,
+        body: parsed.data.body
+          ? parsed.data.body.slice(0, 120)
+          : `@${session.user.handle || "A reviewer"} rated your piece.`,
+        href: `/post/${postId}`,
+      }),
+      syncUserBadges(session.user.id),
+      syncUserBadges(post.authorId),
+    ]);
 
     return NextResponse.json(result, { status: 201 });
   } catch (err) {

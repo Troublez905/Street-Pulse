@@ -72,6 +72,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/battles" className="hover:text-[#FF008C]">
+                Wall Battles &amp; City Clash
+              </Link>
+            </li>
+            <li>
               <Link href="/sponsors" className="hover:text-[#FFE600]">
                 Sponsors &amp; Top 10 Prizes
               </Link>
