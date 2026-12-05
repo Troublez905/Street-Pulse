@@ -225,6 +225,12 @@ export function SponsorshipPackages() {
               365-324-6266
             </a>
             <Link
+              href="/media-kit"
+              className="inline-flex items-center rounded-xl border border-[#FFE600]/60 bg-[#0D0D10] px-4 py-2 text-xs font-extrabold uppercase text-[#FFE600] hover:bg-[#FFE600]/15"
+            >
+              Printable Media Kit →
+            </Link>
+            <Link
               href="/sponsors"
               className="pulse-btn-pink inline-flex items-center rounded-xl px-4 py-2 text-xs font-extrabold uppercase"
             >

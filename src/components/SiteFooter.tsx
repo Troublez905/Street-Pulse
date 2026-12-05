@@ -84,7 +84,12 @@ export function SiteFooter() {
           <ul className="space-y-1.5">
             <li>
               <Link href="/about" className="hover:text-[#FFE600]">
-                About Street Pulse
+                About &amp; Roadmap
+              </Link>
+            </li>
+            <li>
+              <Link href="/media-kit" className="hover:text-[#FF008C]">
+                Sponsor Media Kit
               </Link>
             </li>
             <li>
@@ -103,6 +108,24 @@ export function SiteFooter() {
               </Link>
             </li>
           </ul>
+        </div>
+      </div>
+
+      <div className="relative mx-auto mt-8 flex max-w-7xl flex-wrap items-center justify-between gap-3 border-t border-[#20202C] px-4 pt-5 text-[11px] text-zinc-500 sm:px-6 lg:px-8">
+        <p>© 2026 Street Pulse • Branded Creations. Legal-wall and public-art community platform.</p>
+        <div className="flex flex-wrap items-center gap-4 font-semibold text-zinc-400">
+          <Link href="/media-kit" className="hover:text-[#FFE600]">
+            Media Kit
+          </Link>
+          <Link href="/community-guidelines" className="hover:text-[#FF008C]">
+            Community Guidelines
+          </Link>
+          <Link href="/terms" className="hover:text-[#00E5FF]">
+            Terms
+          </Link>
+          <Link href="/privacy" className="hover:text-white">
+            Privacy
+          </Link>
         </div>
       </div>
     </footer>

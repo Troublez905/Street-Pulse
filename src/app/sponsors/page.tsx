@@ -64,12 +64,20 @@ export default async function SponsorsPage({
               <Phone className="h-3.5 w-3.5" />
               365-324-6266
             </a>
-            <Link
-              href="/about#invest"
-              className="font-street rounded-xl bg-[#FFE600] px-3.5 py-2 text-center font-extrabold uppercase text-[#0D0D10]"
-            >
-              View 4 Packages →
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/about#invest"
+                className="font-street rounded-xl bg-[#FFE600] px-3.5 py-2 text-center font-extrabold uppercase text-[#0D0D10]"
+              >
+                4 Packages →
+              </Link>
+              <Link
+                href="/media-kit"
+                className="font-street rounded-xl border border-[#FF008C]/60 bg-[#FF008C]/15 px-3.5 py-2 text-center font-extrabold uppercase text-white hover:bg-[#FF008C]/25"
+              >
+                Media Kit →
+              </Link>
+            </div>
           </div>
         }
       />

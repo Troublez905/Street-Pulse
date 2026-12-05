@@ -65,11 +65,11 @@ const ROADMAP_PHASES = [
   },
   {
     phase: "Phase 5",
-    title: "Tri-City Public Beta & Live Maps Key",
-    status: "NEXT UP",
-    statusColor: "bg-[#FFE600]/20 text-[#FFE600] border-[#FFE600]/40",
+    title: "Tri-City Public Beta & Map Expansion",
+    status: "LIVE v3.10",
+    statusColor: "bg-[#22C55E]/20 text-[#86EFAC] border-[#22C55E]/40",
     items: [
-      "Activate live Google Maps JS tiles & Places address search",
+      "Live dark-mode OpenStreetMap street tiles & neighborhood search",
       "Recruit founding Hamilton, Toronto & Niagara Falls crews",
       "Launch cloud R2/S3 media bucket for unlimited high-res galleries",
     ],
