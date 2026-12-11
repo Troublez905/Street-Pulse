@@ -13,7 +13,7 @@ const invoiceSchema = z.object({
   packageName: z.string().trim().min(2).max(80),
   billingCycle: z.enum(["MONTHLY", "YEARLY"]).default("MONTHLY"),
   amountLabel: z.string().trim().min(2).max(60),
-  paymentMethod: z.enum(["INVOICE", "STRIPE_LINK", "IN_KIND_TRADE"]).default("INVOICE"),
+  paymentMethod: z.enum(["INVOICE", "STRIPE_LINK", "FOUNDING_3_SPECIAL"]).default("INVOICE"),
   notes: z.string().trim().max(800).default(""),
 });
 

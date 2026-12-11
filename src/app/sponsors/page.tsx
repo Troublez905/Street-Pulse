@@ -95,13 +95,12 @@ export default async function SponsorsPage({
           <div className="space-y-1">
             <p className="inline-flex items-center gap-2 font-graffiti text-sm text-[#FFE600]">
               <Gift className="h-4 w-4" />
-              FOUNDING HAMILTON PARTNER OFFER (FIRST 10 LOCAL SHOPS)
+              FOUNDING 3 LAUNCH SPECIAL ($1,000 FOR 4 MONTHS)
             </p>
             <p className="text-xs leading-relaxed text-zinc-200">
-              Lock in your <strong>First 30 Days Free</strong> or <strong>50% Off Month 1</strong> on
-              any paid sponsor tier — OR join via <strong>In-Kind Prize Trade</strong> by donating a
-              $50 to $100 gift card, spray-paint pack, skate deck, or apparel drop for Top 10
-              WallRanks winners.
+              Strictly the <strong>first 3 businesses</strong> get <strong>4 full months of Tier 3 (Wall Champion) for $1,000 CAD</strong>{" "}
+              plus a <strong>special front-page feature writeup</strong> and <strong>full-size front-page header ad</strong>.
+              Also available: <strong>50% off 3-month packages</strong> on Tier 3, Tier 4, or custom Tier 5 multi-city plans. Open to negotiating a partnership that involves your shop directly.
             </p>
           </div>
         </div>

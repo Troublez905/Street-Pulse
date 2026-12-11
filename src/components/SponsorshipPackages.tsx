@@ -19,15 +19,15 @@ interface PackageItem {
 const PACKAGES: PackageItem[] = [
   {
     name: "Community Sponsor",
-    badge: "Starter Tier",
-    monthlyPrice: "$99 CAD",
-    yearlyPrice: "$990 CAD",
-    yearlySavings: "Save $198/yr (2 months free)",
+    badge: "Tier 1 • Starter",
+    monthlyPrice: "$299 CAD",
+    yearlyPrice: "$2,990 CAD",
+    yearlySavings: "Save $598/yr (2 months free)",
     tone: "border-t-[#00E5FF]",
     summary: "Ideal for local shops, skate stores, and neighborhood businesses backing local art.",
     includes: [
       "Verified Sponsor Profile in the Street Pulse Directory",
-      "Custom storefront pin on the Interactive Street Map",
+      "Gold storefront pin on the Interactive Street Map",
       "City-targeted exposure across Hamilton, Toronto, or Niagara Falls",
       "Direct website, Instagram, and storefront address links",
       "Official Founding Sponsor badge on your listing",
@@ -35,54 +35,71 @@ const PACKAGES: PackageItem[] = [
   },
   {
     name: "Street Supporter",
-    badge: "Popular Local",
-    monthlyPrice: "$249 CAD",
-    yearlyPrice: "$2,490 CAD",
-    yearlySavings: "Save $498/yr (2 months free)",
+    badge: "Tier 2 • Popular Local",
+    monthlyPrice: "$449 CAD",
+    yearlyPrice: "$4,490 CAD",
+    yearlySavings: "Save $898/yr (2 months free)",
     tone: "border-t-[#FFE600]",
-    summary: "Built for clothing brands, spray shops, and galleries promoting gear and giveaways.",
+    summary: "Built for clothing brands, spray shops, and galleries promoting gear and drops.",
     includes: [
-      "Everything in Community Sponsor",
+      "Everything in Tier 1 Community Sponsor",
       "Featured Sponsor card rotation on the Home Feed",
-      "Monthly product or clothing giveaway drop promotion",
-      "Product spotlight inside the News & Drops hub",
-      "Ability to attach gift cards or merch to Top 10 contest prizes",
+      "Monthly product or clothing drop promotion in News & Drops",
+      "Tracked store banner & outbound click reporting",
+      "Top 10 contest prize slot tie-ins & storefront promotion",
     ],
   },
   {
     name: "Wall Champion",
-    badge: "WallRanks Partner",
-    monthlyPrice: "$499 CAD",
-    yearlyPrice: "$4,990 CAD",
-    yearlySavings: "Save $998/yr (2 months free)",
+    badge: "Tier 3 • WallRanks",
+    monthlyPrice: "$699 CAD",
+    yearlyPrice: "$6,990 CAD",
+    yearlySavings: "Save $1,398/yr (2 months free)",
     tone: "border-t-[#FF008C]",
     highlight: true,
     summary: "Own a WallRanks category prize strip and get constant visibility among top creators.",
     includes: [
-      "Everything in Street Supporter",
+      "Everything in Tier 2 Street Supporter",
       "Branded Top 10 Prize Banner on WallRanks (Weekly, Monthly, or Yearly)",
       "Co-branded winner announcements across Artists, Photographers, or Reviewers",
-      "Priority placement in Street Pulse email & release updates",
-      "Dedicated promo card on Captures & Creator Directory pages",
+      "Priority placement in Street Pulse updates & Creator Directory",
+      "50% off 3-Month Launch Special available ($1,048.50 CAD total)",
     ],
   },
   {
     name: "City Takeover",
-    badge: "Premier Release Night",
+    badge: "Tier 4 • Release Night",
     monthlyPrice: "$999 CAD",
     yearlyPrice: "$9,990 CAD",
     yearlySavings: "Save $1,998/yr (2 months free)",
     tone: "border-t-[#942BFF]",
     summary: "Headline our Monthly Artist Release Night and bring the top 3 artists live to your wall.",
     includes: [
-      "Everything in Wall Champion",
+      "Everything in Tier 3 Wall Champion",
       "Host the Monthly Top 3 Artist Release Night reveal at your wall or venue",
       "Sanctioned Sponsor Wall pin on the permanent Street Map",
-      "Door-prize raffle & product giveaway table at the reveal party",
-      "Full event gallery recap + photographer coverage + multi-city branding",
+      "Door-prize raffle & limited collab merch showcase at the reveal party",
+      "50% off 3-Month Launch Special available ($1,498.50 CAD total)",
     ],
   },
 ];
+
+const FOUNDING_3_PACKAGE: PackageItem = {
+  name: "Founding 3 Launch Special (Tier 3 Wall Champion)",
+  badge: "First 3 Businesses Only",
+  monthlyPrice: "$1,000 CAD (4 Months)",
+  yearlyPrice: "$1,000 CAD (4 Months)",
+  yearlySavings: "Regular $2,796 value + Front-Page Feature & Full Header Ad",
+  tone: "border-t-[#FFE600]",
+  highlight: true,
+  summary:
+    "Full Tier 3 Wall Champion for 4 months + special front-page feature writeup + full-size front-page header ad.",
+  includes: [
+    "Full Tier 3 Wall Champion benefits for 4 full months",
+    "Special Front-Page Feature Writeup spotlighting your business",
+    "Full-Size Front-Page Header Advertisement placement",
+  ],
+};
 
 export function SponsorshipPackages() {
   const [billing, setBilling] = useState<"MONTHLY" | "YEARLY">("MONTHLY");
@@ -92,7 +109,7 @@ export function SponsorshipPackages() {
   const [contactEmail, setContactEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [cityName, setCityName] = useState("Hamilton");
-  const [paymentMethod, setPaymentMethod] = useState<"INVOICE" | "STRIPE_LINK" | "IN_KIND_TRADE">("INVOICE");
+  const [paymentMethod, setPaymentMethod] = useState<"INVOICE" | "STRIPE_LINK" | "FOUNDING_3_SPECIAL">("INVOICE");
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [invoiceResult, setInvoiceResult] = useState<{
@@ -146,42 +163,69 @@ export function SponsorshipPackages() {
 
   return (
     <div className="space-y-6">
-      {/* Billing Toggle + Contact Strip */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#2B2B38] bg-[#101018] p-4 sm:flex-row sm:items-center">
-        <div>
-          <p className="font-street text-xs font-bold uppercase tracking-wider text-[#FFE600]">
-            Choose Billing Cadence • Founding Hamilton Offer (First 10 Shops)
-          </p>
-          <p className="text-xs text-zinc-300">
-            First 10 Hamilton partners get <strong>30 days free or 50% off Month 1</strong>, OR trade
-            a $50–$100 Top 10 gift card / product prize pack. Yearly billing saves 2 months.
-          </p>
-        </div>
+      {/* Billing Toggle + Founding 3 Launch Special */}
+      <div className="space-y-4 rounded-2xl border border-[#FFE600]/45 bg-gradient-to-r from-[#FFE600]/10 via-[#101018] to-[#FF008C]/10 p-5">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          <div className="space-y-1.5">
+            <p className="font-street text-xs font-extrabold uppercase tracking-wider text-[#FFE600]">
+              Founding 3 Launch Special • Strictly First 3 Businesses ($1,000 CAD / 4 Months)
+            </p>
+            <p className="text-xs leading-relaxed text-zinc-200">
+              Lock in <strong>4 full months of Tier 3 (Wall Champion)</strong> for{" "}
+              <strong>$1,000 CAD</strong> (regular $2,796 value), plus a{" "}
+              <strong>special front-page feature writeup</strong> and a{" "}
+              <strong>full-size front-page header advertisement</strong>. Also available:{" "}
+              <strong>50% off any 3-month package on Tier 3, Tier 4, or custom Tier 5</strong>.
+              Always open to negotiating a partnership that gets your shop involved.
+            </p>
+          </div>
 
-        <div className="inline-flex shrink-0 rounded-xl border border-[#2B2B38] bg-[#0D0D10] p-1">
-          <button
-            type="button"
-            onClick={() => setBilling("MONTHLY")}
-            className={`font-street rounded-lg px-4 py-1.5 text-xs font-bold uppercase transition ${
-              billing === "MONTHLY"
-                ? "bg-[#FF008C] text-white"
-                : "text-zinc-400 hover:text-white"
-            }`}
-          >
-            Monthly
-          </button>
-          <button
-            type="button"
-            onClick={() => setBilling("YEARLY")}
-            className={`font-street rounded-lg px-4 py-1.5 text-xs font-bold uppercase transition ${
-              billing === "YEARLY"
-                ? "bg-[#FFE600] text-[#0D0D10]"
-                : "text-zinc-400 hover:text-white"
-            }`}
-          >
-            Yearly (2 Months Free)
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedPkg(FOUNDING_3_PACKAGE);
+                setPaymentMethod("FOUNDING_3_SPECIAL");
+                setInvoiceResult(null);
+                setInvoiceError(null);
+              }}
+              className="font-street shrink-0 rounded-xl bg-[#FFE600] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#0D0D10] hover:bg-[#fff04d]"
+            >
+              Claim Founding 3 Spot ($1,000) →
+            </button>
+
+            <div className="inline-flex shrink-0 rounded-xl border border-[#2B2B38] bg-[#0D0D10] p-1">
+              <button
+                type="button"
+                onClick={() => setBilling("MONTHLY")}
+                className={`font-street rounded-lg px-4 py-1.5 text-xs font-bold uppercase transition ${
+                  billing === "MONTHLY"
+                    ? "bg-[#FF008C] text-white"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                Monthly
+              </button>
+              <button
+                type="button"
+                onClick={() => setBilling("YEARLY")}
+                className={`font-street rounded-lg px-4 py-1.5 text-xs font-bold uppercase transition ${
+                  billing === "YEARLY"
+                    ? "bg-[#FFE600] text-[#0D0D10]"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                Yearly (2 Months Free)
+              </button>
+            </div>
+          </div>
         </div>
+        <p className="border-t border-[#2B2B38] pt-3 text-[11px] text-zinc-300">
+          <strong className="text-[#4DF0FF]">Limited 100-Piece Co-Branded Merch Drops:</strong>{" "}
+          Campaign posters promote online pre-sales on the front page capped strictly at 50 pieces,
+          with the remaining 50 pieces reserved exclusively for live in-person drops. Custom Tier 5
+          multi-city &amp; national paint-brand packages available by quote.
+        </p>
       </div>
 
       {/* 4 Sponsorship Packages Grid */}
@@ -402,20 +446,24 @@ export function SponsorshipPackages() {
                   <select
                     value={paymentMethod}
                     onChange={(e) =>
-                      setPaymentMethod(e.target.value as "INVOICE" | "STRIPE_LINK" | "IN_KIND_TRADE")
+                      setPaymentMethod(
+                        e.target.value as "INVOICE" | "STRIPE_LINK" | "FOUNDING_3_SPECIAL"
+                      )
                     }
                     className="rounded-xl border border-[#2B2B38] bg-[#0D0D14] px-3 py-2 text-white outline-none"
                   >
                     <option value="INVOICE">Send Formal Invoice (E-Transfer / Card)</option>
                     <option value="STRIPE_LINK">Direct Card / Stripe Checkout Link</option>
-                    <option value="IN_KIND_TRADE">Founding Partner In-Kind Prize Trade</option>
+                    <option value="FOUNDING_3_SPECIAL">
+                      Founding 3 Special ($1,000 / 4 Mo Tier 3 + Header Ad)
+                    </option>
                   </select>
                 </div>
                 <textarea
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Optional storefront address, gift-card/prize idea, or Founding Hamilton 50% off request..."
+                  placeholder="Optional storefront address, custom negotiation terms, or 50% off 3-month Tier 3/4/5 inquiry..."
                   className="w-full rounded-xl border border-[#2B2B38] bg-[#0D0D14] p-3 text-white outline-none focus:border-[#FF008C]"
                 />
                 {invoiceError && (

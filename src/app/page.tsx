@@ -804,7 +804,7 @@ export default async function HomePage({
             <strong className="font-street uppercase tracking-wider text-[#FFE600]">
               Founding Beta • Launch Preview:
             </strong>{" "}
-            Actively onboarding founding Hamilton, Toronto &amp; Niagara creators and first 10 local shop partners.
+            Actively onboarding founding Hamilton, Toronto &amp; Niagara creators and our first 3 Founding Anchor partners ($1,000 / 4-month launch special).
           </span>
         </div>
         <div className="flex items-center gap-3 font-bold">

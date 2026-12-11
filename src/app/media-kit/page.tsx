@@ -22,14 +22,14 @@ export const dynamic = "force-dynamic";
 const MEDIA_KIT_PACKAGES = [
   {
     name: "Community Sponsor",
-    badge: "Starter Tier",
-    monthlyPrice: "$99 CAD/mo",
-    yearlyPrice: "$990 CAD/yr (2 months free)",
+    badge: "Tier 1 • Starter",
+    monthlyPrice: "$299 CAD/mo",
+    yearlyPrice: "$2,990 CAD/yr (2 months free)",
     accent: "border-t-[#00E5FF]",
     summary: "Ideal for local shops, skate stores, and neighborhood businesses backing local art.",
     includes: [
       "Verified Sponsor Profile in the Street Pulse Directory",
-      "Custom storefront pin on the Interactive Street Map",
+      "Gold storefront pin on the Interactive Street Map",
       "City-targeted exposure across Hamilton, Toronto, or Niagara Falls",
       "Direct website, Instagram, and storefront address links",
       "Official Founding Sponsor badge on your listing",
@@ -37,47 +37,47 @@ const MEDIA_KIT_PACKAGES = [
   },
   {
     name: "Street Supporter",
-    badge: "Popular Local",
-    monthlyPrice: "$249 CAD/mo",
-    yearlyPrice: "$2,490 CAD/yr (2 months free)",
+    badge: "Tier 2 • Popular Local",
+    monthlyPrice: "$449 CAD/mo",
+    yearlyPrice: "$4,490 CAD/yr (2 months free)",
     accent: "border-t-[#FFE600]",
-    summary: "Built for clothing brands, spray shops, and galleries promoting gear and giveaways.",
+    summary: "Built for clothing brands, spray shops, and galleries promoting gear and drops.",
     includes: [
-      "Everything in Community Sponsor",
+      "Everything in Tier 1 Community Sponsor",
       "Featured Sponsor card rotation on the Home Feed",
-      "Monthly product or clothing giveaway drop promotion",
-      "Product spotlight inside the News & Drops hub",
-      "Attach gift cards or merch to Top 10 contest prizes",
+      "Monthly product or clothing drop promotion in News & Drops",
+      "Tracked store banner & outbound click reporting",
+      "Top 10 contest prize slot tie-ins & storefront promotion",
     ],
   },
   {
     name: "Wall Champion",
-    badge: "WallRanks Partner",
-    monthlyPrice: "$499 CAD/mo",
-    yearlyPrice: "$4,990 CAD/yr (2 months free)",
+    badge: "Tier 3 • WallRanks",
+    monthlyPrice: "$699 CAD/mo",
+    yearlyPrice: "$6,990 CAD/yr (2 months free)",
     accent: "border-t-[#FF008C]",
     summary: "Own a WallRanks category prize strip and get constant visibility among top creators.",
     includes: [
-      "Everything in Street Supporter",
+      "Everything in Tier 2 Street Supporter",
       "Branded Top 10 Prize Banner on WallRanks (Weekly, Monthly, or Yearly)",
       "Co-branded winner announcements across Artists, Photographers, or Reviewers",
-      "Priority placement in Street Pulse email & release updates",
-      "Dedicated promo card on Captures & Creator Directory pages",
+      "Priority placement in Street Pulse updates & Creator Directory",
+      "50% off 3-Month Launch Special available ($1,048.50 CAD total)",
     ],
   },
   {
     name: "City Takeover",
-    badge: "Premier Release Night",
+    badge: "Tier 4 • Release Night",
     monthlyPrice: "$999 CAD/mo",
     yearlyPrice: "$9,990 CAD/yr (2 months free)",
     accent: "border-t-[#942BFF]",
     summary: "Headline our Monthly Artist Release Night and bring the top 3 artists live to your wall.",
     includes: [
-      "Everything in Wall Champion",
+      "Everything in Tier 3 Wall Champion",
       "Host the Monthly Top 3 Artist Release Night reveal at your wall or venue",
       "Sanctioned Sponsor Wall pin on the permanent Street Map",
-      "Door-prize raffle & product giveaway table at the reveal party",
-      "Full event gallery recap + photographer coverage + multi-city branding",
+      "Door-prize raffle & limited collab merch showcase at the reveal party",
+      "50% off 3-Month Launch Special available ($1,498.50 CAD total)",
     ],
   },
 ];
@@ -415,13 +415,14 @@ export default async function MediaKitPage() {
           <div>
             <div className="flex items-center gap-2 text-[#FFE600]">
               <Gift className="h-5 w-5" />
-              <h2 className="font-graffiti text-base">FOUNDING HAMILTON PARTNER (FIRST 10)</h2>
+              <h2 className="font-graffiti text-base">FOUNDING 3 LAUNCH SPECIAL ($1,000 / 4 MONTHS)</h2>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-zinc-200">
-              Our first 5 to 10 Founding Hamilton Partners receive <strong>30 days free or 50% off Month 1</strong>{" "}
-              on any package — OR can join via an <strong>In-Kind Prize Trade</strong>: donate a $50 to $100 gift
-              card, spray-paint bundle, skate deck, print package, or streetwear piece for Monthly Top 10
-              WallRanks winners and receive a featured map pin, prize-slot credit, and click/view ROI tracking.
+              Strictly the <strong>first 3 businesses</strong> lock in <strong>4 full months of Tier 3 (Wall Champion) for $1,000 CAD</strong>{" "}
+              (regular $2,796 value), plus a <strong>special front-page feature writeup</strong> and{" "}
+              <strong>full-size front-page header advertisement</strong>. Also available: <strong>50% off 3-month packages</strong>{" "}
+              on Tier 3 ($1,048.50), Tier 4 ($1,498.50), or custom Tier 5 multi-city plans, plus{" "}
+              <strong>100-piece limited collab merch drops</strong> (50 online pre-sales promoted on the front page + 50 live drop-only). Always open to negotiate.
             </p>
           </div>
         </div>
