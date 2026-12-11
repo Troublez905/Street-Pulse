@@ -70,7 +70,7 @@ export default async function ArtistsDirectoryPage({
         kicker="Creator Directory"
         title="ARTIST & CREATOR PROFILES"
         description="Browse graffiti artists, street photographers, and top reviewers across Hamilton, Toronto, and Niagara Falls."
-        imageSrc="/brand/ui/card-mural-queen.webp"
+        imageSrc="/brand/banners/hero-artist-spray.webp"
         imageAlt="Street Pulse Creators"
         tone="pink"
         imageClassName="object-cover object-right opacity-55"

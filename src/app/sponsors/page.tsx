@@ -86,16 +86,24 @@ export default async function SponsorsPage({
 
       {/* Founding Hamilton Partner Launch Discount */}
       <section className="pulse-card-gold flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
-        <div className="space-y-1">
-          <p className="inline-flex items-center gap-2 font-graffiti text-sm text-[#FFE600]">
-            <Gift className="h-4 w-4" />
-            FOUNDING HAMILTON PARTNER OFFER (FIRST 10 LOCAL SHOPS)
-          </p>
-          <p className="text-xs leading-relaxed text-zinc-200">
-            Lock in your **First 30 Days Free** or **50% Off Month 1** on any paid sponsor tier — OR
-            join via **In-Kind Prize Trade** by donating a $50 to $100 gift card, spray-paint pack,
-            skate deck, or apparel drop for Top 10 WallRanks winners.
-          </p>
+        <div className="flex items-center gap-4">
+          <img
+            src="/brand/ui/founding-hamilton-partner.webp"
+            alt="Founding Hamilton Partner Seal"
+            className="h-16 w-16 shrink-0 object-contain"
+          />
+          <div className="space-y-1">
+            <p className="inline-flex items-center gap-2 font-graffiti text-sm text-[#FFE600]">
+              <Gift className="h-4 w-4" />
+              FOUNDING HAMILTON PARTNER OFFER (FIRST 10 LOCAL SHOPS)
+            </p>
+            <p className="text-xs leading-relaxed text-zinc-200">
+              Lock in your <strong>First 30 Days Free</strong> or <strong>50% Off Month 1</strong> on
+              any paid sponsor tier — OR join via <strong>In-Kind Prize Trade</strong> by donating a
+              $50 to $100 gift card, spray-paint pack, skate deck, or apparel drop for Top 10
+              WallRanks winners.
+            </p>
+          </div>
         </div>
         <Link
           href="/media-kit"

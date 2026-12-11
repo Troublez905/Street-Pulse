@@ -66,10 +66,10 @@ export default async function CapturesGalleryPage({
         kicker="Capture the Culture."
         title="COMMUNITY CAPTURES"
         description="Wall pieces, street photography, and digital graphics uploaded across Hamilton, Toronto, and Niagara Falls. Rate 1–5 stars and drop critiques."
-        imageSrc="/brand/ui/card-trending-wall.webp"
+        imageSrc="/brand/banners/hero-captures-alley.webp"
         imageAlt="Community Captures"
         tone="cyan"
-        imageClassName="scale-[1.03] object-cover opacity-45"
+        imageClassName="object-cover object-right opacity-55"
         rightSlot={
           <Link
             href="/submit"

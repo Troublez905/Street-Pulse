@@ -49,10 +49,10 @@ export default async function NewsPage({
         kicker="The Streets Are Calling."
         title="STREET PULSE NEWS & DROPS"
         description="Upcoming Artist Release Nights, sponsor Top 10 contest prize drops, and Monthly WallRanks podium updates."
-        imageSrc="/brand/ui/card-event-jam.webp"
+        imageSrc="/brand/banners/hero-critics-wall.webp"
         imageAlt="Street Pulse News and Events"
         tone="gold"
-        imageClassName="object-cover object-right opacity-50"
+        imageClassName="object-cover object-right opacity-55"
       />
 
       {/* Release Nights Announcements */}

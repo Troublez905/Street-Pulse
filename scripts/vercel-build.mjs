@@ -17,6 +17,7 @@ if (process.env.VERCEL === "1" && dbUrl.includes("postgres")) {
       : dbUrl;
   run("npx prisma db push --skip-generate", { DATABASE_URL: pushUrl });
   run("npx tsx prisma/seed.ts --if-empty", { DATABASE_URL: pushUrl });
+  run("npx tsx scripts/upgrade-seed-media.ts", { DATABASE_URL: pushUrl });
 }
 
 run("npx next build");

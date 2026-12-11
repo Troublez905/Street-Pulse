@@ -47,6 +47,15 @@ const CATEGORY_COPY: Record<
   },
 };
 
+const CATEGORY_BANNER: Record<
+  LeaderboardCategory,
+  { src: string; tone: "pink" | "cyan" | "purple" }
+> = {
+  ARTIST: { src: "/brand/banners/wallranks-artists.webp", tone: "pink" },
+  PHOTOGRAPHER: { src: "/brand/banners/wallranks-photographers.webp", tone: "cyan" },
+  REVIEWER: { src: "/brand/banners/wallranks-reviewers.webp", tone: "purple" },
+};
+
 export default async function LeaderboardPage({
   searchParams,
 }: {
@@ -75,6 +84,7 @@ export default async function LeaderboardPage({
   ]);
 
   const catCopy = CATEGORY_COPY[category];
+  const catBanner = CATEGORY_BANNER[category];
   const topScore = Math.max(...board.entries.map((entry) => entry.score), 1);
 
   function buildUrl(next: { category?: string; period?: string; city?: string }) {
@@ -104,10 +114,10 @@ export default async function LeaderboardPage({
         kicker="Earn Your Rank. Own Your Legacy."
         title={`WALLRANKS // ${catCopy.title.toUpperCase()}`}
         description={`${catCopy.slogan} Switch Weekly, Monthly, and Yearly across Artists, Photographers, and Reviewers. Top 10 win Sponsor Rewards; Monthly Top 3 Artists headline Release Nights.`}
-        imageSrc="/brand/ui/card-trending-wall.webp"
-        imageAlt="Street Pulse WallRanks"
-        tone="gold"
-        imageClassName="scale-[1.03] object-cover object-right opacity-30"
+        imageSrc={catBanner.src}
+        imageAlt={`Street Pulse WallRanks ${catCopy.title}`}
+        tone={catBanner.tone}
+        imageClassName="object-cover object-right opacity-55"
         rightSlot={
           <Link
             href="/events"

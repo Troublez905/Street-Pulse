@@ -40,10 +40,10 @@ export default async function EventsPage({
         kicker="Monthly Top 3 Artist Showcase"
         title="ARTIST RELEASE NIGHTS"
         description="Every month, the Top 3 WallRanks graffiti artists paint a sanctioned sponsor wall and host a community reveal party featuring door prizes and free giveaways."
-        imageSrc="/brand/ui/card-event-jam.webp"
+        imageSrc="/brand/banners/release-night-crew.webp"
         imageAlt="Street Pulse Release Nights"
         tone="pink"
-        imageClassName="object-cover object-right opacity-45"
+        imageClassName="object-cover object-center opacity-50"
         rightSlot={
           <Link
             href="/leaderboard?category=ARTIST&period=MONTHLY"

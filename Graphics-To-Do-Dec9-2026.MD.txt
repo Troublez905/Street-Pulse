@@ -1,0 +1,192 @@
+Headers, Badges, and your App Icon / Founding Partner Seal.
+
+Below is your complete 26-Graphic Production List with exact aspect ratios, target filenames, where each graphic goes on the site, and a detailed copy-paste prompt for every single one.
+
+Street Pulse Style Lock (Keep Consistent Across Every Prompt)
+Palette: Asphalt Black #0D0D10, Pulse Pink #FF008C, Electric Yellow #FFE600, Neon Cyan #00E5FF, Graffiti Purple #942BFF, Street Red #FF303F, Chalk White #F5F5F5.
+Visual Direction: Stylized urban comic-book illustration meets gritty spray-paint street culture, heavy ink outlines, subtle concrete grain, wet paint drips, dramatic neon rim lighting, crisp silhouettes, zero watermarks, no random garbled text unless specifically requested.
+Set 1: Role-Specific Creator Avatars (8 New Avatars, 1:1 Square)
+
+Where they go: Expand your selectable avatar library AND replace the placeholder /seed/avatar-*.svg faces currently showing inside Homepage Top #1 Spotlights and Top 5 WallRanks.
+
+1. Artist Avatar: Neon Wildstyle Writer (avatar-artist-01.webp | 1:1)
+
+Prompt:
+
+Square circular-friendly avatar portrait of an urban graffiti artist wearing a black zip-up hoodie, respirator mask with neon magenta #FF008C filters, and a backwards snapback cap with a tilted electric yellow #FFE600 crown patch, holding a chrome spray paint can up near the foreground with a burst of pink and cyan mist. Gritty comic-book ink linework, dark charcoal #0D0D10 brick wall background with subtle spray-paint drips, dramatic pink and yellow rim lighting, centered head-and-shoulders framing with clean margin around the edges for circular cropping, no text, no watermark.
+
+2. Artist Avatar: Muralist Queen (avatar-artist-02.webp | 1:1)
+
+Prompt:
+
+Stylized urban street-art avatar portrait of a confident female muralist with braided hair, gold hoop earrings, paint-splattered denim jacket over a purple #942BFF hoodie, and a band-aid across her cheek, holding a wide paint marker dripping electric yellow #FFE600 ink. Bold black comic ink outlines, moody dark #0D0D10 alleyway background glowing with neon magenta #FF008C and cyan #00E5FF spray-paint splatters, sharp centered bust composition for circular avatar framing, high contrast, no text, no watermark.
+
+3. Artist Avatar: Stencil & Wheatpaste Tactician (avatar-artist-03.webp | 1:1)
+
+Prompt:
+
+Stylized urban graphic avatar portrait of a street stencil artist in a dark beanie, tactical utility vest with paint rollers and fat caps clipped to the chest, and reflective neon cyan #00E5FF visor sunglasses. Gritty spray-paint texture, dark asphalt #0D0D10 backdrop with faint halftone stencil arrows and electric yellow #FFE600 overspray halo behind the head, bold ink lineart, centered head-and-shoulders framing for circular crop, no text, no watermark.
+
+4. Photographer Avatar: Night Lens Hunter (avatar-photo-01.webp | 1:1)
+
+Prompt:
+
+Stylized urban comic-art avatar portrait of a street photographer holding a matte-black mirrorless camera with a glowing neon cyan #00E5FF lens reflection up to one eye, wearing a dark techwear windbreaker, knit cuff beanie, and patterned camera strap. Rain-slicked night city bokeh in magenta #FF008C and electric yellow #FFE600 behind them against deep #0D0D10 shadows, crisp ink outlines, centered bust framing for circular profile crop, no text, no watermark.
+
+5. Photographer Avatar: 35mm Analog Shooter (avatar-photo-02.webp | 1:1)
+
+Prompt:
+
+Stylized street-culture avatar portrait of a female urban photographer with a vintage silver-and-black 35mm film camera hanging around her neck, oversized dark bomber jacket, tinted yellow #FFE600 retro glasses, and paint-dusted canvas tote strap. Subtle glowing neon cyan #00E5FF and graffiti purple #942BFF rim light against a dark concrete #0D0D10 background with faint film-sprocket graphic accents, crisp ink illustration, centered for circular crop, no text, no watermark.
+
+6. Photographer Avatar: Rooftop Drone Scout (avatar-photo-03.webp | 1:1)
+
+Prompt:
+
+Stylized urban illustration avatar portrait of a young street photographer wearing over-ear headphones around their neck, dark hoodie, fingerless gloves, and holding a sleek compact camera while a tiny glowing cyan #00E5FF camera drone hovers near their shoulder. Dark midnight skyline silhouette with magenta #FF008C cloud glow, bold graphic novel linework, clean centered head-and-shoulders framing for circular crop, no text, no watermark.
+
+7. Reviewer Avatar: Culture Critic (avatar-reviewer-01.webp | 1:1)
+
+Prompt:
+
+Stylized urban street-art avatar portrait of a sharp-eyed hip-hop culture reviewer wearing thick dark-rimmed glasses reflecting neon yellow #FFE600 stars, a black varsity jacket with purple #942BFF sleeves, and holding a vintage blackbook sketchbook and glowing marker. Gritty concrete #0D0D10 backdrop with graffiti purple and magenta spray mist, bold comic ink outlines, centered bust framing for circular avatar crop, no text, no watermark.
+
+8. Reviewer Avatar: Vinyl & Street Curator (avatar-reviewer-02.webp | 1:1)
+
+Prompt:
+
+Stylized urban illustration avatar portrait of a street-art curator wearing studio headphones, layered street chains, and a charcoal utility jacket, flashing a confident smirk with a small glowing neon pink #FF008C star emblem floating near their shoulder. Deep #0D0D10 asphalt background with subtle electric yellow #FFE600 pulse waveform lines and paint splatters, high-contrast comic ink style, centered for circular crop, no text, no watermark.
+
+Set 2: WallRanks & City Clash Hero Banners (4 Wide Banners, 16:9 or 21:9)
+
+Where they go: Dedicated hero graphics for /leaderboard?category=ARTIST, PHOTOGRAPHER, REVIEWER, and /battles.
+
+9. WallRanks: Artists Banner (wallranks-artists-banner.webp | 21:9)
+
+Prompt:
+
+Ultra-wide dark urban hero banner for a graffiti artist leaderboard. On the right side, a masked muralist in a paint-splattered hoodie stands heroically in front of a massive layered brick wall exploding with neon pink #FF008C, electric yellow #FFE600, and purple #942BFF wildstyle graffiti, spray cans lined along the ground, and a glowing yellow hand-painted crown hovering above. Left half fades cleanly into dark charcoal #0D0D10 concrete texture with subtle spray mist so website headline text stays super readable on the left. Gritty comic ink illustration, dramatic backlight, no text, no watermark.
+
+10. WallRanks: Photographers Banner (wallranks-photographers-banner.webp | 21:9)
+
+Prompt:
+
+Ultra-wide dark urban hero banner for a street photography leaderboard. On the right side, a street photographer crouches on a wet alley pavement at dusk framing a towering neon-lit graffiti mural through a glowing cyan #00E5FF viewfinder, lens flare reflecting magenta #FF008C and electric yellow #FFE600 off puddles. Left half fades smoothly into deep #0D0D10 asphalt darkness with faint camera grid lines for clean website text overlay. Stylized graphic-novel realism, crisp linework, no text, no watermark.
+
+11. WallRanks: Reviewers Banner (wallranks-reviewers-banner.webp | 21:9)
+
+Prompt:
+
+Ultra-wide dark urban hero banner for a street-art critic and community reviewer leaderboard. On the right side, an energetic group of urban art fans and critics inspect a vibrant painted brick gallery wall, holding glowing electric yellow #FFE600 star tokens and open blackbooks under moody purple #942BFF and neon pink #FF008C streetlights. Left half fades cleanly into dark #0D0D10 concrete grain for readable headline text overlay. High-contrast stylized comic ink art, no text, no watermark.
+
+12. Wall Battles / City Clash Banner (battles-city-clash-banner.webp | 21:9)
+
+Prompt:
+
+Ultra-wide high-energy urban battle banner showing three rival street-art crews facing off across a concrete viaduct courtyard at night, spraying giant colliding clouds of neon pink #FF008C, electric yellow #FFE600, and electric cyan #00E5FF paint onto massive opposing concrete pillars, with a glowing gold crown spray-painted in the center sky mist. Left side kept darker #0D0D10 for clean website typography overlay. Dynamic comic-book ink style, dramatic Rim lighting, no text, no watermark.
+
+Set 3: Launch City Banners (3 Wide Banners, 16:9)
+
+Where they go: City switcher cards, /map headers, /media-kit, and local Hamilton / Toronto / Niagara landing sections.
+
+13. Hamilton Launch City Banner (city-hamilton.webp | 16:9)
+
+Prompt:
+
+Stylized dark urban illustration of Hamilton, Ontario street-art culture at twilight: historic red-brick downtown streetfronts inspired by James Street North lined with vibrant neon pink #FF008C and yellow #FFE600 murals, steel-city industrial smokestacks and escarpment silhouette glowing faintly on the horizon under a magenta-purple #942BFF sunset sky, wet pavement reflections. Gritty ink linework, atmospheric concrete grain, dark #0D0D10 vignette edges, no text, no watermark.
+
+14. Toronto Launch City Banner (city-toronto.webp | 16:9)
+
+Prompt:
+
+Stylized dark urban illustration of Toronto street-art culture at night: a famous narrow downtown brick alleyway packed wall-to-wall with electric cyan #00E5FF, neon pink #FF008C, and electric yellow #FFE600 graffiti murals, leading the eye toward the iconic Toronto skyline and CN Tower needle glowing neon magenta in the midnight distance. Bold comic-book ink style, moody rain-slicked cobblestones, dark #0D0D10 shadows, no text, no watermark.
+
+15. Niagara Falls Launch City Banner (city-niagara.webp | 16:9)
+
+Prompt:
+
+Stylized dark urban illustration of Niagara Falls street-art discovery at dusk: massive painted concrete bridge piers and an urban boardwalk covered in vibrant graffiti burners glowing in electric cyan #00E5FF, magenta #FF008C, and yellow #FFE600, overlooking the dramatic mist and glowing illuminated waterfalls silhouette in the night background. High-contrast comic-art ink outlines, deep #0D0D10 framing, no text, no watermark.
+
+Set 4: Default Profile Cover Banners by Role (3 Wide Headers, 3:1)
+
+Where they go: Default profile header banners on /u/[handle] when an Artist, Photographer, or Reviewer signs up so every profile looks custom immediately.
+
+16. Artist Default Profile Banner (profile-banner-artist.webp | 3:1)
+
+Prompt:
+
+Wide panoramic street-art profile header showing an authentic weathered concrete wall layered with overlapping abstract spray-paint flares, neon pink #FF008C drips, electric yellow #FFE600 crown sketches, and stacked spray cans along the lower edge against deep charcoal #0D0D10 stone. Moody gallery spotlighting, subtle dark bottom gradient for avatar overlap, bold urban graphic texture, no text, no watermark.
+
+17. Photographer Default Profile Banner (profile-banner-photographer.webp | 3:1)
+
+Prompt:
+
+Wide panoramic urban photography profile header showing a dimly lit concrete studio desk and rain-streaked city window with 35mm contact sheets, vintage camera lenses, and glowing cyan #00E5FF and magenta #FF008C neon street reflections cutting across dark #0D0D10 asphalt tones. Gritty stylized graphic-novel look, darker lower third for clean profile avatar overlap, no text, no watermark.
+
+18. Reviewer Default Profile Banner (profile-banner-reviewer.webp | 3:1)
+
+Prompt:
+
+Wide panoramic street-culture critic profile header featuring open graffiti blackbooks, paint markers, vinyl record sleeves, and glowing electric yellow #FFE600 star motifs scattered over a dark graffiti-purple #942BFF and charcoal #0D0D10 concrete table with faint neon pink spray overspray. Stylized comic ink aesthetic, clean dark bottom fade for profile avatar overlay, no text, no watermark.
+
+Set 5: Authentic Showcase Art Pack (6 Feed & Wall History Pieces, 4:3)
+
+Where they go: Replace the flat vector /seed/post-*.svg placeholders on the Homepage Feed, /captures, /spot/[id] Wall History Timelines, and /battles so Hamilton business owners see authentic street-art energy immediately.
+
+19. Showcase Piece 1: Wildstyle Alley Burner (showcase-wildstyle-burner.webp | 4:3)
+
+Prompt:
+
+Realistic yet heightened urban street photograph of a massive, intricate wildstyle graffiti mural painted across a gritty downtown Hamilton red-brick alleyway wall, featuring sharp 3D beveled chrome and neon magenta #FF008C lettering accented with electric yellow #FFE600 forcefield outlines and cyan #00E5FF highlights, grounded on cracked asphalt with empty spray cans near the curb, golden-hour side lighting, crisp detail, no watermarks.
+
+20. Showcase Piece 2: Oversized Portrait Mural (showcase-portrait-mural.webp | 4:3)
+
+Prompt:
+
+Crisp documentary street photograph of a towering multi-story commissioned character portrait mural painted on the exterior brick wall of a corner urban warehouse, depicting a stylized hooded figure with glowing gold headphones and swirling purple #942BFF and cyan #00E5FF aerosol clouds, captured from street level at blue hour with warm streetlights glowing, authentic brickwork texture visible through the paint, no watermarks.
+
+21. Showcase Piece 3: Viaduct Concrete Pillar Throw-Up (showcase-viaduct-piece.webp | 4:3)
+
+Prompt:
+
+Atmospheric urban street photograph of bold bubble-letter graffiti throw-ups and a roaring spray-can mascot character painted on massive weathered concrete bridge piers under an elevated railway viaduct, vibrant electric yellow #FFE600, street red #FF303F, and crisp white outlines popping against raw grey concrete, dramatic late-afternoon shaft of sunlight cutting under the bridge, sharp photography, no watermarks.
+
+22. Showcase Piece 4: Rainy Night Street Capture (showcase-night-capture.webp | 4:3)
+
+Prompt:
+
+Cinematic night street photograph taken with a 35mm lens down a rain-slicked urban alley covered in colorful stencil art, paste-ups, and glowing neon-pink #FF008C and cyan #00E5FF graffiti murals reflecting sharply in wet asphalt puddles, a lone silhouetted skater passing in the midground for scale, shallow depth of field, moody cyberpunk-realist documentary photography, no watermarks.
+
+23. Showcase Piece 5: Stencil & Wheatpaste Wall (showcase-stencil-wall.webp | 4:3)
+
+Prompt:
+
+High-resolution urban photography close-up of a legal alleyway gallery wall layered with bold multi-color stencil art, vintage wheatpaste posters, and spray-painted crown motifs in black, chalk white #F5F5F5, electric yellow #FFE600, and hot pink #FF008C over peeling brick and weathered corrugated metal shutters, sharp texture, overcast natural street light, no watermarks.
+
+24. Showcase Piece 6: Digital Blackbook Concept Piece (showcase-digital-graphic.webp | 4:3)
+
+Prompt:
+
+Bold stylized urban digital illustration for a graffiti artist portfolio drop: an explosive sticker-bomb and character centerpiece featuring a spray-can crown emblem breaking through shattered concrete blocks with neon pink #FF008C, electric yellow #FFE600, and cyan #00E5FF paint splashes on an obsidian #0D0D10 textured canvas, razor-sharp comic ink outlines, print-ready poster energy, no text, no watermark.
+
+Set 6: Brand Trust & Polish Assets (2 Essential Emblems, 1:1)
+
+Where they go: Browser favicon, mobile PWA home-screen icon, Google OAuth consent screen logo, /media-kit, /sponsors, and shop window stickers.
+
+25. Street Pulse App Icon / Favicon (app-icon-1024.png | 1:1)
+
+Prompt:
+
+Clean, iconic square app logo mark on a solid obsidian black #0D0D10 rounded-square background: a stylized spray paint can nozzle bursting into a sharp jagged graffiti crown in electric yellow #FFE600 with a vibrant neon magenta #FF008C heartbeat pulse lightning line slicing across the center and subtle cyan #00E5FF rim glow. Ultra-bold simplified vector-style edges so it reads unmistakably even at tiny 32x32 favicon size, centered with generous padding, no text, no watermark.
+
+26. Founding Hamilton Partner Seal (badge-founding-partner.png | 1:1)
+
+Prompt:
+
+Premium urban street-culture circular emblem badge on a solid dark #0D0D10 background (easy to isolate): a heavy gold #FFE600 and neon magenta #FF008C distressed stamped ring framing a tilted graffiti crown above crossed spray-paint cans and subtle cyan #00E5FF pulse lines, gritty metallic foil and stencil ink texture, symmetrical emblem design suitable for a sponsor media kit and local storefront sticker, no garbled text, no watermark.
+
+Bonus Quick Tip for Generating These Fast
+Priority Batch 1 (Biggest Instant Upgrade for Store Owners): Generate #25 (App Icon), #1–#8 (Creator Avatars), and #19–#24 (6 Showcase Street-Art Pieces) first. Swapping out the remaining .svg placeholders on the homepage spotlights, Top 5 boards, and feed will make https://streetpulse-sooty.vercel.app look like a fully funded platform overnight.
+Priority Batch 2 (Sponsor Pitch & Depth): Generate #9–#15 (WallRanks, Battles & City Banners) and #26 (Founding Partner Seal).
+
+Whenever you generate a batch, drop them in chat or save them into public/brand/ and I will optimize them to .webp, wire every single one into the live site and database seed/media kit, and deploy!

@@ -201,18 +201,25 @@ export default async function AboutSiteInfoPage() {
         imageAlt="Street Pulse Muralist"
         tone="pink"
         rightSlot={
-          <div className="grid grid-cols-3 gap-2.5 text-center">
-            <div className="rounded-xl border border-[#2B2B38] bg-[#0D0D10]/90 px-3.5 py-2.5">
-              <p className="font-street text-lg font-extrabold text-white">{userCount}</p>
-              <p className="text-[10px] uppercase text-zinc-400">Members</p>
-            </div>
-            <div className="rounded-xl border border-[#2B2B38] bg-[#0D0D10]/90 px-3.5 py-2.5">
-              <p className="font-street text-lg font-extrabold text-[#FFE600]">{postCount}</p>
-              <p className="text-[10px] uppercase text-zinc-400">Pieces</p>
-            </div>
-            <div className="rounded-xl border border-[#2B2B38] bg-[#0D0D10]/90 px-3.5 py-2.5">
-              <p className="font-street text-lg font-extrabold text-[#00E5FF]">{spotCount}</p>
-              <p className="text-[10px] uppercase text-zinc-400">Walls</p>
+          <div className="flex flex-col items-end gap-3">
+            <img
+              src="/brand/ui/official-seal.webp"
+              alt="Street Pulse Official Seal"
+              className="h-16 w-16 shrink-0 rounded-full border border-[#FFE600]/40 object-contain"
+            />
+            <div className="grid grid-cols-3 gap-2.5 text-center">
+              <div className="rounded-xl border border-[#2B2B38] bg-[#0D0D10]/90 px-3.5 py-2.5">
+                <p className="font-street text-lg font-extrabold text-white">{userCount}</p>
+                <p className="text-[10px] uppercase text-zinc-400">Members</p>
+              </div>
+              <div className="rounded-xl border border-[#2B2B38] bg-[#0D0D10]/90 px-3.5 py-2.5">
+                <p className="font-street text-lg font-extrabold text-[#FFE600]">{postCount}</p>
+                <p className="text-[10px] uppercase text-zinc-400">Pieces</p>
+              </div>
+              <div className="rounded-xl border border-[#2B2B38] bg-[#0D0D10]/90 px-3.5 py-2.5">
+                <p className="font-street text-lg font-extrabold text-[#00E5FF]">{spotCount}</p>
+                <p className="text-[10px] uppercase text-zinc-400">Walls</p>
+              </div>
             </div>
           </div>
         }
@@ -313,13 +320,22 @@ export default async function AboutSiteInfoPage() {
 
       {/* 4. Investing, Sponsorship Packages & Clothing/Product Promotions */}
       <section className="space-y-5" id="invest">
-        <SectionBanner
-          title="INVESTING & SPONSORSHIP PACKAGES"
-          subtitle="Partner with Street Pulse at ground level — Monthly or Yearly plans for local storefronts, clothing labels, and art supply brands."
-          tone="gold"
-          actionHref="/sponsors"
-          actionLabel="Active Sponsors →"
-        />
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <img
+            src="/brand/ui/founding-hamilton-partner.webp"
+            alt="Founding Hamilton Partner Seal"
+            className="h-16 w-16 shrink-0 object-contain"
+          />
+          <div className="flex-1">
+            <SectionBanner
+              title="INVESTING & SPONSORSHIP PACKAGES"
+              subtitle="Partner with Street Pulse at ground level — Monthly or Yearly plans for local storefronts, clothing labels, and art supply brands."
+              tone="gold"
+              actionHref="/sponsors"
+              actionLabel="Active Sponsors →"
+            />
+          </div>
+        </div>
 
         <SponsorshipPackages />
 

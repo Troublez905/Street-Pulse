@@ -1,6 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { PrismaClient } from "@prisma/client";
+import {
+  SEED_EVENT_BANNERS,
+  SEED_POST_IMAGES,
+  SEED_USER_MEDIA,
+} from "../src/lib/seedMediaMap";
 
 const prisma = new PrismaClient();
 
@@ -192,8 +197,8 @@ async function main() {
       displayName: "KAZE 905",
       role: "ARTIST",
       onboarded: true,
-      avatarUrl: writeSeedSvg("avatar-kaze.svg", makeAvatarSvg("KZ", "#FF1E8E", "#FF3131", "#FFD400")),
-      bannerUrl: "/brand/hero-neon-alley.png",
+      avatarUrl: SEED_USER_MEDIA.kaze905.avatarUrl,
+      bannerUrl: SEED_USER_MEDIA.kaze905.bannerUrl,
       bio: "Hammer-town wildstyle & character murals. Painting brick alleys from James St N to Rush Lane.",
       crewName: "Steel Crown Crew",
       styleTagsJson: JSON.stringify(["Wildstyle", "Mural", "Character"]),
@@ -210,8 +215,8 @@ async function main() {
       displayName: "NYX Burner",
       role: "ARTIST",
       onboarded: true,
-      avatarUrl: writeSeedSvg("avatar-nyx.svg", makeAvatarSvg("NX", "#A855F7", "#FF1E8E", "#00E5FF")),
-      bannerUrl: "/brand/banner-nights.png",
+      avatarUrl: SEED_USER_MEDIA.nyx_burner.avatarUrl,
+      bannerUrl: SEED_USER_MEDIA.nyx_burner.bannerUrl,
       bio: "Neon chrome burners, crisp fades, and digital street graphics across Toronto & Hamilton.",
       crewName: "Pulse Syndicate",
       styleTagsJson: JSON.stringify(["Burner", "Digital Graphic", "Mural"]),
@@ -227,8 +232,8 @@ async function main() {
       displayName: "Vandal Chrome",
       role: "ARTIST",
       onboarded: true,
-      avatarUrl: writeSeedSvg("avatar-vandal.svg", makeAvatarSvg("VC", "#FFD400", "#FF3131", "#FFFFFF")),
-      bannerUrl: "/brand/hero-urban-vibes.png",
+      avatarUrl: SEED_USER_MEDIA.vandal_chrome.avatarUrl,
+      bannerUrl: SEED_USER_MEDIA.vandal_chrome.bannerUrl,
       bio: "Heavy outlines, throw-ups, and legal wall productions across the Horseshoe.",
       crewName: "Niagara Rust",
       styleTagsJson: JSON.stringify(["Throw-Up", "Burner", "Calligraffiti"]),
@@ -244,8 +249,8 @@ async function main() {
       displayName: "Solaris Wild",
       role: "ARTIST",
       onboarded: true,
-      avatarUrl: writeSeedSvg("avatar-solaris.svg", makeAvatarSvg("SW", "#00E5FF", "#FF1E8E", "#FFD400")),
-      bannerUrl: "/brand/hero-neon-alley.png",
+      avatarUrl: SEED_USER_MEDIA.solaris_wild.avatarUrl,
+      bannerUrl: SEED_USER_MEDIA.solaris_wild.bannerUrl,
       bio: "Large-scale portraits, spray stencils, and high-contrast alley walls.",
       crewName: "Queen St Paint",
       styleTagsJson: JSON.stringify(["Stencil", "Mural", "Character"]),
@@ -261,8 +266,8 @@ async function main() {
       displayName: "Devon // Steeltown Lens",
       role: "PHOTOGRAPHER",
       onboarded: true,
-      avatarUrl: writeSeedSvg("avatar-lens.svg", makeAvatarSvg("DS", "#00E5FF", "#1D4ED8", "#FFD400")),
-      bannerUrl: "/brand/banner-nights.png",
+      avatarUrl: SEED_USER_MEDIA.lens_steeltown.avatarUrl,
+      bannerUrl: SEED_USER_MEDIA.lens_steeltown.bannerUrl,
       bio: "Documenting every fresh Hamilton & Burlington alley piece before the buff hits.",
       cameraGear: "Sony A7IV + 24-70mm GM II",
       homeCityId: hamilton.id,
@@ -277,8 +282,8 @@ async function main() {
       displayName: "Maya // Alley Shutter",
       role: "PHOTOGRAPHER",
       onboarded: true,
-      avatarUrl: writeSeedSvg("avatar-shutter.svg", makeAvatarSvg("AS", "#00E5FF", "#A855F7", "#FF1E8E")),
-      bannerUrl: "/brand/hero-urban-vibes.png",
+      avatarUrl: SEED_USER_MEDIA.alley_shutter.avatarUrl,
+      bannerUrl: SEED_USER_MEDIA.alley_shutter.bannerUrl,
       bio: "Night-rain reflections and Toronto laneway graffiti archives.",
       cameraGear: "Fujifilm X-T5 + 16mm f/1.4",
       homeCityId: toronto.id,
@@ -293,8 +298,8 @@ async function main() {
       displayName: "Nico // Falls Frame",
       role: "PHOTOGRAPHER",
       onboarded: true,
-      avatarUrl: writeSeedSvg("avatar-falls.svg", makeAvatarSvg("FF", "#22C55E", "#00E5FF", "#FFD400")),
-      bannerUrl: "/brand/hero-neon-alley.png",
+      avatarUrl: SEED_USER_MEDIA.falls_frame.avatarUrl,
+      bannerUrl: SEED_USER_MEDIA.falls_frame.bannerUrl,
       bio: "Capturing Niagara Falls underpasses, Queen St murals, and live wall jams.",
       cameraGear: "Canon R6 + 35mm f/1.8",
       homeCityId: niagara.id,
@@ -309,8 +314,8 @@ async function main() {
       displayName: "Concrete 35mm",
       role: "PHOTOGRAPHER",
       onboarded: true,
-      avatarUrl: writeSeedSvg("avatar-c35.svg", makeAvatarSvg("35", "#334155", "#00E5FF", "#FFFFFF")),
-      bannerUrl: "/brand/banner-nights.png",
+      avatarUrl: SEED_USER_MEDIA.concrete_35mm.avatarUrl,
+      bannerUrl: SEED_USER_MEDIA.concrete_35mm.bannerUrl,
       bio: "Analog 35mm film rolls of Ontario concrete culture.",
       cameraGear: "Nikon FM2 + Cinestill 800T",
       homeCityId: toronto.id,
@@ -325,7 +330,8 @@ async function main() {
       displayName: "Tariq // Mural Critic",
       role: "REVIEWER",
       onboarded: true,
-      avatarUrl: writeSeedSvg("avatar-critic.svg", makeAvatarSvg("MC", "#A855F7", "#6366F1", "#FFD400")),
+      avatarUrl: SEED_USER_MEDIA.mural_critic.avatarUrl,
+      bannerUrl: SEED_USER_MEDIA.mural_critic.bannerUrl,
       bio: "Breaking down letter structure, can control, color transitions, and wall placement.",
       homeCityId: hamilton.id,
       isVerified: true,
@@ -339,7 +345,8 @@ async function main() {
       displayName: "Elena // Can Inspector",
       role: "REVIEWER",
       onboarded: true,
-      avatarUrl: writeSeedSvg("avatar-inspector.svg", makeAvatarSvg("CI", "#A855F7", "#FF1E8E", "#FFFFFF")),
+      avatarUrl: SEED_USER_MEDIA.can_inspector.avatarUrl,
+      bannerUrl: SEED_USER_MEDIA.can_inspector.bannerUrl,
       bio: "Honest 1-5 star critiques on fades, drips, and photographic framing across the GTHA.",
       homeCityId: toronto.id,
       isVerified: true,
@@ -353,7 +360,8 @@ async function main() {
       displayName: "Jules // Wall Scout",
       role: "REVIEWER",
       onboarded: true,
-      avatarUrl: writeSeedSvg("avatar-scout.svg", makeAvatarSvg("WS", "#7C3AED", "#00E5FF", "#FFD400")),
+      avatarUrl: SEED_USER_MEDIA.wall_scout.avatarUrl,
+      bannerUrl: SEED_USER_MEDIA.wall_scout.bannerUrl,
       bio: "Weekend mural walker rating fresh walls from Hamilton to the Falls.",
       homeCityId: niagara.id,
       isVerified: false,
@@ -367,7 +375,8 @@ async function main() {
       displayName: "Sam // Street Judge",
       role: "REVIEWER",
       onboarded: true,
-      avatarUrl: writeSeedSvg("avatar-judge.svg", makeAvatarSvg("SJ", "#9333EA", "#FF3131", "#FFD400")),
+      avatarUrl: SEED_USER_MEDIA.street_judge.avatarUrl,
+      bannerUrl: SEED_USER_MEDIA.street_judge.bannerUrl,
       bio: "Supporting real artists, spotting crisp photography, and keeping Wall Rank fair.",
       homeCityId: hamilton.id,
       isVerified: false,
@@ -381,7 +390,8 @@ async function main() {
       displayName: "Street Pulse HQ",
       role: "ADMIN",
       onboarded: true,
-      avatarUrl: writeSeedSvg("avatar-admin.svg", makeAvatarSvg("HQ", "#FFD400", "#FF1E8E", "#00E5FF")),
+      avatarUrl: SEED_USER_MEDIA.streetpulse_admin.avatarUrl,
+      bannerUrl: SEED_USER_MEDIA.streetpulse_admin.bannerUrl,
       bio: "Official Street Pulse city curator, sponsor coordinator, and Release Night host.",
       homeCityId: hamilton.id,
       isVerified: true,
@@ -888,23 +898,25 @@ async function main() {
 
   const createdPosts: Record<string, { id: string; authorId: string }> = {};
   for (const spec of postSpecs) {
-    const imgPath = writeSeedSvg(
-      `${spec.id}.svg`,
-      makeGraffitiSvg({
-        title: spec.title,
-        tag: spec.tagText,
-        city:
-          spec.cityId === hamilton.id
-            ? "Hamilton, ON"
-            : spec.cityId === toronto.id
-            ? "Toronto, ON"
-            : "Niagara Falls, ON",
-        c1: spec.colors[0],
-        c2: spec.colors[1],
-        c3: spec.colors[2],
-        variant: spec.variant,
-      })
-    );
+    const imgPath =
+      SEED_POST_IMAGES[spec.id] ||
+      writeSeedSvg(
+        `${spec.id}.svg`,
+        makeGraffitiSvg({
+          title: spec.title,
+          tag: spec.tagText,
+          city:
+            spec.cityId === hamilton.id
+              ? "Hamilton, ON"
+              : spec.cityId === toronto.id
+              ? "Toronto, ON"
+              : "Niagara Falls, ON",
+          c1: spec.colors[0],
+          c2: spec.colors[1],
+          c3: spec.colors[2],
+          variant: spec.variant,
+        })
+      );
     const created = await prisma.post.create({
       data: {
         id: spec.id,
@@ -1331,7 +1343,7 @@ async function main() {
       venueAddress: "330 Barton St E, Hamilton, ON",
       description:
         "Our Monthly Top 3 Wall Rank Graffiti Artists take over the Barton Brickyard sanctioned brick wall for a live painting showcase and reveal party. Come support the artists, meet photographers & reviewers, and enter live door prize raffles!",
-      bannerUrl: "/brand/hero-neon-alley.png",
+      bannerUrl: SEED_EVENT_BANNERS["hamilton-december-release-night"],
       doorPrizesJson: JSON.stringify([
         "2x Iron Can Supply 12-Can Starter Crates (raffle at 9:30 PM)",
         "Concrete Threadz Limited Edition Street Pulse Hoodie",
@@ -1367,7 +1379,7 @@ async function main() {
       venueAddress: "488 Queen St W, Toronto, ON",
       description:
         "Celebrating Toronto's Monthly Top 3 Artists with a fresh laneway shutter mural reveal, DJ set, live street photography gallery, and free community giveaways.",
-      bannerUrl: "/brand/hero-urban-vibes.png",
+      bannerUrl: SEED_EVENT_BANNERS["toronto-queen-west-release-night"],
       doorPrizesJson: JSON.stringify([
         "Concrete Threadz $150 Store Shopping Spree",
         "Fuji Instax Street Kit for Top RSVP Draw",

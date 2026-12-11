@@ -8,6 +8,12 @@ import { StarRatingDisplay } from "@/components/StarRating";
 import { StreetMap, type MapSponsorItem, type MapSpotItem } from "@/components/StreetMap";
 import { WALL_TYPE_META, type WallType } from "@/lib/constants";
 
+const CITY_MAP_BANNERS: Record<string, string> = {
+  hamilton: "/brand/cities/hamilton-james.webp",
+  toronto: "/brand/cities/toronto-alley.webp",
+  "niagara-falls": "/brand/cities/niagara-falls.webp",
+};
+
 interface CityInfo {
   id: string;
   slug: string;
@@ -89,6 +95,49 @@ export function MapExplorer({
           <MapPin className="h-4 w-4" />
           Pin a New Spot
         </Link>
+      </div>
+
+      {/* 3-Card Visual City Quick-Jump Strip */}
+      <div className="grid gap-3 sm:grid-cols-3">
+        {cities.map((c) => {
+          const active = citySlug === c.slug;
+          const bannerSrc = CITY_MAP_BANNERS[c.slug] || "/brand/cities/hamilton-james.webp";
+          const citySpotCount = spots.filter((s) => s.city.slug === c.slug).length;
+          return (
+            <button
+              key={`jump-${c.id}`}
+              type="button"
+              onClick={() => handleCitySelect(active ? "all" : c.slug)}
+              className={`group relative h-24 overflow-hidden rounded-2xl border text-left transition ${
+                active
+                  ? "border-[#FFE600] shadow-[0_0_20px_rgba(255,230,0,0.3)]"
+                  : "border-[#2B2B38] hover:border-[#00E5FF]"
+              }`}
+            >
+              <img
+                src={bannerSrc}
+                alt={`${c.name} Street Map`}
+                className="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-300 group-hover:scale-105 group-hover:opacity-75"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D10]/92 via-[#0D0D10]/65 to-transparent" />
+              <div className="relative z-10 flex h-full flex-col justify-between p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-graffiti text-base text-white">{c.name}</span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 font-street text-[10px] font-bold uppercase ${
+                      active ? "bg-[#FFE600] text-[#0D0D10]" : "bg-[#14141C]/90 text-[#4DF0FF]"
+                    }`}
+                  >
+                    {active ? "Active" : "Jump →"}
+                  </span>
+                </div>
+                <p className="text-[11px] font-semibold text-zinc-300">
+                  {citySpotCount} mapped walls &amp; pins
+                </p>
+              </div>
+            </button>
+          );
+        })}
       </div>
 
       {/* Filter Bar */}

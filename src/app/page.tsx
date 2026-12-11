@@ -35,6 +35,12 @@ import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
+const CITY_BANNERS: Record<string, string> = {
+  hamilton: "/brand/cities/hamilton-lion.webp",
+  toronto: "/brand/cities/toronto-rush.webp",
+  "niagara-falls": "/brand/cities/niagara-gorge.webp",
+};
+
 type SpotlightProfile = {
   id: string;
   handle: string;
@@ -787,13 +793,20 @@ export default async function HomePage({
       </section>
 
       {/* 4. COMMUNITY FEED & SIDEBAR */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#FFE600]/35 bg-[#FFE600]/10 px-4 py-2.5 text-xs">
-        <span className="font-semibold text-zinc-200">
-          <strong className="font-street uppercase tracking-wider text-[#FFE600]">
-            Founding Beta • Launch Preview:
-          </strong>{" "}
-          Actively onboarding founding Hamilton, Toronto &amp; Niagara creators and first 10 local shop partners.
-        </span>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#FFE600]/35 bg-[#FFE600]/10 px-4 py-2.5 text-xs">
+        <div className="flex items-center gap-3">
+          <img
+            src="/brand/ui/founding-hamilton-partner.webp"
+            alt="Founding Hamilton Partner"
+            className="h-9 w-9 shrink-0 rounded-full object-contain"
+          />
+          <span className="font-semibold text-zinc-200">
+            <strong className="font-street uppercase tracking-wider text-[#FFE600]">
+              Founding Beta • Launch Preview:
+            </strong>{" "}
+            Actively onboarding founding Hamilton, Toronto &amp; Niagara creators and first 10 local shop partners.
+          </span>
+        </div>
         <div className="flex items-center gap-3 font-bold">
           <Link href="/submit" className="text-[#FF6BB5] hover:underline">
             Drop Real Work →
@@ -933,7 +946,7 @@ export default async function HomePage({
             ) : (
               <div className="space-y-3 text-center">
                 <img
-                  src="/brand/avatars/avatar-01.webp"
+                  src="/brand/avatars/avatar-09.webp"
                   alt="Street Pulse Avatar"
                   className="mx-auto h-16 w-16 rounded-full border-2 border-[#FF008C] object-cover"
                 />
@@ -961,26 +974,39 @@ export default async function HomePage({
                 Open Map →
               </Link>
             </div>
-            <div className="mt-3 space-y-2">
+            <div className="mt-3 space-y-2.5">
               {cities.map((c) => {
                 const active = citySlug === c.slug;
+                const bannerUrl = CITY_BANNERS[c.slug] || "/brand/cities/hamilton-lion.webp";
                 return (
                   <Link
                     key={c.id}
                     href={buildFilterUrl({ city: c.slug })}
-                    className={`flex items-center justify-between rounded-xl border px-3 py-2.5 text-xs transition ${
+                    className={`group relative flex h-16 items-center justify-between overflow-hidden rounded-xl border px-3.5 text-xs transition ${
                       active
-                        ? "border-[#FF008C] bg-[#FF008C]/20 text-white"
-                        : "border-[#2B2B38] bg-[#121219] text-zinc-200 hover:border-[#FFE600]/60"
+                        ? "border-[#FF008C] shadow-[0_0_14px_rgba(255,0,140,0.45)]"
+                        : "border-[#2B2B38] hover:border-[#FFE600]/65"
                     }`}
                   >
-                    <div>
-                      <p className="font-bold">{c.name}</p>
-                      <p className="text-[10px] text-zinc-400">
+                    <img
+                      src={bannerUrl}
+                      alt={`${c.name} street art`}
+                      className="absolute inset-0 h-full w-full object-cover opacity-45 transition duration-300 group-hover:scale-105 group-hover:opacity-60"
+                    />
+                    <div
+                      className={`absolute inset-0 ${
+                        active
+                          ? "bg-gradient-to-r from-[#1A0D18]/90 via-[#121219]/75 to-[#121219]/40"
+                          : "bg-gradient-to-r from-[#0D0D12]/90 via-[#0D0D12]/70 to-[#0D0D12]/35"
+                      }`}
+                    />
+                    <div className="relative z-10">
+                      <p className="font-extrabold text-white">{c.name}</p>
+                      <p className="text-[10px] text-zinc-300">
                         {c._count.posts} pieces • {c._count.spots} walls
                       </p>
                     </div>
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FF008C] text-xs font-extrabold text-white">
+                    <span className="relative z-10 flex h-6 w-6 items-center justify-center rounded-full bg-[#FF008C] text-xs font-extrabold text-white">
                       →
                     </span>
                   </Link>
@@ -1011,7 +1037,7 @@ export default async function HomePage({
                   </Link>
                 </div>
                 <img
-                  src="/brand/ui/card-event-jam.webp"
+                  src="/brand/banners/release-night-crew.webp"
                   alt={upcomingEvent.title}
                   className="mt-3 h-24 w-full rounded-xl object-cover"
                 />

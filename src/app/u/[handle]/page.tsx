@@ -15,6 +15,12 @@ import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
+function defaultBannerForRole(role: string): string {
+  if (role === "ARTIST") return "/brand/banners/profile-cover-artist.webp";
+  if (role === "PHOTOGRAPHER") return "/brand/banners/profile-cover-photographer.webp";
+  return "/brand/banners/profile-cover-reviewer.webp";
+}
+
 export default async function UserProfilePage({
   params,
 }: {
@@ -152,9 +158,9 @@ export default async function UserProfilePage({
       <section className="neon-card overflow-hidden rounded-2xl">
         <div className="relative h-36 bg-[#0B0B14] sm:h-48">
           <img
-            src={user.bannerUrl || "/brand/banner-nights.png"}
+            src={user.bannerUrl || defaultBannerForRole(user.role)}
             alt={`${user.displayName} banner`}
-            className="h-full w-full object-cover opacity-75"
+            className="h-full w-full object-cover opacity-85"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#12121D] via-transparent to-transparent" />
         </div>

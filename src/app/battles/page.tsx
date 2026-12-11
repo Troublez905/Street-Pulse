@@ -17,10 +17,10 @@ export default async function WallBattlesPage() {
         kicker={`Monthly City Clash • ${data.battle.theme}`}
         title={data.battle.title.toUpperCase()}
         description={data.battle.description}
-        imageSrc="/brand/ui/card-event-jam.webp"
+        imageSrc="/brand/banners/city-clash-battle.webp"
         imageAlt="Street Pulse Wall Battles"
         tone="pink"
-        imageClassName="object-cover object-right opacity-30"
+        imageClassName="object-cover object-center opacity-50"
         rightSlot={
           <div className="rounded-xl border border-[#FFE600]/45 bg-[#0D0D10]/90 p-3.5 text-xs">
             <p className="flex items-center gap-1.5 font-street font-extrabold uppercase text-[#FFE600]">
