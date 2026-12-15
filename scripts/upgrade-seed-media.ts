@@ -51,7 +51,10 @@ async function main() {
     const result = await prisma.post.updateMany({
       where: {
         id: postId,
-        imageUrl: { startsWith: "/seed/" },
+        OR: [
+          { imageUrl: { startsWith: "/seed/" } },
+          { imageUrl: { startsWith: "/brand/" } },
+        ],
       },
       data: { imageUrl },
     });

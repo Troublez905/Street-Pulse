@@ -54,22 +54,22 @@ export const SEED_USER_MEDIA: Record<string, { avatarUrl: string; bannerUrl: str
 };
 
 export const SEED_POST_IMAGES: Record<string, string> = {
-  "post-01": "/brand/cities/hamilton-lion.webp",
-  "post-02": "/brand/cities/toronto-rush.webp",
-  "post-03": "/brand/cities/niagara-gorge.webp",
-  "post-04": "/brand/cities/hamilton-james.webp",
-  "post-05": "/brand/cities/toronto-alley.webp",
-  "post-06": "/brand/cities/niagara-falls.webp",
-  "post-07": "/brand/banners/profile-cover-artist.webp",
-  "post-08": "/brand/banners/hero-artist-spray.webp",
-  "post-09": "/brand/banners/city-clash-battle.webp",
-  "post-10": "/brand/banners/hero-captures-alley.webp",
-  "post-11": "/brand/banners/release-night-crew.webp",
-  "post-12": "/brand/banners/wallranks-artists.webp",
-  "post-13": "/brand/ui/card-mural-queen.webp",
-  "post-14": "/brand/ui/card-trending-wall.webp",
-  "post-15": "/brand/banners/wallranks-photographers.webp",
-  "post-16": "/brand/banners/hero-critics-wall.webp",
+  "post-01": "/posts/hamilton-905-mural.jpg",
+  "post-02": "/posts/live-alley-production.jpg",
+  "post-03": "/posts/wildstyle-block-wall.jpg",
+  "post-04": "/posts/brick-portrait-mural.jpg",
+  "post-05": "/posts/legal-graffiti-wall.jpg",
+  "post-06": "/posts/legal-graffiti-wall.jpg",
+  "post-07": "/posts/hamilton-905-mural.jpg",
+  "post-08": "/posts/brick-portrait-mural.jpg",
+  "post-09": "/posts/live-alley-production.jpg",
+  "post-10": "/posts/legal-graffiti-wall.jpg",
+  "post-11": "/posts/wildstyle-block-wall.jpg",
+  "post-12": "/posts/brick-portrait-mural.jpg",
+  "post-13": "/posts/hamilton-905-mural.jpg",
+  "post-14": "/posts/brick-portrait-mural.jpg",
+  "post-15": "/posts/live-alley-production.jpg",
+  "post-16": "/posts/wildstyle-block-wall.jpg",
 };
 
 export const SEED_EVENT_BANNERS: Record<string, string> = {
