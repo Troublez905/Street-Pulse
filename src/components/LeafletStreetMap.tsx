@@ -12,25 +12,25 @@ import {
 } from "@/lib/constants";
 import type { StreetMapProps } from "./StreetMap";
 
-type TileStyleKey = "dark" | "streets" | "satellite";
+type TileStyleKey = "streets" | "dark" | "satellite";
 
 const TILE_LAYERS: Record<
   TileStyleKey,
   { label: string; url: string; attribution: string; maxZoom: number }
 > = {
-  dark: {
-    label: "Dark",
-    url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    maxZoom: 20,
-  },
   streets: {
     label: "Streets",
     url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     attribution:
       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom: 19,
+  },
+  dark: {
+    label: "Dark",
+    url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    maxZoom: 20,
   },
   satellite: {
     label: "Satellite",
@@ -62,7 +62,7 @@ export function LeafletStreetMap({
   onPickCoords,
   heightClass = "h-[520px]",
 }: StreetMapProps) {
-  const [tileStyle, setTileStyle] = useState<TileStyleKey>("dark");
+  const [tileStyle, setTileStyle] = useState<TileStyleKey>("streets");
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -91,7 +91,7 @@ export function LeafletStreetMap({
       zoomControl: true,
     });
 
-    const initialLayerCfg = TILE_LAYERS.dark;
+    const initialLayerCfg = TILE_LAYERS.streets;
     const tileLayer = L.tileLayer(initialLayerCfg.url, {
       attribution: initialLayerCfg.attribution,
       maxZoom: initialLayerCfg.maxZoom,
