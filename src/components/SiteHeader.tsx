@@ -2,6 +2,7 @@
 
 import {
   Camera,
+  ChevronDown,
   Crown,
   Flame,
   Info,
@@ -11,6 +12,7 @@ import {
   Menu,
   Newspaper,
   PlusCircle,
+  Settings,
   Shield,
   Store,
   Trophy,
@@ -21,7 +23,7 @@ import {
 import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { NotificationBell } from "@/components/NotificationBell";
 import { ROLE_META, type UserRole } from "@/lib/constants";
 
@@ -48,6 +50,26 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
   const searchParams = useSearchParams();
   const { data: session } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const profileMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!profileOpen) return;
+    function handleOutside(e: MouseEvent) {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(e.target as Node)) {
+        setProfileOpen(false);
+      }
+    }
+    function handleEsc(e: KeyboardEvent) {
+      if (e.key === "Escape") setProfileOpen(false);
+    }
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEsc);
+    };
+  }, [profileOpen]);
 
   const activeCity = searchParams.get("city") || "all";
 
@@ -100,12 +122,12 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
       {/* Docked Sticky Navigation Bar */}
       <nav
         aria-label="Primary navigation"
-        className="sticky top-0 z-50 border-b border-[#2B2B38] bg-[#0D0D10]/95 shadow-[0_6px_22px_rgba(255,0,140,0.22)] backdrop-blur-md"
+        className="sticky top-0 z-[1000] border-b border-[#2B2B38] bg-[#0D0D10]/95 shadow-[0_6px_22px_rgba(255,0,140,0.22)] backdrop-blur-md"
       >
         <div className="h-[3px] w-full bg-gradient-to-r from-[#FF008C] via-[#FFE600] to-[#FF008C]" />
         <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-2 px-3 xl:px-5">
           {/* Desktop 7-Route Nav */}
-          <div className="hidden items-center gap-0.5 lg:flex xl:gap-1.5">
+          <div className="hidden items-center gap-0.5 lg:flex xl:gap-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active =
@@ -114,7 +136,7 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
                 <Link
                   key={item.href}
                   href={buildHref(item.href)}
-                  className={`font-street relative flex h-12 items-center gap-1.5 whitespace-nowrap px-2 text-xs font-bold uppercase tracking-wider transition xl:px-3 ${
+                  className={`font-street relative flex h-12 items-center gap-1.5 whitespace-nowrap px-1.5 text-xs font-bold uppercase tracking-wider transition xl:px-2.5 ${
                     active
                       ? "bg-[#FF008C]/15 text-[#F5F5F5]"
                       : "text-zinc-400 hover:bg-[#14141A] hover:text-[#FFE600]"
@@ -145,8 +167,8 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
             </Link>
           </div>
 
-          {/* Right Action Cluster */}
-          <div className="flex shrink-0 items-center gap-1.5 xl:gap-2">
+          {/* Right Action Cluster (Flush Right Edge) */}
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 xl:gap-2">
             <div className="hidden h-8 items-center gap-1 rounded-lg border border-[#2B2B38] bg-[#14141A] px-2 sm:flex">
               <MapPin className="h-3.5 w-3.5 shrink-0 text-[#FFE600]" />
               <label htmlFor="city-switcher" className="sr-only">
@@ -156,7 +178,7 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
                 id="city-switcher"
                 value={activeCity}
                 onChange={(e) => handleCityChange(e.target.value)}
-                className="max-w-[116px] truncate bg-transparent text-xs font-semibold text-white outline-none"
+                className="max-w-[110px] truncate bg-transparent text-xs font-semibold text-white outline-none"
               >
                 <option value="all" className="bg-[#14141A] text-white">
                   All Cities
@@ -171,55 +193,122 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
 
             <Link
               href="/submit"
-              className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#FFE600] px-3 text-xs font-extrabold uppercase tracking-wide text-[#0D0D10] transition hover:bg-[#fff05a]"
+              className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#FFE600] px-2.5 text-xs font-extrabold uppercase tracking-wide text-[#0D0D10] transition hover:bg-[#fff05a] sm:px-3"
             >
               <PlusCircle className="h-3.5 w-3.5" />
-              <span>Drop Piece</span>
+              <span>Drop</span>
+              <span className="hidden sm:inline">Piece</span>
             </Link>
 
             {session?.user ? (
               <div className="flex items-center gap-1.5">
                 <NotificationBell />
-                {session.user.role === "ADMIN" && (
-                  <Link
-                    href="/admin"
-                    className="hidden h-8 items-center gap-1 rounded-lg border border-[#FFE600]/50 bg-[#FFE600]/10 px-2 text-xs font-bold text-[#FFE600] xl:inline-flex"
+
+                <div ref={profileMenuRef} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setProfileOpen((prev) => !prev)}
+                    className="flex h-8 items-center gap-1.5 rounded-lg border border-[#2B2B38] bg-[#14141A] px-2 text-xs font-semibold text-white transition hover:border-[#FF008C]"
+                    title={`@${session.user.handle || "setup"}`}
+                    aria-label="Open profile menu"
+                    aria-expanded={profileOpen}
                   >
-                    <Shield className="h-3.5 w-3.5" />
-                    Admin
-                  </Link>
-                )}
-                <Link
-                  href={
-                    session.user.onboarded && session.user.handle
-                      ? `/u/${session.user.handle}`
-                      : "/onboarding"
-                  }
-                  className="flex h-8 items-center gap-1.5 rounded-lg border border-[#2B2B38] bg-[#14141A] px-2 text-xs font-semibold text-white hover:border-[#FF008C]"
-                  title={`@${session.user.handle || "setup"}`}
-                >
-                  <img
-                    src={session.user.image || "/brand/avatars/avatar-01.webp"}
-                    alt={session.user.name || "Profile"}
-                    className="h-6 w-6 rounded-full object-cover"
-                  />
-                  <span className="hidden max-w-[100px] truncate xl:inline">
-                    @{session.user.handle || "setup"}
-                  </span>
-                  <span
-                    className={`hidden rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase 2xl:inline ${roleBadge.badgeClass}`}
-                  >
-                    {roleBadge.shortLabel}
-                  </span>
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => signOut({ callbackUrl: "/" })}
-                  title="Sign Out"
-                  className="hidden h-8 w-8 items-center justify-center rounded-lg border border-[#2B2B38] bg-[#14141A] text-zinc-300 hover:border-[#FF303F] hover:text-[#FF303F] sm:inline-flex"
-                >
-                  <LogOut className="h-3.5 w-3.5" />
-                </button>
+                    <img
+                      src={session.user.image || "/brand/avatars/avatar-01.webp"}
+                      alt={session.user.name || "Profile"}
+                      className="h-6 w-6 rounded-full object-cover"
+                    />
+                    <span className="hidden max-w-[96px] truncate xl:inline">
+                      @{session.user.handle || "setup"}
+                    </span>
+                    <span
+                      className={`hidden rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase 2xl:inline ${roleBadge.badgeClass}`}
+                    >
+                      {roleBadge.shortLabel}
+                    </span>
+                    <ChevronDown className="h-3.5 w-3.5 text-zinc-400" />
+                  </button>
+
+                  {profileOpen && (
+                    <div className="neon-card fixed inset-x-3 top-14 z-[1100] max-w-[calc(100vw-24px)] overflow-hidden rounded-2xl border border-[#FF008C]/40 shadow-[0_14px_38px_rgba(0,0,0,0.8)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-10 sm:w-64">
+                      <div className="border-b border-[#2B2B38] bg-[#101018] p-3.5">
+                        <div className="flex items-center gap-2.5">
+                          <img
+                            src={session.user.image || "/brand/avatars/avatar-01.webp"}
+                            alt={session.user.name || "Profile"}
+                            className="h-10 w-10 rounded-full border border-[#FF008C]/60 object-cover"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-extrabold text-white">
+                              {session.user.name || "Street Pulse Member"}
+                            </p>
+                            <p className="truncate text-[11px] text-zinc-400">
+                              @{session.user.handle || "setup"}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="mt-2">
+                          <RolePill role={userRole} />
+                        </div>
+                      </div>
+
+                      <div className="space-y-1 p-2 text-xs font-semibold text-zinc-200">
+                        <Link
+                          href={
+                            session.user.onboarded && session.user.handle
+                              ? `/u/${session.user.handle}`
+                              : "/onboarding"
+                          }
+                          onClick={() => setProfileOpen(false)}
+                          className="flex items-center gap-2 rounded-xl px-3 py-2 transition hover:bg-[#191926] hover:text-[#FFE600]"
+                        >
+                          <UserIcon className="h-4 w-4 text-[#00E5FF]" />
+                          My Portfolio &amp; Map
+                        </Link>
+                        <Link
+                          href="/submit"
+                          onClick={() => setProfileOpen(false)}
+                          className="flex items-center gap-2 rounded-xl px-3 py-2 transition hover:bg-[#191926] hover:text-[#FFE600]"
+                        >
+                          <PlusCircle className="h-4 w-4 text-[#FF008C]" />
+                          Drop a Piece
+                        </Link>
+                        <Link
+                          href="/settings"
+                          onClick={() => setProfileOpen(false)}
+                          className="flex items-center gap-2 rounded-xl px-3 py-2 transition hover:bg-[#191926] hover:text-[#FFE600]"
+                        >
+                          <Settings className="h-4 w-4 text-zinc-400" />
+                          Avatar &amp; Role Settings
+                        </Link>
+                        {session.user.role === "ADMIN" && (
+                          <Link
+                            href="/admin"
+                            onClick={() => setProfileOpen(false)}
+                            className="flex items-center gap-2 rounded-xl px-3 py-2 text-[#FFE600] transition hover:bg-[#191926]"
+                          >
+                            <Shield className="h-4 w-4" />
+                            Admin Dashboard
+                          </Link>
+                        )}
+                      </div>
+
+                      <div className="border-t border-[#2B2B38] p-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setProfileOpen(false);
+                            void signOut({ callbackUrl: "/" });
+                          }}
+                          className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-bold text-[#FF6B78] transition hover:bg-[#FF303F]/15"
+                        >
+                          <LogOut className="h-4 w-4" />
+                          Sign Out
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
             ) : (
               <Link
@@ -331,7 +420,7 @@ function SiteHeaderInner({ cities }: { cities: CityOption[] }) {
       </nav>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-around border-t-2 border-[#FF008C]/60 bg-[#0D0D10]/95 px-2 py-2 backdrop-blur-md lg:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 z-[1000] flex items-center justify-around border-t-2 border-[#FF008C]/60 bg-[#0D0D10]/95 px-2 py-2 backdrop-blur-md lg:hidden">
         {[
           { href: "/", label: "Home", icon: Flame },
           { href: "/map", label: "Map", icon: MapPin },

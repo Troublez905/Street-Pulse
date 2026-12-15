@@ -15,6 +15,7 @@ import {
   Users,
 } from "lucide-react";
 import Link from "next/link";
+import { HomeStreetMapSection } from "@/components/HomeStreetMapSection";
 import { PostCard } from "@/components/PostCard";
 import { SectionBanner } from "@/components/SectionHeader";
 import { RolePill } from "@/components/SiteHeader";
@@ -516,6 +517,8 @@ export default async function HomePage({
     eventsCount,
     spotsCount,
     currentUser,
+    mapSpots,
+    mapSponsors,
   ] = await Promise.all([
     prisma.city.findMany({
       where: { isActive: true },
@@ -582,6 +585,20 @@ export default async function HomePage({
           },
         })
       : Promise.resolve(null),
+    prisma.spot.findMany({
+      include: {
+        city: { select: { slug: true, name: true } },
+        posts: {
+          orderBy: [{ avgRating: "desc" }, { createdAt: "desc" }],
+          select: { id: true, title: true, imageUrl: true, avgRating: true },
+        },
+      },
+      orderBy: { createdAt: "desc" },
+    }),
+    prisma.sponsor.findMany({
+      where: { status: "ACTIVE", lat: { not: null }, lng: { not: null } },
+      include: { city: { select: { slug: true, name: true } } },
+    }),
   ]);
 
   const [spotlightArtistUser, spotlightPhotographerUser] = await Promise.all([
@@ -791,6 +808,14 @@ export default async function HomePage({
           />
         </div>
       </section>
+
+      {/* INTERACTIVE STREET MAP (RIGHT UNDER LEADERBOARDS) */}
+      <HomeStreetMapSection
+        cities={cities}
+        spots={mapSpots}
+        sponsors={mapSponsors}
+        initialCitySlug={citySlug}
+      />
 
       {/* 4. COMMUNITY FEED & SIDEBAR */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#FFE600]/35 bg-[#FFE600]/10 px-4 py-2.5 text-xs">
